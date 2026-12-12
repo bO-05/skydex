@@ -1476,6 +1476,10 @@
       "at": "2026-12-12T10:47:33Z",
       "sha": "9e15021"
     },
+    "roman-commissioning-mover-rotation-limits": {
+      "at": "2026-12-12T11:43:49Z",
+      "sha": "b79a497"
+    },
     "roman-commissioning-stellar-flare-candidates": {
       "at": "2026-12-12T05:02:13Z",
       "sha": "c3d6500"
