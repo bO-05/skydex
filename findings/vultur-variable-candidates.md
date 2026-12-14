@@ -1,9 +1,9 @@
 ---
 id: vultur-variable-candidates
-name: "4 Uncatalogued Periodic Variable Candidates (5 of 9 removed as Prsa et al. known EBs; 13 of original 17 withdrawn as blends)"
+name: "4 Uncatalogued Periodic Variable Candidates (periods corrected 2026-12-14; 5 of 9 removed as Prsa et al. known EBs)"
 batch_count: 4
-short_description: "4 stacked-centroid-vetted periodic variables, no catalogue identity; 5 of 9 removed as Prsa known EBs"
-claim: "4 periodic variable stars (periods 1.53-4.85 d, fold depths 2,525-42,852 ppm) detected in TESS light curves are absent from the VSX, ASAS-SN, SIMBAD, Gaia DR4 variability, IJspeert et al. EB-candidate, Chakraborty et al. EB, Kostov, Prsa et al. 2022 TESS eclipsing-binary and Villanova rolling TESS EB records checked through 2026-12-13, and their dip centroids sit on the target stars under stacked multi-sector difference imaging. They are variable-star candidates, most plausibly eclipsing binaries; TIC 118805166 is kept flagged (PSF localisation unresolved). This corrects the 9-object claim merged 2026-12-12: 5 of the 9 are known eclipsing binaries in Prsa et al. 2022 (TIC 358108063, TIC 231840927, TIC 260003467, TIC 31743416 exact-TIC; TIC 2054492348 catalogued under duplicate TIC 280685089, 0.72 arcsec away), a catalogue layer missing from the earlier stack, and are now listed as labelled recoveries. Two further on-target objects (TIC 260504147, TIC 260659986) are Chakraborty known EBs, also recoveries. ASAS-SN: absent for all 4. ZTF/ATLAS do not extend to these declinations."
+short_description: "4 periodic variables, periods corrected 2026-12-14; no catalogue identity; 1 alias open, 1 PSF-flagged"
+claim: "4 periodic variable stars (adopted periods 1.535826-4.848143 d, fold depths 2,425-42,142 ppm; all four periods corrected 2026-12-14, shifts -449 to +888 ppm) detected in TESS light curves are absent from the VSX, ASAS-SN, SIMBAD, Gaia DR4 variability, IJspeert et al. EB-candidate, Chakraborty et al. EB, Kostov, Prsa et al. 2022 TESS eclipsing-binary and Villanova rolling TESS EB records checked through 2026-12-14 (Villanova re-scraped live 2026-12-14, 4,578 rows, all 4 absent exact and positional), and their dip centroids sit on the target stars under stacked multi-sector difference imaging. They are variable-star candidates, most plausibly eclipsing binaries. TIC 301323082 half-period alias is unresolved (true period may be 3.053792 d) and its host identity is ambiguous (catalogued giant radius is physically impossible for the eclipsing host; a capable Gaia neighbour sits 7.9 arcsec away). TIC 118805166 is kept flagged (PSF localisation unresolved, bounded: no capable neighbour within 35 arcsec). This corrects the periods in the 4-object claim merged 2026-12-13, which had corrected the 9-object claim merged 2026-12-12: 5 of the 9 are known eclipsing binaries in Prsa et al. 2022, now listed as labelled recoveries. ASAS-SN: absent for all 4. ZTF/ATLAS do not extend to these declinations."
 claim_type: new discovery
 status: candidate
 kind: periodic variable star candidates
@@ -19,8 +19,8 @@ images:
   survey: auto
   blink_surveys: []
   scale_label: "216 arcsec field"
-  figure: null
-  figure_caption: null
+  figure: findings/assets/vultur-variable-candidates/folds_adopted_periods.png
+  figure_caption: "Phase folds of the 4 standing candidates at the adopted (corrected 2026-12-14) periods, QLP SAP flux, 120 phase bins (median). TIC 301323082 fold is destroyed at the previously listed period."
 coords:
   ra_deg: null
   dec_deg: null
@@ -38,9 +38,9 @@ summary_rows:
   - label: withdrawn
     value: "11 of the original 17 are neighbour eclipses (stacked offsets 0.57-1.32 px at 4.0-46.9 sigma) and 2 are unresolved probable blends; original flagship TIC 304945355 is a blend"
   - label: periods / depths
-    value: "1.53-4.85 d; fold depths 2,525-42,852 ppm"
+    value: "adopted 1.535826-4.848143 d (corrected 2026-12-14, shifts -449 to +888 ppm); fold depths 2,425-42,142 ppm"
   - label: status
-    value: "candidates - eclipsing-binary nature not spectroscopically confirmed; ASAS-SN absent for all 4; TIC 118805166 PSF localisation unresolved, flagged; ZTF/ATLAS no coverage at these declinations"
+    value: "candidates - EB nature not spectroscopically confirmed; TIC 301323082 alias unresolved + host ambiguous; TIC 118805166 PSF-flagged; ASAS-SN absent all 4"
 viewer_data:
   plot:
     mode: phase
@@ -58,6 +58,16 @@ reproduce:
       label: "7 members recovered from the centroid-inconclusive pool: stacked verdicts, multi-sector fold depths"
     - path: findings/code/vultur-variable-candidates/prsa_sweep_variable9.csv
       label: "Prsa et al. 2022 + Villanova rolling positional sweep of the 9 + 2 controls: separations, periods, exact-TIC flags (2026-12-13)"
+    - path: findings/code/vultur-variable-candidates/period_correction_ledger.csv
+      label: "2026-12-14 period correction: listed vs adopted periods/epochs, alias, PSF, catalogue and stellar caveats for the 4"
+    - path: findings/code/vultur-variable-candidates/period_refinement_ledger.csv
+      label: "Two-method period refinement (methods A/B, errors, sectors, depth/secondary/odd-even, alias verdicts incl. controls)"
+    - path: findings/code/vultur-variable-candidates/catalogue_refresh_ledger.csv
+      label: "2026-12-14 catalogue refresh incl. live Villanova rolling scrape; not-done layers stated, never absence"
+    - path: findings/code/vultur-variable-candidates/psf118_ledger.csv
+      label: "TIC 118805166 PSF flagged-unresolved tests: split halves, phase null, Gaia neighbour bound, controls"
+    - path: findings/code/vultur-variable-candidates/reproduce_period_correction.py
+      label: "Recount script: verifies 4/4 material period shifts from the attached ledger"
     - path: findings/code/vultur-variable-candidates/ledger_480.csv
       label: "Full 480-object uncatalogued pool: measurements plus every catalogue-layer, centroid and fold flag (<= 500 KB)"
   repo: "https://github.com/bO-05/project-vultur-remeasurement"
@@ -71,7 +81,7 @@ data:
   release: "QLP + SPOC FFI light curves"
   usage_rules: "Public archive data (MAST); no proprietary restrictions"
 known_check:
-  date: "2026-12-13"
+  date: "2026-12-14"
   sources:
     - "AAVSO VSX full bulk catalogue via VizieR B/vsx/vsx (10,305,140 rows, incl. Gaia DR3 variables)"
     - "NASA Exoplanet Archive TOI + confirmed planets (fresh TAP pull, 2026-12-11)"
@@ -82,8 +92,8 @@ known_check:
     - "Chakraborty et al. 2020 EB catalogue, J/MNRAS/499/4011/tablea1 (live VizieR cones)"
     - "ASAS-SN variable catalogue, VizieR II/366 (live cones, 21 arcsec)"
     - "Prsa et al. 2022 TESS eclipsing binaries, VizieR J/ApJS/258/16 (full catalogue, 4,584 rows, positional 21 arcsec + exact TIC, 2026-12-13)"
-    - "Villanova rolling TESS EB catalogue, tessebs.villanova.edu (live list scraped 2026-12-13, 4,584 rows / 4,578 unique TIC, exact TIC + positional)"
-  result: "CORRECTED 2026-12-13: 5 of the previous 9 ARE in Prsa et al. 2022 (see Corrections); none of the surviving 4 has a Prsa or Villanova rolling entry within 21 arcsec or by exact TIC (controls TIC 260504147/260659986 both recovered). Earlier result for the 9: none of the 9 has a VSX entry, an ASAS-SN entry (0/9 within 21 arcsec, measured 2026-12-11), a non-plain SIMBAD identity, a Gaia DR4 variability class, an IJspeert EB-candidate listing, a Chakraborty EB listing, or a Kostov vetted/unvetted listing. The Chakraborty layer removed 2 on-target objects from an earlier 11-object draft (TIC 260504147, P = 8.418 d, and TIC 260659986, P = 3.5699 d, both class eb), now listed as labelled recoveries. Matching controls: known ASAS-SN/VSX, VSX ROT and Chakraborty eb rows recovered exactly for control targets; the identical pipeline recovers exactly the known 28 VSX matches and 3/3 TOIs among VULTUR's 79 planet survivors."
+    - "Villanova rolling TESS EB catalogue, tessebs.villanova.edu (live list re-scraped 2026-12-14, 4,578 rows; all 4 absent exact + positional, detail pages state not in the catalog; all 4 controls hit with period match)"
+  result: "PERIODS CORRECTED 2026-12-14 (see Corrections); Villanova live re-scrape 2026-12-14 confirms all 4 absent. Chakraborty/Gaia vari live refresh not-done 2026-12-14 (service egress), resting on 2026-12-13. CORRECTED 2026-12-13: 5 of the previous 9 ARE in Prsa et al. 2022 (see Corrections); none of the surviving 4 has a Prsa or Villanova rolling entry within 21 arcsec or by exact TIC (controls TIC 260504147/260659986 both recovered). Earlier result for the 9: none of the 9 has a VSX entry, an ASAS-SN entry (0/9 within 21 arcsec, measured 2026-12-11), a non-plain SIMBAD identity, a Gaia DR4 variability class, an IJspeert EB-candidate listing, a Chakraborty EB listing, or a Kostov vetted/unvetted listing. The Chakraborty layer removed 2 on-target objects from an earlier 11-object draft (TIC 260504147, P = 8.418 d, and TIC 260659986, P = 3.5699 d, both class eb), now listed as labelled recoveries. Matching controls: known ASAS-SN/VSX, VSX ROT and Chakraborty eb rows recovered exactly for control targets; the identical pipeline recovers exactly the known 28 VSX matches and 3/3 TOIs among VULTUR's 79 planet survivors."
 reported_to: "not yet"
 ---
 
@@ -100,14 +110,14 @@ Periods are VULTUR measurements on QLP/SPOC light curves; fold depth is the phas
 | TIC | Period (d) | Fold depth (ppm) | SNR | Tmag | Stacked verdict | Offset (px) | Err (arcsec) | Note |
 |---|---|---|---|---|---|---|---|---|
 | TIC 2054492348 | 3.38712 | 16,687 | 75.1 | 10.73 | CLEAN | 0.09 | 1.9 | Prsa known EB, recovery (not counted) |
-| TIC 1815870369 | 1.53612 | 23,114 | 51.6 | 10.64 | CLEAN | 0.15 | 3.3 | stands |
+| TIC 1815870369 | 1.535825782 +/- 0.0000031 (epoch BTJD 2037.583133) | 22,469 | 51.6 | 10.64 | CLEAN | 0.15 | 3.3 | stands |
 | TIC 31743416 | 0.62300 | 9,450 | 37.6 | 10.83 | CLEAN | 0.04 | 3.7 | Prsa known EB, recovery (not counted) |
-| TIC 301323082 | 1.52554 | 42,852 | 79.1 | 10.24 | ON-TARGET-CONSISTENT | 0.24 | 0.4 | new (inconclusive pool) |
+| TIC 301323082 | 1.526896091 +/- 0.0000066 (epoch BTJD 1569.994593; alias unresolved, 2P = 3.053792 d not excluded) | 42,142 | 79.1 | 10.24 | ON-TARGET-CONSISTENT | 0.24 | 0.4 | new (inconclusive pool) |
 | TIC 358108063 | 5.968967 (listed 2.98448, half-period alias) | 75,923 / 54,348 alternate | 71.7 | 10.88 | CLEAN | 0.00 | 0.4 | Prsa known EB, recovery (not counted) |
-| TIC 467844642 | 4.85032 | 21,548 | 60.2 | 10.64 | ON-TARGET-CONSISTENT | 0.45 | 1.9 | new (inconclusive pool) |
+| TIC 467844642 | 4.848143401 +/- 0.0000155 (epoch BTJD 1572.986913) | 22,505 | 60.2 | 10.64 | ON-TARGET-CONSISTENT | 0.45 | 1.9 | new (inconclusive pool) |
 | TIC 231840927 | 0.81787 | 2,209 | 51.2 | 10.0 | CLEAN | 0.30 | 7.4 | Prsa known EB, recovery (not counted) |
 | TIC 260003467 | 2.604437 (listed 1.30222, half-period alias) | 5,972 / 2,514 alternate | 38.2 | 10.69 | CLEAN | 0.38 | 6.6 | Prsa known EB, recovery (not counted) |
-| TIC 118805166 | 4.79716 | 2,525 | 36.5 | 10.15 | CLEAN (centroid); PSF localisation unresolved, flagged | 0.13 | 9.7 | new; secondary 0.37 of primary |
+| TIC 118805166 | 4.800676385 +/- 0.0000294 (epoch BTJD 1656.142324) | 2,425 | 36.5 | 10.15 | CLEAN (centroid); PSF localisation unresolved, flagged | 0.13 | 9.7 | new; secondary 0.37 of primary |
 
 Two periods are doubled from the pipeline listing, confirmed by odd/even eclipse depths in the aligned multi-sector stack: TIC 358108063 true period 5.968967 d (odd 75,923 +/- 2,308 ppm vs even 54,348 +/- 1,631 ppm, ratio 1.40, 7.6 sigma; no eclipse at phase 0.5 of the listed period) and TIC 260003467 true period 2.604437 d (odd 5,972 +/- 131 ppm vs even 2,514 +/- 97 ppm, ratio 2.38, 21.2 sigma). TIC 231840927 true period is 1.6357575 d (Prsa), double the listed 0.81787 d - a third half-period alias in the batch. TIC 118805166 has a secondary at 0.37 of primary depth; its centroid is clean (0.25 px, 6/6 sectors) but PSF-fit localisation is unresolved (0.99 px, SNR 2.9, scattered per-sector positions; no capable neighbour, brightest G 17.5 at 16 arcsec), so it is kept flagged in the batch of 4.
 
@@ -132,7 +142,7 @@ Withdrawn and unresolved members of the original 17 (candidate neighbour sources
 | TIC 370374411 | 2.54043 | INCONCLUSIVE | 0.77 | 2.9 | TIC 370374440 (65 arcsec, Tmag 12.4) - probable blend |
 
 ## Inferred
-Depths of 2,525-42,852 ppm with recurring dips and on-target stacked centroids make eclipsing binaries the most plausible class for most of the 4; ellipsoidal or pulsating variables are not excluded for the shallowest members. No companion mass, radius, or spectral type is inferred: there is no spectroscopy, and several periods may be half the orbital period where primary and secondary eclipses look alike.
+Depths of 2,425-42,142 ppm with recurring dips and on-target stacked centroids make eclipsing binaries the most plausible class for most of the 4; ellipsoidal or pulsating variables are not excluded for the shallowest members. No companion mass, radius, or spectral type is inferred: there is no spectroscopy, and several periods may be half the orbital period where primary and secondary eclipses look alike.
 
 Multi-sector strengthening of the original 17 (SAP-flux folds across 156 sector light curves) confirmed repeating eclipses in 3-35 sectors per object, but its five-object second tier and "12 hold" split are superseded by the stacked recheck: all five second-tier objects are OFFSET or INCONCLUSIVE, and so are 8 of the 12 that held. Fold repeatability does not localise a signal; only the stacked centroid does. For the surviving members, no secondary or half-period statement from that pass is retained.
 
@@ -189,3 +199,28 @@ Public evidence repo: https://github.com/bO-05/project-vultur-remeasurement. Att
   variable/EB claim, positional not exact-TIC-only. Sweep ledger attached
   (prsa_sweep_variable9.csv). Headline, identifiers, summary and known_check updated;
   flagship cutout removed, fold plot relabelled as recovery.
+
+- 2026-12-14 (period correction, count unchanged at 4): two-method refinement on QLP SAP
+  (methods agree <= 0.94 sigma, gates frozen before testing) shows all four published periods
+  were materially wrong: TIC 301323082 1.525541 -> 1.526896091 d (+888 ppm; fold at the listed
+  period is destroyed, -213 ppm vs 42,142 ppm adopted), TIC 467844642 4.850322 -> 4.848143401 d
+  (-449 ppm), TIC 118805166 4.797163 -> 4.800676385 d (+732 ppm), TIC 1815870369 1.536124 ->
+  1.535825782 d (-194 ppm). Epochs in the Measured table. Half-period alias ruled out for
+  467844642, 118805166 and 1815870369; unresolved for 301323082 (odd eclipses deeper in all
+  7 sectors, no secondary; 2P = 3.053792 d with near-equal eclipses not excluded), so its
+  period must be read with the alias open. The known-alias control failed the frozen gate
+  (secondary clause tripped by out-of-eclipse modulation), stated in the attached ledger;
+  thresholds were not moved. TIC 118805166 stays PSF-flagged: offset 0.989 +/- 0.593 px at
+  SNR 2.90 is noise-level (split halves point 164 deg apart; phase null reproduces the fitted
+  amplitude), centroid clean 0.247 px, and no catalogued source within 35 arcsec can produce
+  the depth; an unresolved companion < ~5 arcsec is not excluded. TIC 1815870369 PSF-clean
+  0.133 px at SNR 19.5 on 10 sectors (strengthened). Giant-radius caveat: TIC 301323082
+  (R = 40.5 Rsun vs orbital a_max 8.85 Rsun) and TIC 118805166 (R = 28.0 vs 19.0) catalogue
+  radii are physically impossible for the eclipsing host, so the signal comes from an
+  unresolved companion or, for 301323082, possibly the capable Gaia neighbour 7.9 arcsec away
+  (flux ratio 0.30 vs depth 0.042; PSF offset 0.31 px on-target-consistent) - host identity
+  for 301323082 is the weakest point in the batch and is not closed. Villanova rolling
+  catalogue re-scraped live 2026-12-14 (4,578 rows): all 4 absent exact and positional,
+  controls hit. Chakraborty and Gaia vari/veb/NSS live refresh was not-done on 2026-12-14
+  (service egress failures, stated in the attached catalogue ledger, never claimed as
+  absence); those layers rest on 2026-12-13. Folds at adopted periods attached as figure.
