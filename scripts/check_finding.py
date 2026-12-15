@@ -110,6 +110,23 @@ VIEWER_REQUIRED_FIELDS: dict[str, list[str]] = {
     "figure": [],
 }
 
+
+def check_plot_series_labels(series: list[Any], rel: str, prefix: str) -> list[str]:
+    """Ensure every plot series defines a non-empty string `label` (not `name`)."""
+    errs: list[str] = []
+    for idx, s in enumerate(series):
+        if not isinstance(s, dict):
+            errs.append(f"`{rel}`: `{prefix}.series[{idx}]` must be a mapping with `label` and `points`")
+            continue
+        lbl = s.get("label")
+        if not isinstance(lbl, str) or not lbl.strip():
+            hint = " (found `name` instead — rename `name` to `label`)" if "name" in s else ""
+            errs.append(
+                f"`{rel}`: `{prefix}.series[{idx}]` requires a non-empty string `label`{hint} "
+                f"(missing `label` crashes compact/mobile plot rendering)"
+            )
+    return errs
+
 # Prefix normalization so e.g. `identifiers: ["TIC 420814525"]` matches `identifiers: {tic: 420814525}`
 KNOWN_ID_PREFIX_RE = re.compile(
     r"^(GAIA\s*DR[1234]\s*|TIC\s*|KIC\s*|EPIC\s*|TOI[\s-]*|KOI[\s-]*|"
@@ -1028,6 +1045,7 @@ def main() -> int:
                         f"`{rel}`: `plot` requires real numeric points under `plot.series[*].points`"
                     )
                 else:
+                    hard_errors.extend(check_plot_series_labels(series, rel, "plot"))
                     n_pts = sum(len(s.get("points", [])) for s in series if isinstance(s, dict))
                     fup_visual_bits.append(f"plot ({len(series)} series, {n_pts} pts)")
             if fup_img_refs:
@@ -1247,8 +1265,13 @@ def main() -> int:
                             f"`{rel}`: `viewer: {viewer}` requires real numeric points under `viewer_data.plot.series[*].points`"
                         )
                     else:
-                        n_pts = sum(len(s.get("points", [])) for s in series if isinstance(s, dict))
-                        viewer_check = ("Viewer schema", "CLEAR", f"`viewer: {viewer}` ({len(series)} series, {n_pts} real points)")
+                        label_errs = check_plot_series_labels(series, rel, "viewer_data.plot")
+                        if label_errs:
+                            hard_errors.extend(label_errs)
+                            viewer_check = ("Viewer schema", "FAIL", "`viewer_data.plot.series[*].label` missing")
+                        else:
+                            n_pts = sum(len(s.get("points", [])) for s in series if isinstance(s, dict))
+                            viewer_check = ("Viewer schema", "CLEAR", f"`viewer: {viewer}` ({len(series)} series, {n_pts} real points)")
                 else:
                     viewer_check = ("Viewer schema", "CLEAR", f"`viewer: {viewer}` validated for `skydex.org/{meta.get('id')}`")
 

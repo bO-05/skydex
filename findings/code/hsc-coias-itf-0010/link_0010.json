@@ -1,0 +1,154 @@
+{
+ "what": "Proposed link of search-v2-0010: COIAS's four ITF tracklets and our tracklet of 2015-07-14. Corrected 2026-12-15: the file first posted had COIAS's three tracklets of July 2015 only. Fits of the 2015 nights are unchanged from that file.",
+ "trksubs": [
+  [
+   "c10a0714",
+   "2015-07-14",
+   "T09",
+   "ours, attached ADES file"
+  ],
+  [
+   "H495293",
+   "2015-07-15",
+   "T09",
+   "COIAS, ITF"
+  ],
+  [
+   "H430117",
+   "2015-07-22",
+   "T09",
+   "COIAS, ITF"
+  ],
+  [
+   "H495294",
+   "2015-07-23",
+   "T09",
+   "COIAS, ITF"
+  ],
+  [
+   "H489648",
+   "2016-09-07",
+   "T09",
+   "COIAS, ITF"
+  ]
+ ],
+ "criteria": {
+  "n_nights": 5,
+  "arc_days": 420.82,
+  "nights_per_apparition": [
+   4,
+   1
+  ],
+  "fails_without_fit": [
+   "the second apparition is represented only by a single tracklet (MPC, criteria for ITF-to-ITF identifications)"
+  ],
+  "without_H489648": {
+   "n_nights": 4,
+   "arc_days": 8.989926043599553,
+   "fails_without_fit": [],
+   "rms_rule_applies": true
+  }
+ },
+ "H489648": {
+  "leans_on": "two weaker nights of ours, 2015-11-08 and 2016-08-01, which are not attached",
+  "tracklet_minus_prediction_arcsec": [
+   -0.78,
+   -0.3
+  ],
+  "prediction_one_sigma_axes_arcsec": [
+   1.13,
+   0.06
+  ],
+  "note": "prediction from the 15 attached positions of 2015 and the two weaker nights, H489648 not used; from the 15 alone the allowed places span about 22 arcmin"
+ },
+ "fit_own_all_attached": {
+  "n": 17,
+  "chi2": 11.4,
+  "dof": 28,
+  "rms_arcsec": 0.11,
+  "arc_days": 420.82,
+  "bound_orbits_allowed": {
+   "a_au_from": 46.415,
+   "a_au_to": "no upper limit among bound orbits",
+   "i_deg": [
+    4.387,
+    4.501
+   ]
+  }
+ },
+ "fit_find_orb_all_attached": {
+  "n": 17,
+  "rms_arcsec": 0.107,
+  "elements": {
+   "a": 58.8361878007835,
+   "a sigma": 17.9,
+   "e": 0.5037152295473,
+   "e sigma": 0.195,
+   "i": 4.4177423234195,
+   "i sigma": 0.037,
+   "q": 29.1995039570259,
+   "q sigma": 5.38,
+   "epoch_iso": "2015-07-23T00:00:00Z"
+  }
+ },
+ "fit_own_with_the_two_weaker_nights": {
+  "n": 19,
+  "chi2": 16.3,
+  "dof": 32,
+  "rms_arcsec": 0.122,
+  "arc_days": 420.82,
+  "elements_with_1_sigma": {
+   "a": [
+    58.652,
+    0.336
+   ],
+   "e": [
+    0.477,
+    0.005
+   ],
+   "i": [
+    4.47,
+    0.001
+   ],
+   "q": [
+    30.672,
+    0.106
+   ]
+  },
+  "note": "a lead: it uses two positions that are not attached"
+ },
+ "fit_own_2015_nights_only": {
+  "n": 15,
+  "chi2": 10.648229886727515,
+  "dof": 24,
+  "ranging_distance_au": [
+   40.0,
+   46.0
+  ],
+  "ranging_a_au": [
+   37.74839066368302,
+   1260.2631104895188
+  ],
+  "ranging_i_deg": [
+   4.3317987744915065,
+   4.569901355545817
+  ],
+  "best_r_au": 43.56241661607445,
+  "note": "weighted least squares (the measuring project's orbits.py); ranging family within its chi2 limit"
+ },
+ "fit_find_orb_2015_nights_only": {
+  "n": 15,
+  "rms_arcsec": 0.11351915352338858,
+  "elements": {
+   "a": 45.4947402370709,
+   "a sigma": 10.7,
+   "e": 0.0625618261795,
+   "e sigma": 0.201,
+   "i": 4.3771190230353,
+   "i sigma": 0.037,
+   "q": 42.648506206276,
+   "q sigma": 5.34,
+   "epoch_iso": "2015-07-23T00:00:00Z"
+  }
+ }
+}

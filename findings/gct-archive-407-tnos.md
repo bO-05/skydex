@@ -1,9 +1,9 @@
 ---
 id: gct-archive-407-tnos
 name: "GCT survey (lead: GCT0136)"
-batch_count: 438
-short_description: "438 distant Solar System objects found by one amateur in public telescope archives"
-claim: "438 trans-Neptunian objects, Centaurs and other distant objects found in public archival images (mainly DECam, plus CFHT MegaCam and Subaru HSC) and not identified with any known object at registration: 431 with an orbit from at least two oppositions and 7 seen at one opposition only (GCT0514, GCT0516 and GCT0517 on unusual orbits, with their own pages; GCT0518, GCT0519 and the Jupiter Trojans GCT0521 and GCT0522); 355 have been submitted to the MPC and 2 are now designated (2026 WM7, 2026 XB1)."
+batch_count: 457
+short_description: "457 distant Solar System objects found by one amateur in public telescope archives"
+claim: "457 trans-Neptunian objects, Centaurs and other distant objects found in public archival images (mainly DECam, plus CFHT MegaCam and Subaru HSC) and not identified with any known object at registration: 451 with an orbit from at least two oppositions and 6 seen at one opposition only (GCT0514, GCT0516 and GCT0517 on unusual orbits, with their own pages; GCT0518 and the Jupiter Trojans GCT0521 and GCT0522); 374 have been submitted to the MPC and 2 are now designated (2026 WM7, 2026 XB1)."
 claim_type: new discovery
 status: candidate
 kind: trans-neptunian-object-candidates
@@ -16,22 +16,22 @@ identifiers:
   - "arXiv:2611.14330"
 summary_rows:
   - label: objects
-    value: "438: 431 with orbits from ≥ 2 oppositions, 7 single-opposition"
+    value: "457: 451 with orbits from ≥ 2 oppositions, 6 single-opposition"
     dim: "median arc 4.2 yr · 3–76 nights each"
   - label: classes
-    value: "131 hot classical · 72 scattered disk · 57 plutinos · 44 cold classical"
+    value: "140 hot classical · 73 scattered disk · 58 plutinos · 52 cold classical"
     dim: "34 scattering · 28 detached · 25 other resonant · 14 Centaurs · 7 extreme TNOs · 6 Neptune Trojans · 3 retrograde · 2 Jupiter Trojans"
   - label: lead object
     value: "GCT0136: retrograde, i 110°, a ≈ 208 AU (barycentric), q 22.8 AU"
     dim: "Find_Orb, 38 positions 2015–2023, rms 0.10″"
   - label: MPC
-    value: "355 of 438 submitted (Oct–Dec 2026)"
+    value: "374 of 457 submitted (Oct–Dec 2026)"
     dim: "2 designated: 2026 WM7, 2026 XB1 · others pending"
   - label: overlap
     value: "13 also posted here by others"
     dim: "listed in catalog.csv, column also_reported_by"
 viewer_data:
-  export_pill: "438 TNOs and Centaurs · archival DECam, CFHT, HSC · lead GCT0136 retrograde"
+  export_pill: "457 TNOs and Centaurs · archival DECam, CFHT, HSC · lead GCT0136 retrograde"
   orbits_file: findings/code/gct-archive-407-tnos/catalog.csv
   el:
     a: 214.669879
@@ -99,7 +99,7 @@ reproduce:
   command: null
   files:
     - path: findings/code/gct-archive-407-tnos/catalog.csv
-      label: "Catalog of the 438 objects: class, a, e, i, q, Q, node, argument of perihelion, H, arc, nights, MPC status, overlaps"
+      label: "Catalog of the 457 objects: class, a, e, i, q, Q, node, argument of perihelion, H, arc, nights, MPC status, overlaps"
     - path: findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part2_part1.psv
       label: "ADES (PSV) as sent to the MPC, submission 2026-12-10T20:12:25.155_0000COa5: 5 objects (GCT0049, GCT0052, GCT0053, GCT0118, GCT0208)"
     - path: findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part1_part1.psv
@@ -193,7 +193,7 @@ reproduce:
   repo: "https://github.com/gioelecerati/OrbitSift/tree/v0.1.0"
   data_inputs: "NOIRLab Astro Data Archive (DECam images, NSC DR2), CADC (CFHT MegaCam), SMOKA and HSC-SSP PDR (Subaru HSC); Rubin public alerts for a few arc extensions"
 credit:
-  observed_by: "Archival public programs: DECam/Blanco (W84, 380 objects), CFHT MegaCam (568, 90), Subaru HSC (T09, 35)"
+  observed_by: "Archival public programs: DECam/Blanco (W84, 380 objects), CFHT MegaCam (568 and T14, 109), Subaru HSC (T09, 35)"
   measured_by: "Gioele Cerati"
   found_by: "Gioele Cerati (@gioelecerati)"
 data:
@@ -204,7 +204,7 @@ known_check:
   date: "2026-12-10"
   sources: ["MPCORB.DAT and Distant.txt (MPC), MPC comet list, checked per object at registration (Oct–Dec 2026) with orbit fits counted", "Skydex findings (orbit and same-exposure position match, 2026-12-10)"]
   result: "No identification with known numbered or designated objects at registration. 13 objects match candidates later or independently posted on Skydex by others (see catalog.csv)."
-reported_to: "MPC: 355 of 438 submitted (2 designated: 2026 WM7, 2026 XB1; the rest pending). The other 83: not yet."
+reported_to: "MPC: 374 of 457 submitted (2 designated: 2026 WM7, 2026 XB1; the rest pending). The other 83: not yet."
 ---
 
 ## Evidence
@@ -223,7 +223,6 @@ Dynamical classes come from the osculating orbits, plus short integrations for t
 ## Confidence
 Most orbits are well determined (≥ 2 oppositions). GCT0514, GCT0516 and GCT0517 were seen at one opposition each: their perihelion distance and inclination are well measured, their semi-major axis less so (see their own pages). The objects added on 13 Dec 2026 with short or two-season arcs, with formal 1σ uncertainties from Find_Orb (heliocentric; the real uncertainty of a one-opposition orbit is larger):
 - GCT0518: 68 days (2022), 51 positions on 8 nights; a 53.8 ± 0.3 AU, e 0.355 ± 0.004. Near the 5:2 resonance, not integrated.
-- GCT0519: 65 days (2022), 45 positions on 7 nights; a 41.1 ± 0.2 AU, e 0.04 ± 0.04 (e poorly determined).
 - GCT0521 and GCT0522: 33 days (March–April 2026), 19 and 14 positions; a 5.163 ± 0.001 and 5.273 ± 0.001 AU. For each, 500 of 500 orbits drawn from the uncertainty librate around L4 over 10 kyr.
 - GCT0523: 389 days, 2 oppositions (2020–2021), 14 positions; a 52.5 ± 0.1 AU, q 48.5 ± 0.9 AU (q stays above 45 AU at 3σ, so the detached class holds).
 - GCT0526: 386 days, 2 oppositions (2006–2007), 9 positions; q 40.5 ± 1.3 AU, still loose.
@@ -238,7 +237,7 @@ Each match was checked position by position (same-night rows within 5″). My la
 
 ## Left out
 - Mean anomalies, epochs and the measured positions are not published here, except for the lead object and for the objects whose positions were sent to the MPC up to 12 Dec 2026 (ADES files attached, exactly as sent). For objects and extensions submitted from 13 Dec 2026 on, only the orbital elements are given; their positions are with the MPC.
-- Other objects with a single opposition or an undetermined orbit are not included. The exceptions are GCT0514, GCT0516 and GCT0517, unusual orbits with a well-measured perihelion and inclination, each with its own page (skydex.org/gct0514, skydex.org/gct0516, skydex.org/gct0517), and GCT0518, GCT0519, GCT0521 and GCT0522 (uncertainties under Confidence).
+- Other objects with a single opposition or an undetermined orbit are not included. The exceptions are GCT0514, GCT0516 and GCT0517, unusual orbits with a well-measured perihelion and inclination, each with its own page (skydex.org/gct0514, skydex.org/gct0516, skydex.org/gct0517), and GCT0518, GCT0521 and GCT0522 (uncertainties under Confidence).
 - Objects that turned out to be earlier sightings of objects designated by others (precoveries) are not included: they are not discoveries.
 
 ## Open questions
@@ -268,3 +267,4 @@ AI disclosure: the search, the fits and the checks were run with AI agents (Clau
 - 2026-12-12: +2 single-opposition objects on unusual orbits, each with its own page: GCT0514 (high-inclination Centaur, i 64°, perihelion 2029, DECam 2025) and GCT0516 (retrograde, comet-like, i 101°, q 5.9 AU, DECam 2026), total 428. Added the ADES files of their accepted MPC submissions (GCT0514: 2026-12-12T22:07:53.917_0000COvq; GCT0516: 2026-12-12T22:15:37.946_0000COvs). MPC count updated to 202 of 428.
 - 2026-12-13: +10 objects GCT0517–GCT0526, total 438: GCT0517 (Jupiter-crossing Centaur, one opposition, own page), GCT0518 and GCT0519 (DECam COSMOS 2022, one opposition), GCT0520 (Uranus-crossing Centaur, DECam 2018–2025), GCT0521 and GCT0522 (Jupiter Trojans at L4, DECam 2026, 33-day arcs), GCT0523–GCT0526 (CFHT MegaCam, 2 oppositions each). All accepted by the MPC for processing (GCT0517: 2026-12-13T00:06:14.053_0000COwW; GCT0518: 2026-12-13T01:10:58.981_0000COwm; GCT0519: 2026-12-13T01:11:00.863_0000COwn; GCT0520: 2026-12-13T09:16:25.436_0000COyT; GCT0521: 2026-12-13T09:16:31.854_0000COyU; GCT0522: 2026-12-13T09:16:38.270_0000COyV; GCT0523: 2026-12-13T09:16:44.591_0000COyW; GCT0524: 2026-12-13T09:16:50.954_0000COyX; GCT0525: 2026-12-13T09:16:58.245_0000COyY; GCT0526: 2026-12-13T09:17:04.870_0000COyZ). MPC count updated to 212 of 438. GCT0458, GCT0496, GCT0506 and GCT0510 updated with archival CFHT extensions, also sent to the MPC (GCT0458: 2026-12-13T09:17:11.495_0000COya; GCT0496: 2026-12-13T09:17:18.019_0000COyb; GCT0506: 2026-12-13T09:17:24.457_0000COyc; GCT0510: 2026-12-13T09:17:31.021_0000COyd): new elements, arcs and counts in catalog.csv. From this update on, only orbital elements are posted here, no ADES files.
 - 2026-12-13: MPC count updated to 355 of 438: 143 more objects were submitted to the MPC on 13 Dec 2026 as part of the archival backlog (submission IDs 2026-12-13T09:12:59.460_0000COyL to 2026-12-13T09:14:14.234_0000COyR, all accepted for processing). submitted_to_mpc updated in catalog.csv; no other change.
+- 2026-12-14: +19 objects with orbits from 2 or more oppositions (archival CFHT MegaCam 2011–2025), total 457: GCT0527, GCT0528, GCT0529, GCT0530, GCT0531, GCT0532, GCT0533, GCT0534, GCT0535, GCT0536, GCT0537, GCT0543, GCT0544, GCT0545, GCT0546, GCT0547, GCT0548, GCT0549, GCT0550. All accepted by the MPC for processing (submission IDs 2026-12-14T11:01:50.233_0000CP9v to 2026-12-14T11:06:10.363_0000CPAJ). GCT0519 updated with its 2021 DECam observations (2026-12-14T11:01:38.035_0000CP9u): arc 2021–2022, 2 oppositions, new elements in catalog.csv. MPC count updated to 374 of 457. Orbital elements only, no positions.
