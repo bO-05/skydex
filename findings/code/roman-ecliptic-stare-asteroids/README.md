@@ -13,6 +13,8 @@ Everything here was run on the public Roman commissioning products for the three
 | `detections_unmatched.csv`, `detections_known.csv` | Every catalogue detection linked into a pixel-confirmed track: mid-exposure MJD (UTC), RA, Dec (degrees, Roman L4 catalogue centroids), filter, detector. |
 | `summary.json` | Every number quoted in the entry, written by `k_final2.py`. |
 | `*.py` | The pipeline, in the order below. |
+| `only_here.csv`, `xlists_match.csv`, `shuffle_runs.csv`, `crossmatch_hf.csv`, `prediction_test_42.csv` | Added 2026-12-12 and 2026-12-14: comparison with other lists and the wider shuffled-time control (see the end of this file). |
+| `verify.py` | Added 2026-12-14: `python verify.py <this folder> <entry .md>` checks the page against these files. Standard library only. |
 
 ## Environment
 
@@ -107,6 +109,30 @@ python k_mpcheck3.py mpcheck_wide.html           # objects not in k/jpl_roman.cs
 - `mpcheck_missing_onfield.csv`: 2021 QS12 (already matched as K0101) and two lost objects, 2018 BM128 and 2014 HM323,
   that could fall on the footprint; their positions mean little with 3- and 4-day arcs, so other lost objects could too.
 - The Pan-STARRS site is taken as lon -156.25694, lat 20.70721, height 3060 m (approximate).
+
+## Checks added 2026-12-14
+
+```
+python k_link.py k/orphans.parquet shuf/sN --shuffle N ; python k_join.py shuf/sN     # N = 1..11
+python k_shufsum.py shuf 11 shuffle_runs.csv <epoch_detections.parquet of Zenodo 25075226>
+python k_xlists.py <this folder> <zenodo dir> <skydex findings/code> <out dir>            # only_here.csv, xlists_match.csv
+python verify.py <this folder> <entry .md>
+```
+
+- `shuffle_runs.csv`: seeds 1-3 are the original control (0, 1, 1 tracks). Seeds 4-11 were run during an audit by an
+  independent reviewer. Tracks slower than 1 arcsec/h with fit scatter at most 0.05 arcsec are real slow sources that
+  survive the shuffle and are counted apart; all 14 are objects in rpinho1's list.
+- `k_xlists.py` needs the files of Zenodo records 25075226, 25105944 and 25090987 and the attachment folders of five
+  other Skydex entries; they are not redistributed here. `crossmatch_hf.csv` (2026-12-12) was made from the Hugging Face
+  release at revision 07a344509baf with a tool in the rotation entry's repository.
+- "In no other list" means: unmatched, pixel-confirmed, no `hf_id` in `crossmatch_hf.csv`, and no object of any list in
+  `xlists_match.csv` on the track, either inside the track's own time span or, for list objects with the same motion,
+  with the track extrapolated over the whole stare (5 arcsec + 1 arcsec per hour of extrapolation).
+- `prediction_test_42.csv` is written by `k_entry.py` from the pipeline's full table (`k_final2.py`): for each of the 42,
+  the number of measured exposures without a catalogue detection, the stacked signal there, whether that makes two or
+  more (the prediction test), and whether the track is one of the 13 of step 3 above.
+- The Meneguzzo record is Zenodo concept 10.5281/zenodo.25025692: version 1 (25025693) was created 2026-12-09 23:02 UTC
+  and version 2 (25047554) 2026-12-10 10:53 UTC (Zenodo API, read 2026-12-14). Only version 2's text was compared.
 
 ## L2 images used (filter, exposure number within the visit: detectors)
 

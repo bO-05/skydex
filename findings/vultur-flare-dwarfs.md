@@ -1,12 +1,12 @@
 ---
 id: vultur-flare-dwarfs
-name: "4 Uncatalogued Flare Dwarfs from TESS (Project VULTUR, corrected)"
+name: "1 Clean + 3 Flagged TESS Flare Candidates, Not Red Dwarfs (Project VULTUR, corrected)"
 batch_count: 4
-short_description: "4 red dwarfs with repeated TESS flares, PSF-confirmed on-target; 26 of 30 withdrawn"
-claim: "Corrected batch: 4 red dwarfs (Gaia M_G >= 6, bp_rp >= 1.5) show repeated fast-rise flares in TESS QLP light curves (peak amplitudes up to 156,037 ppm), have no VSX entry, no non-plain SIMBAD identity and no Gaia DR4 variability class, and survive wide-grid difference-image centroiding plus multi-sector PSF-fit localisation (TIC 294549967 PSF-consistent 0.18 px over 208 events/6 sectors; TIC 446725988 0.11 px; TIC 454132399 pass-weak flagged; TIC 262822999 single-sector, flagged). This replaces the original 21-member headline plus 9 phase-3 additions: of the combined 30, 20 are neighbour-flare blends and 6 are localisation-inconclusive, all withdrawn below, including TIC 448331621 (multi-sector PSF offset to a G 9.74 neighbour) and TIC 301866247 (downgraded inconclusive, 5 events). Root cause: the original centroiding used a narrow 5x5-pixel window that truncated neighbour difference signal 25-80 arcsec away, so neighbour flares read as on-target."
+short_description: "Not red dwarfs: wrong Gaia counterparts corrected; 1 clean PSF pass, 3 flagged; 26 of 30 withdrawn"
+claim: "Corrected batch, second correction 2026-12-14: the 4 standing members are not red dwarfs and are not 4 PSF-confirmed on-target flare stars. The Gaia counterparts used for the dwarf claim were faint neighbours 4.3-7.2 arcsec away; the true counterparts lie 0.02-0.15 arcsec away at G 12.86-13.81, agree with the TIC catalogue GAIA ids, and have true M_G 0.73 (TIC 294549967, bp_rp 2.364, Gaia DR4 LPV class p=0.121), 2.10 (TIC 446725988, bp_rp 0.844), 1.81 (TIC 454132399, bp_rp 2.007) and -1.80 (TIC 262822999, bp_rp 1.858), from parallax with no extinction correction on reddened sightlines, so intrinsic M_G is brighter still. None meets M_G >= 6. Standing count is 1 clean + 3 flagged candidates: TIC 294549967 is the only clean strict PSF pass (0.178 px vs the out-of-flare centroid, 0.283 px vs the target, SNR 24.3, 208 events/6 sectors, peak 156,037 ppm); TIC 446725988 is flagged reference-dependent (0.107 px vs the blended out-of-flare centroid but 0.556 px vs the target, outside the 0.5 px gate, consistently NW); TIC 454132399 fails the strict PSF gate (stack 0.325 px vs out by cancellation of opposite sector offsets, sigma at bound); TIC 262822999 is single-sector flagged (0.637 px vs out, 0.816 px vs target, null reproduces the offset). No member has a VSX, ASAS-SN, Prsa, Villanova, IJspeert or Kostov match exact or within 21 arcsec; ZTF/ATLAS were not checked and SIMBAD was not re-audited in this correction. This replaces the original 21-member headline plus 9 phase-3 additions: of the combined 30, 20 are neighbour-flare blends and 6 are localisation-inconclusive, all withdrawn below. Root causes: the original centroiding used a narrow 5x5-pixel window that truncated neighbour difference signal 25-80 arcsec away, and the dwarf-sample Gaia join was filtered by dwarf criteria, which excluded the bright true counterparts and selected faint red neighbours instead. The counterpart mismatch rate in the full 3,000-star sample has not been measured and is owed before any sample-level claim is reused."
 claim_type: new discovery
 status: candidate
-kind: flare star candidates
+kind: flare candidates
 moving: false
 discoverer: "Gilang Adam (@bO-05)"
 discovered_date: "2026-12-11"
@@ -15,16 +15,16 @@ images:
   cutout: null
   cutouts:
     - src: "findings/assets/vultur-flare-dwarfs/cutout-294549967.webp"
-      label: "DSS2 Red - TIC 294549967, strongest surviving member (N up, E left)"
+      label: "DSS2 Red - TIC 294549967, only clean PSF pass (N up, E left)"
     - src: "findings/assets/vultur-flare-dwarfs/cutout-454132399.webp"
-      label: "DSS2 Red - TIC 454132399 (N up, E left)"
+      label: "DSS2 Red - TIC 454132399, flagged, strict PSF fail (N up, E left)"
   cutout_label: null
   fov_arcsec: 216
   survey: auto
   blink_surveys: []
   scale_label: "216 arcsec field"
-  figure: null
-  figure_caption: null
+  figure: findings/assets/vultur-flare-dwarfs/flare_correction.png
+  figure_caption: "Correction: claimed vs true M_G for all 4 (none a red dwarf) and sky-frame PSF offsets; 1 clean + 3 flagged"
 coords:
   ra_deg: null
   dec_deg: null
@@ -36,13 +36,13 @@ identifiers:
   - "TIC 262822999"
 summary_rows:
   - label: source sample
-    value: "3,000 Gaia-selected red dwarfs (M_G >= 6, bp_rp >= 1.5), one QLP sector each, plus phase-1 and single-event re-screens across all sectors"
+    value: "3,000 stars selected as Gaia red dwarfs (M_G >= 6, bp_rp >= 1.5), one QLP sector each, plus phase-1 and single-event re-screens across all sectors; the Gaia join was wrong for all 4 standing members and the full-sample mismatch rate is unmeasured"
   - label: this batch
-    value: "4 multi-event flare dwarfs, no catalogue identity, PSF-confirmed on-target (2 flagged); 26 of the original 30 withdrawn (20 neighbour blends, 6 inconclusive)"
+    value: "1 clean + 3 flagged flare candidates, none a red dwarf on the true Gaia counterpart; 26 of the original 30 withdrawn (20 neighbour blends, 6 inconclusive)"
   - label: events / amplitudes
-    value: "29 flares in flagship sector; 208 events/6 sectors for TIC 294549967; peak amplitudes 18,265-156,037 ppm"
+    value: "all-sector post-veto totals: 208 / 43 / 4 / 2 events; peak amplitudes 18,265-156,037 ppm; sector-38 subset for TIC 294549967 is 29 flares"
   - label: status
-    value: "candidates - flare nature from light-curve shape and localisation; no spectroscopy"
+    value: "candidates - flare nature from light-curve shape and localisation; no spectroscopy; 3 of 4 localisation-flagged"
 viewer_data:
   plot:
     mode: scatter
@@ -54,14 +54,36 @@ viewer_data:
 reproduce:
   command: null
   files:
+    - path: findings/code/vultur-flare-dwarfs/flare_ledger.csv
+      label: "2026-12-14 correction ledger: all-sector events, rotation verdicts, target-referenced PSF offsets, true vs claimed M_G, standing (1 clean + 3 flagged)"
+    - path: findings/code/vultur-flare-dwarfs/flare_catalogues_ledger.csv
+      label: "Catalogue ledger, 6 TICs x 7 catalogues, exact and 21 arcsec positional (VSX/ASAS-SN/Prsa/Villanova/IJspeert/Kostov/Gaia vari)"
+    - path: findings/code/vultur-flare-dwarfs/flare_psf_ledger.csv
+      label: "Strict sky-frame PSF ledger: offsets vs out-of-flare centroid and vs target, direction tests, nulls, neighbour capability"
+    - path: findings/code/vultur-flare-dwarfs/flare_periods_ledger.csv
+      label: "Event recount and rotation-period ledger, all sectors, with SAP support and verdicts"
+    - path: findings/code/vultur-flare-dwarfs/flare_events_recount.csv
+      label: "All-sector event recount, 348 events including controls, with known systematic-veto status"
+    - path: findings/code/vultur-flare-dwarfs/flare_periods_per_sector_recount.csv
+      label: "Per-sector event recount behind the all-sector totals and table-scope correction"
+    - path: findings/code/vultur-flare-dwarfs/flare_periods_diagnostics.csv
+      label: "Rotation-period diagnostics per TIC and control"
+    - path: findings/code/vultur-flare-dwarfs/flare_psf_per_sector_sky.csv
+      label: "Per-sector sky-frame PSF vectors behind the target-referenced offsets and direction tests"
+    - path: findings/code/vultur-flare-dwarfs/flare_psf_null_multi_table.csv
+      label: "Multi-sector phase-shift null summary"
+    - path: findings/code/vultur-flare-dwarfs/flare_psf_null_multi_per_sector.csv
+      label: "Multi-sector phase-shift null, per sector"
+    - path: findings/code/vultur-flare-dwarfs/flare_gaia_dr4_vari_raw.csv
+      label: "Raw Gaia DR4 variability classifier rows, exact ids and 21 arcsec cones"
     - path: findings/code/vultur-flare-dwarfs/stacked_table_flare30.csv
       label: "Wide-grid stacked centroid recheck of all 30 claimed members: verdicts, offsets, neighbour candidates, dispositions"
     - path: findings/code/vultur-flare-dwarfs/shortlist.csv
-      label: "56 multi-event uncatalogued flare dwarfs with layers and original centroid verdicts (superseded localisation)"
+      label: "56 multi-event candidates with layers and original centroid verdicts (superseded localisation and superseded Gaia dwarf parameters)"
     - path: findings/code/vultur-flare-dwarfs/flares.csv
-      label: "All detected flare events in the dwarf screen (amplitude, duration, equivalent duration)"
+      label: "All detected flare events in the screen (amplitude, duration, equivalent duration)"
   repo: "https://github.com/bO-05/project-vultur-remeasurement"
-  data_inputs: "NASA TESS QLP light curves and TESSCut cutouts via MAST; Gaia DR4 for dwarf selection"
+  data_inputs: "NASA TESS QLP light curves and TESSCut cutouts via MAST; Gaia DR4 true counterparts via TIC catalogue GAIA ids and nearest-source match"
 credit:
   observed_by: "NASA TESS (public archive)"
   measured_by: "Gilang Adam"
@@ -71,41 +93,123 @@ data:
   release: "QLP FFI light curves"
   usage_rules: "Public archive data (MAST); no proprietary restrictions"
 known_check:
-  date: "2026-12-11"
+  date: "2026-12-14"
   sources:
-    - "AAVSO VSX full bulk catalogue (local copy, 10,305,140 rows)"
-    - "SIMBAD via Harvard mirror TAP (otype)"
-    - "Gaia DR4 variability classification"
-  result: "None of the 4 has a VSX entry, a non-plain SIMBAD identity, or a Gaia DR4 variability class. ASAS-SN/ZTF/ATLAS flare catalogues were not checked; catalogue absence is stated only for the sources listed."
+    - "AAVSO VSX via VizieR B/vsx/vsx cone, exact and 21 arcsec"
+    - "ASAS-SN via VizieR II/366 cone, exact and 21 arcsec"
+    - "Prsa 2022 TESS eclipsing binaries via VizieR J/ApJS/258/16/tess-ebs cone"
+    - "Villanova TESS eclipsing-binary rolling catalogue, live scrape of 4,578 TICs"
+    - "IJspeert 2024 via VizieR J/A+A/691/A242/obaf-eb1 cone"
+    - "Kostov 2025 via VizieR J/ApJS/279/50 table2 and table3 cones"
+    - "Gaia DR4 variability classifier, exact id and 21 arcsec cone"
+  result: "None of the 4 has a VSX, ASAS-SN, Prsa, Villanova, IJspeert or Kostov match exact or within 21 arcsec, with positive controls recovered through the same cone machinery. TIC 294549967 does carry a Gaia DR4 LPV class at p=0.121, so the earlier no-Gaia-class statement is withdrawn; TIC 454132399 has a classed neighbour (L, p=0.807, 8.0 arcsec away), which is not an identity. ZTF/ATLAS flare catalogues were not checked, SIMBAD was not re-audited in this correction, and Gaia variability sub-tables beyond the classifier were not queried; absence is stated only for the sources listed."
 reported_to: "not yet"
 ---
 
 ## Evidence
 
 Project VULTUR screened for fast-rise brightenings in TESS QLP light curves. Phase 2 screened
-3,000 Gaia-selected red dwarfs (M_G >= 6, bp_rp >= 1.5), one sector each: 1,053 flare events,
-200 tier A/B flare stars, 143 uncatalogued after VSX/SIMBAD/Gaia-variability layers, 56
+3,000 stars selected as Gaia red dwarfs (M_G >= 6, bp_rp >= 1.5), one sector each: 1,053 flare
+events, 200 tier A/B flare stars, 143 uncatalogued after VSX/SIMBAD/Gaia-variability layers, 56
 multi-event. Phase 3 re-screened 87 single-event objects across all sectors and added 9
-multi-event candidates. With the phase-1 survivor TIC 436998130, the claimed pool was 30.
+multi-event candidates. With the phase-1 survivor TIC 436998130, the claimed pool was 30. Those
+sample counts describe the screen as run; the Gaia parameters behind the dwarf selection were
+wrong for every standing member (below), so no sample-level red-dwarf claim stands until the
+full-sample counterpart mismatch rate is measured.
 
-MAJOR CORRECTION (2026-12-11, PSF resolution 2026-12-12): wide-grid difference-image
+FIRST MAJOR CORRECTION (2026-12-11, PSF resolution 2026-12-12): wide-grid difference-image
 centroiding of all 30 claimed members, then multi-sector PSF-fit localisation of the
-survivors (all sectors, events re-detected per sector), leaves 4 standing. TIC 448331621
-is a neighbour blend (centroid offset 0.67 px at 6.3 sigma over 84 events/7 sectors, PSF
-offset NW every sector toward Gaia 5847041384428074368, G 9.74 at 35.5 arcsec); TIC
-301866247 is downgraded inconclusive (5 events/2 sectors, PSF offset 1.39 px). Flagship
-TIC 294549967 passes: PSF-consistent 0.18 px (SNR 24.3), 208 events/6 sectors. TIC
-454132399 pass-weak and TIC 262822999 single-sector are kept flagged. 19 further members
-are neighbour-flare blends with centroid offsets
-0.67-1.23 px, including TIC 436998130 (0.78 px, 7.9 sigma, 5 sectors), both members originally
-called centroid-clean (TIC 222120643 at 1.16 px, TIC 317247383 at 0.78 px), and the strongest
-phase-3 object TIC 363088790 (1.17 px, 113 sigma). 5 more are localisation-inconclusive
-(difference peak below 2.3 sigma, offsets 0.55-1.05 px) and are withdrawn as unproven.
-Root cause, stated plainly: the original centroid measurement used a narrow 5x5-pixel
-window. Neighbour difference signal 25-80 arcsec from the target fell outside the window,
-so the truncated centroid sat on the target and neighbour flares passed as on-target. The
-same artifact forced corrections to the variable and planet batches. Wide-grid centroiding
-is now the permanent pipeline standard.
+survivors, left 4 standing and withdrew 26 (20 neighbour blends, 6 localisation-inconclusive,
+listed below). Root cause: the original centroid measurement used a narrow 5x5-pixel window.
+Neighbour difference signal 25-80 arcsec from the target fell outside the window, so the
+truncated centroid sat on the target and neighbour flares passed as on-target. Wide-grid
+centroiding is now the permanent pipeline standard.
+
+SECOND MAJOR CORRECTION (2026-12-14): the 4 survivors are not red dwarfs, and only 1 of the 4
+passes strict PSF localisation cleanly. The local Gaia join had attached each TIC to a faint
+G 19.2-20.9 neighbour 4.3-7.2 arcsec away. The true counterparts, 0.02-0.15 arcsec away at
+G 12.86-13.81 and consistent with Tmag 12.2-12.7, agree with the TIC catalogue GAIA ids.
+Root cause: the dwarf-sample cone was filtered by dwarf criteria, so the bright true
+counterpart was excluded and a faint red neighbour passed the filter. The same wrong join
+affected both localisation controls (TIC 448331621 true M_G 3.54, claimed 9.32;
+TIC 301866247 true M_G 0.03, claimed 9.62). Whether the full 3,000-star sample carries the
+same mismatch rate was not measured; that audit is owed before any sample-level claim from
+this screen is reused. "Uncatalogued red dwarf" does not stand for any member, and
+"no Gaia DR4 variability class" does not stand for TIC 294549967 (LPV, p=0.121).
+
+True Gaia DR4 counterparts (M_G from parallax, no extinction correction; these are reddened
+sightlines, for example TIC 294549967 E(B-V)=2.07 and distance about 4.2 kpc in the TIC
+catalogue, so intrinsic M_G is brighter still):
+
+| TIC | Gaia DR4 id | G | bp_rp | Parallax (mas) | True M_G | Previously claimed M_G | Gaia vari |
+|---|---|---|---|---|---|---|---|
+| TIC 294549967 | 5878203433728020864 | 13.81 | 2.364 | 0.242 | 0.73 | 9.91 | LPV p=0.121 |
+| TIC 446725988 | 5848258509440253696 | 12.86 | 0.844 | 0.706 | 2.10 | 8.34 | none |
+| TIC 454132399 | 5876437476307400448 | 13.46 | 2.007 | 0.467 | 1.81 | 12.57 | none |
+| TIC 262822999 | 5795494625728326912 | 13.13 | 1.858 | 0.103 | -1.80 | 10.11 | none |
+
+None meets M_G >= 6, and TIC 446725988 also fails bp_rp >= 1.5. TIC effective temperatures
+where present (TIC 454132399 5143 K, TIC 262822999 4006 K) also do not describe red dwarfs.
+
+Strict PSF re-audit (2026-12-14, per-sector sky frame, gate offset < 0.5 px and SNR >= 2.5,
+offsets quoted both vs the out-of-flare light centroid and vs the target; the vs-out number
+alone is not blend-sensitive because the out centroid is pulled toward bright neighbours, as
+the blend control shows: 1.944 px vs out but 2.897 px vs target, directions aligned NW):
+
+- TIC 294549967, PASS, the only clean pass: stack 0.178 px vs out, 0.283 px vs target,
+  SNR 24.3, per-sector angles vs target scatter (Rayleigh R=0.23, p=0.74), so the small stack
+  offset is averaging of noise, not cancellation. A capable red neighbour exists (G 15.57,
+  21.9 arcsec NW) but the PSF position is not toward it.
+- TIC 446725988, flagged, reference-dependent: 0.107 px vs the blended out-of-flare centroid
+  is the number previously quoted as on-target; vs the target the stack sits 0.556 px away,
+  outside the 0.5 px gate, with per-sector positions consistently NW (weighted Rayleigh
+  Rw=0.92, pw=0.041), coinciding with the neighbour-pulled out centroid. The nearest Gaia
+  source to the PSF centre (G 17.31, 1.8 arcsec away) would need about 210% median intrinsic
+  brightening under a crude dilution model, implausible as the sole source but not excluded.
+  Only 5 raw events in 4 sectors (4 post-veto). Not PSF-confirmed on-target.
+- TIC 454132399, flagged, strict FAIL: stack 0.325 px vs out passes only by cancellation.
+  Neither event sector is on-target (sector 12 offset 0.67 px vs out, sector 38 offset
+  1.31 px vs out and 1.94 px vs target, near-opposite directions), the fit sigma sits at the
+  2.5 px bound, and a capable bright red neighbour (G 13.10, bp_rp 2.42, 32 arcsec east)
+  exists. Any claim of multi-sector same-direction on-target localisation is false here.
+- TIC 262822999, flagged, single sector: 0.637 px vs out, 0.816 px vs target in sector 12
+  only, and a +2.37 d phase-shift null in the same sector returns 0.710 px at nearly the
+  same position, so the offset carries no localisation either way. No multi-sector test is
+  possible.
+
+Event recount (2026-12-14, all sectors, corrected QLP column) reproduces the earlier event
+list exactly: 348 events including both controls, identical peak times and amplitudes, and
+the per-star maxima below are exact. The earlier Measured table mixed scopes without labels:
+the TIC 294549967 row (29 events, equivalent duration 3,134 s) was sector 38 only against
+208 events and 14,811 s all-sector; the TIC 454132399 row (6 events, 2,090 s) was sector 12
+only against 43 events and 6,160 s all-sector; the TIC 446725988 equivalent duration of
+196 s excluded the sector-11 event against 305 s post-veto all-sector. The table below uses
+all-sector post-veto totals throughout.
+
+Rotation-period candidates (new information; the earlier entry claimed no period). Periods
+are measured in the TESS aperture, and an aperture period does not by itself prove the signal
+is on the target: the withdrawn blend control TIC 448331621 shows a clean aperture period at
+0.42967 d, top short-period peak in both SAP and corrected columns. Each candidate below
+inherits the PSF verdict for its star.
+
+- TIC 454132399: strong aperture candidate P = 0.15229 d (3.65 h), per-sector peaks at
+  0.15225-0.15234 d in all 7 sectors, shuffle FAP 0.002, SAP support at the candidate,
+  semi-amplitude decaying from 23,271 ppm (sector 38) to 613 ppm (sector 101). Because the
+  strict PSF gate fails for this star, this is a period in the aperture, not a rotation
+  period established on the target.
+- TIC 294549967: multi-periodic, not one period. Sectors 38/65 peak at 0.14632 d
+  (semi-amplitude about 7,700-8,500 ppm), sectors 99/100/102 at 0.1377 d, sector 101 at
+  0.1569 d, with the same trio in SAP. Quoting a single rotation period would hide the
+  structure; differential rotation and spot-latitude migration are not separated here.
+- TIC 446725988: weak 0.529-0.532 d peak without SAP support; not claimed.
+- TIC 262822999: no period.
+
+Catalogue layer (2026-12-14, exact and 21 arcsec positional, positive controls recovered):
+VSX, ASAS-SN, Prsa, Villanova, IJspeert and Kostov all return zero for the 4 members and
+both controls, which closes the ASAS-SN gap the earlier entry stated. Gaia DR4 classifier:
+TIC 294549967 LPV p=0.121; the other three have no class. Not done: ZTF/ATLAS flare
+catalogues, SIMBAD re-audit, Gaia variability sub-tables beyond the classifier, and the
+full-sample counterpart mismatch rate. Absence is claimed only where checked.
 
 Detector: QLP det_flux/kspsap_flux, rolling-median detrend, peak >= max(5 sigma, 1,000 ppm),
 >= 2 cadences above 3 sigma, duration < 1 d, fast rise, return to baseline, 0.3 d segment-edge
@@ -115,15 +219,16 @@ false alarm, traced to a sector-12 systematic.
 
 ## Measured
 
-Surviving batch (wide-grid + PSF verdicts; on-target-consistent = offset < 0.5 px with difference
-peak >= 3 sigma, formal sigma above 3 only because bootstrap errors are small):
+Standing batch, 1 clean + 3 flagged. Events, amplitudes and equivalent durations are
+all-sector post-veto totals; PSF offsets are stack values vs the out-of-flare centroid and
+vs the target (gate < 0.5 px vs target, SNR >= 2.5):
 
-| TIC | Events | Max amplitude (ppm) | Total equiv. duration (s) | M_G | Wide-grid verdict | Offset (px) | Offset sigma | Diff peak sigma |
+| TIC | Events (all sectors, post-veto) | Max amplitude (ppm) | Total equiv. duration (s) | True M_G | bp_rp | PSF vs out (px) | PSF vs target (px) | Standing |
 |---|---|---|---|---|---|---|---|---|
-| TIC 294549967 | 29 | 156,037 | 3,134 | 9.91 | centroid-clean | 0.25 | 1.5 | 6.3 |
-| TIC 454132399 | 6 | 111,852 | 2,090 | 12.57 | on-target-consistent | 0.46 | 5.3 | 10.9 |
-| TIC 446725988 | 4 | 21,638 | 196 | 8.34 | on-target-consistent | 0.14 | 8.1 | 41.7 |
-| TIC 262822999 | 2 | 18,265 | 265 | 10.11 | on-target-consistent | 0.14 | 9.0 | 11.8 |
+| TIC 294549967 | 208 (6 sectors) | 156,037 | 14,811 | 0.73 | 2.364 | 0.178 | 0.283 | clean PASS |
+| TIC 446725988 | 4 (4 event sectors; 5 raw) | 21,638 | 305 | 2.10 | 0.844 | 0.107 | 0.556 | flagged, reference-dependent |
+| TIC 454132399 | 43 (2 event sectors of 7) | 111,852 | 6,160 | 1.81 | 2.007 | 0.325 (cancellation) | 0.465 (sigma at bound) | flagged, strict FAIL |
+| TIC 262822999 | 2 (sector 12 only; 3 raw) | 18,265 | 265 | -1.80 | 1.858 | 0.637 | 0.816 | flagged, single sector |
 
 Withdrawn (20 neighbour blends, 6 inconclusive; neighbour = brightest aligned TIC candidate
 within 90 arcsec, not a proven source):
@@ -160,17 +265,23 @@ within 90 arcsec, not a proven source):
 ## Confidence
 
 Judgment call, not a computed probability. Aperture contamination is the demonstrated risk:
-26 of 30 claimed members failed localisation. Of the 4 survivors, TIC 294549967 and
-TIC 446725988 are PSF-confirmed multi-sector; TIC 454132399 is pass-weak and TIC
-262822999 rests on a single sector, both flagged. Amplitudes are QLP
-aperture values and run diluted. No spectroscopy; rotation periods and flare energies in
-physical units are not claimed.
+26 of 30 claimed members failed localisation, and of the 4 who remained, only TIC 294549967
+passes strict target-referenced PSF localisation cleanly. TIC 446725988, TIC 454132399 and
+TIC 262822999 are flagged candidates, not PSF-confirmed on-target flare stars, and none of
+the 4 is a red dwarf on its true Gaia counterpart, so the physical reading of the flares
+(large fractional amplitudes on luminous, reddened stars, or on an unresolved companion or
+neighbour) is open. Amplitudes are QLP aperture values and run diluted. No spectroscopy;
+flare energies in physical units are not claimed. Rotation periods are aperture candidates
+with the caveat stated above, strongest for TIC 454132399 where localisation is weakest.
 
 ## Next
 
-Further-sector confirmation for the 2 flagged survivors and the 87 single-event ledger
-objects; ASAS-SN/ZTF/ATLAS flare catalogue layer; rotation-period measurement from spot
-modulation; ground-based photometry at Tmag 12.2-12.7 is feasible for the strongest members.
+Measure the Gaia counterpart mismatch rate across the full 3,000-star sample before reusing
+any sample-level claim from this screen. Further-sector and higher-resolution localisation
+for the 3 flagged members, starting with TIC 454132399 (capable red neighbour 32 arcsec
+east) and TIC 446725988 (consistent NW offset). Spectroscopy to establish what these stars
+are. ZTF/ATLAS flare catalogue layer, SIMBAD re-audit, and Gaia variability sub-tables.
+Ground-based photometry at Tmag 12.2-12.7 is feasible for the strongest members.
 
 ## Corrections
 
@@ -179,3 +290,12 @@ modulation; ground-based photometry at Tmag 12.2-12.7 is feasible for the strong
   Original narrow-window centroid verdicts are superseded in full; see Evidence.
 - 2026-12-12: multi-sector PSF-fit resolution corrected 6 to 4. TIC 448331621 removed as a
   neighbour blend; TIC 301866247 downgraded inconclusive. Flagship TIC 294549967 confirmed.
+- 2026-12-14: Gaia counterpart correction and strict PSF re-audit. The 4 standing members are
+  not red dwarfs (true M_G 0.73 / 2.10 / 1.81 / -1.80 against claimed 9.91 / 8.34 / 12.57 /
+  10.11; root cause a dwarf-filtered Gaia cone that excluded the bright true counterparts),
+  TIC 294549967 carries a Gaia DR4 LPV class (p=0.121), and the standing count is restated
+  as 1 clean + 3 flagged: TIC 446725988 flagged reference-dependent (0.556 px vs target, not
+  0.11 px on-target), TIC 454132399 strict PSF fail by sector cancellation, TIC 262822999
+  single-sector flagged with a reproducing null. Measured table restated in all-sector
+  post-veto totals. ASAS-SN/Prsa/Villanova/IJspeert/Kostov layers added, all zero.
+  Full-sample counterpart mismatch rate unmeasured and owed.

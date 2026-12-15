@@ -7,7 +7,7 @@ claim: Candidate shared orbit of two previously known eclipsing binaries, inferr
 claim_type: link
 kind: eclipsing binary quadruple candidate
 moving: false
-discoverer: Jiaren Lyu (@dongdimianlyu), analysis by OpenAI Codex
+discoverer: Jiaren Lyu (@dongdimianlyu)
 discovered_date: '2026-12-13'
 viewer: data-plot
 coords:
@@ -250,8 +250,8 @@ viewer_data:
         - 1.7028
 credit:
   observed_by: OGLE survey, Warsaw Telescope; VVV/VVVX and VIRAC2
-  measured_by: OGLE and VIRAC2 teams; timing measurements by OpenAI Codex
-  found_by: Jiaren Lyu (@dongdimianlyu), analysis by OpenAI Codex
+  measured_by: OGLE and VIRAC2 teams for photometry, AI-assisted analysis for eclipse timings
+  found_by: Jiaren Lyu (@dongdimianlyu)
 data:
   survey: OGLE-III/IV and VVV/VVVX VIRAC2
   release: OGLE 2026 collection; VIRAC2 2024 public release
@@ -294,3 +294,5 @@ OGLE public individual photometry is available at https://www.astrouw.edu.pl/ogl
 
 ## Corrections
 Initial candidate report.
+
+2026-12-14 — Updated the author line and clarified the timing measurement credit. Scientific results are unchanged.
