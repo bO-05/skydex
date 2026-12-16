@@ -2,11 +2,10 @@ name: check-finding
 
 on:
   pull_request:
-  push:
-    branches: [main]
-    paths:
-      - "findings/**"
-      - "report-astro-discovery.md"
+  workflow_dispatch:
+  schedule:
+    # Nightly full-repo hygiene audit (replaces per-push full scans so merges don't queue PRs)
+    - cron: "17 6 * * *"
 
 concurrency:
   group: check-finding-${{ github.actor }}-${{ github.event.pull_request.number || github.ref }}
@@ -23,22 +22,35 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
-        run: python3 -m pip install -q pyyaml certifi cryptography
-
-      - name: Load trusted checker scripts from base branch
+      - name: Load trusted checker scripts from base branch & detect changed files
+        id: diff
         if: github.event_name == 'pull_request'
         run: |
           git show "origin/${GITHUB_BASE_REF}:scripts/check_finding.py" > /tmp/check_finding.py
           git show "origin/${GITHUB_BASE_REF}:scripts/check_pr_policy.py" > /tmp/check_pr_policy.py
           git show "origin/${GITHUB_BASE_REF}:scripts/verify_ades_sig.py" > /tmp/verify_ades_sig.py 2>/dev/null || true
           git show "origin/${GITHUB_BASE_REF}:scripts/rubin_keys.json" > /tmp/rubin_keys.json 2>/dev/null || true
+          if git diff --name-only --diff-filter=ACMR "origin/${GITHUB_BASE_REF}...HEAD" -- 'findings/**/*.psv' | grep -q .; then
+            echo "needs_crypto=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needs_crypto=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" != "pull_request" ] || [ "${{ steps.diff.outputs.needs_crypto }}" = "true" ]; then
+            python3 -m pip install -q pyyaml certifi cryptography
+          else
+            # Fast-track PRs (especially follow-ups) without downloading compiled cryptography wheels
+            python3 -m pip install -q pyyaml certifi
+          fi
 
       - name: Enforce PR authorship ownership, deletion guard & rate limit
         if: github.event_name == 'pull_request'

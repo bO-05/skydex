@@ -8,7 +8,7 @@ claim_type: new discovery
 kind: merging-quasar-pair-candidate
 moving: false
 
-discoverer: "Bo / Project Aletheia (@0100001001101111)"
+discoverer: "Project Aletheia (@0100001001101111)"
 discovered_date: "2026-12-09"
 
 viewer: figure

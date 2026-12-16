@@ -13,7 +13,7 @@ discovered_date: '2026-12-13'
 credit:
   observed_by: ESA Gaia Mission (DR4 and DR3), DECaPS2, DSS2, and UKST GSC 2.3
   discovered_by: Jacob West-Roberts (@jwestrob)
-  measured_by: Jacob West-Roberts (@jwestrob), with Antigravity (Google DeepMind) as analysis agent
+  measured_by: "Jacob West-Roberts (@jwestrob), with AI agents (Antigravity / Gemini, Claude, Codex)"
 data:
   survey: Gaia DR4, DECaPS2, and DSS2
   release: Gaia DR4 gaia_source and spurious_signal, Gaia DR3, DECaPS2, and DSS2 Red
@@ -22,10 +22,10 @@ viewer: data-plot
 images:
   cutout: null
   fov_arcsec: 36
-  survey: auto
+  survey: decaps2
   blink_surveys:
+  - decaps2
   - dss2
-  - unwise
   figure: findings/assets/gaia-dr4-j0839-4758-hypervelocity-star/figure.webp
   figure_caption: 'Discovery summary for Gaia DR4 5329230094152932864 (J0839-4758). Panel A compares archival DSS2 Red imaging from February 1991 against DECaPS2 imaging from 2018 across a matched 29-arcsecond field, revealing a 5.2-arcsecond southward proper motion across empty sky. Panel B plots minimum Galactocentric speed versus distance against the local Milky Way escape speed near 558 km/s, highlighting the 5.40-sigma gap above the bound limit at 0.62 kpc. Panel C places the dereddened track of J0839-4758 on the empirical 70 pc Gaia DR4 color-magnitude diagram alongside blindly recovered D6 and LP 40-365 controls, ruling out normal cool white dwarfs by 13 to 21 standard deviations.'
 coords:

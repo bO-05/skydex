@@ -56,7 +56,9 @@ MAX_MERGES_PER_24H_CIRCUIT_BREAKER = 50
 MERGE_RETRY_DELAYS = (3, 6, 9)
 MAX_PR_FILES = 100
 FINDING_MD_RE = re.compile(r"^findings/([^/_][^/]*)\.md$")
+FINDING_SUB_RE = re.compile(r"^findings/(?:assets|code)/([^/_][^/]*)/")
 FOLLOWUP_MD_RE = re.compile(r"^findings/followups/([^/_][^/]*)/([^/_][^/]*)\.md$")
+FOLLOWUP_ANY_RE = re.compile(r"^findings/followups/([^/_][^/]*)/")
 PR_NUM_IN_COMMIT_RE = re.compile(r"(?:\(#(\d+)\)|Merge pull request #(\d+)\b)")
 
 
@@ -177,13 +179,53 @@ def post_pr_comment(
         note(f"- Warning: could not post PR comment (HTTP {code}: {err}).")
 
 
-def revalidate_site(secret: str) -> None:
+def extract_affected_slugs(files: list[dict[str, Any]]) -> list[str]:
+    """Return all finding/parent slugs affected by this PR, prioritizing follow-up parents first."""
+    followup_parents: list[str] = []
+    finding_slugs: list[str] = []
+    seen: set[str] = set()
+    for f in files:
+        fn = str(f.get("filename") or "")
+        mfu = FOLLOWUP_ANY_RE.match(fn)
+        if mfu and mfu.group(1) not in seen:
+            seen.add(mfu.group(1))
+            followup_parents.append(mfu.group(1))
+            continue
+        mf = FINDING_MD_RE.match(fn) or FINDING_SUB_RE.match(fn)
+        if mf and mf.group(1) not in seen:
+            seen.add(mf.group(1))
+            finding_slugs.append(mf.group(1))
+    return followup_parents + finding_slugs
+
+
+def write_github_output(values: dict[str, str]) -> None:
+    out_path = os.environ.get("GITHUB_OUTPUT")
+    if not out_path:
+        return
+    with open(out_path, "a", encoding="utf-8") as fh:
+        for k, v in values.items():
+            fh.write(f"{k}={v}\n")
+
+
+def revalidate_site(
+    secret: str,
+    slugs: list[str] | None = None,
+    authors: list[str] | None = None,
+    sha: str | None = None,
+) -> None:
     if not secret:
         note("- Revalidate skipped (`SKYDEX_REVALIDATE_SECRET` not set).")
         return
+    payload: dict[str, Any] = {}
+    if slugs:
+        payload["slugs"] = slugs
+    if authors:
+        payload["authors"] = authors
+    if sha and re.fullmatch(r"[0-9a-fA-F]{40}", sha):
+        payload["sha"] = sha
     req = urllib.request.Request(
         "https://skydex.org/api/revalidate",
-        data=b"{}",
+        data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {secret}",
             "Content-Type": "application/json",
@@ -193,9 +235,10 @@ def revalidate_site(secret: str) -> None:
     )
     try:
         with urllib.request.urlopen(req, timeout=15, context=SSL_CTX) as resp:
-            note(f"- Triggered instant `skydex.org` cache refresh (HTTP {resp.status}).")
+            detail = f" ({len(slugs)} slug(s))" if slugs else ""
+            note(f"- Triggered instant `skydex.org` cache refresh{detail} (HTTP {resp.status}).")
     except Exception as exc:
-        note(f"- Warning: `skydex.org` revalidate call failed ({exc}); ISR fallback will refresh within ~15s.")
+        note(f"- Warning: `skydex.org` revalidate call failed ({exc}); ISR fallback will refresh shortly.")
 
 
 def is_followup_or_update_pr(files: list[dict[str, Any]]) -> bool:
@@ -488,9 +531,25 @@ def main() -> int:
             continue
         break
     if mcode == 200 and isinstance(mres, dict) and mres.get("merged"):
+        merge_sha = str(mres.get("sha") or "").strip()
+        affected_slugs = extract_affected_slugs(files)
+        affected_authors = [pr_author] if pr_author else []
         note(f"### Auto-merged PR #{pr_number}")
-        note(f"- Squash-merged commit `{str(mres.get('sha') or '')[:8]}` after all checks passed.")
-        revalidate_site(revalidate_secret)
+        note(f"- Squash-merged commit `{merge_sha[:8]}` after all checks passed.")
+        revalidate_site(
+            revalidate_secret,
+            slugs=affected_slugs,
+            authors=affected_authors,
+            sha=merge_sha,
+        )
+        write_github_output(
+            {
+                "merged": "true",
+                "merge_sha": merge_sha,
+                "slugs_json": json.dumps(affected_slugs),
+                "authors_json": json.dumps(affected_authors),
+            }
+        )
 
         if len(slugs) == 1 and not followups:
             live_line = f"Published live at **https://skydex.org/{slugs[0]}**"

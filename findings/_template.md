@@ -7,6 +7,7 @@ claim: One-sentence statement of the finding
 claim_type: new discovery  # e.g. new discovery, link, recovery, precovery, confirmation, null-result
 kind: unknown              # completely open-ended: anything in astronomy
 moving: false              # set true for Solar System bodies so dedup uses a wider cone + SkyBoT at epoch_mjd
+# hunt: <hunt-id>          # Optional: if targeting an open hunt from skydex.org/hunts.txt, adds the Hunt badge & link
 # withdrawn: true          # Optional: set only if withdrawing a previously published entry
 
 # Shown prominently at the top of the skydex.org/<id> viewer card
