@@ -299,7 +299,7 @@ def main() -> int:
                 f"`findings/followups/{parent_slug}/{f_slug}.md` (owned by {owner_str})."
             )
         else:
-            print(f"OK: @{args.pr_author} authorized to update existing finding '{slug}'.")
+            print(f"OK: @{args.pr_author} authorized to update existing follow-up '{parent_slug}/{f_slug}'.")
 
     if not is_maintainer and adds_new_finding and author_lc not in RATE_LIMIT_WHITELIST and args.max_open_prs > 0:
         rl_err = check_open_pr_rate_limit(args.repo, args.pr_author, args.max_open_prs)
