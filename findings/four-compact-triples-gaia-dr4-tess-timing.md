@@ -67,8 +67,8 @@ data:
 known_check:
   date: "2026-12-14"
   sources: ["Gaia DR3 binary-star tables", "SIMBAD", "VizieR", "VSX (live site)", "arXiv", "Zenodo", "GitHub", "Roberts 2026 catalogue of 520 triple candidates", "Skydex repository, all text files, by identifier and position"]
-  result: "No earlier report of a third star found for any of the four. The inner eclipses of some were noticed before: TIC 152625504, 192089589 and 329854172 are in the unchecked eclipse-like signals of Kostov et al. 2025; Planodia (Yavuz 2026) lists TIC 152625504 and 219406758; Prizmic 2026 also has 219406758; TIC 329854172 is in Russell's 2026 sample of massive-companion candidates. Gaia DR3 listed TIC 219406758 as a single-lined binary with a 3.68 d period (17 observations), with no third star. Some very large files were not searched."
-reported_to: "Zenodo doi:10.5281/zenodo.25211576 (2026-12-14, not peer reviewed)"
+  result: "No earlier report of a third star found for any of the four. The inner eclipses of some were noticed before: TIC 152625504, 192089589 and 329854172 are in the unchecked eclipse-like signals of Kostov et al. 2025; Planodia (Yavuz 2026) lists TIC 152625504 and 219406758; Prizmic 2026 also has 219406758; TIC 329854172 is in Russell's 2026 sample of massive-companion candidates. Its 3.073 d inner pair was also labelled an eclipsing binary in the Astronet-Triage-v2 training set of Tey et al. 2023 (AJ 165, 95). Gaia DR3 listed TIC 219406758 as a single-lined binary with a 3.68 d period (17 observations), with no third star. Some very large files were not searched."
+reported_to: "Zenodo doi:10.5281/zenodo.25211576 (2026-12-14, not peer reviewed; version 2 with one added credit: doi:10.5281/zenodo.25305441, 2026-12-16)"
 ---
 
 ## Evidence
@@ -112,4 +112,4 @@ Computed: for a random outer period, the chance of fitting as well as Gaia's is 
 `python3 findings/code/four-compact-triples-gaia-dr4-tess-timing/check.py` (needs numpy) recomputes the two formula-based chi2 columns from the attached files. The three-body simulation and the image measurements are described in the Zenodo note and are not part of this script.
 
 ## Corrections
-None.
+- 2026-12-16: added an earlier credit that was missed: Tey et al. 2023 (AJ 165, 95; labels at doi:10.5281/zenodo.7411579) had labelled the 3.073 d inner pair of TIC 329854172 as an eclipsing binary. They did not mention a third star. The Zenodo note was updated to version 2 (doi:10.5281/zenodo.25305441) with the same credit.

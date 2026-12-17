@@ -11,9 +11,15 @@ discoverer: Craig Vander Galien (@CraigVG)
 discovered_date: '2026-12-14'
 viewer: data-plot
 images:
-  cutout: null
+  figure: https://raw.githubusercontent.com/CraigVG/skydex/b02aff1c0049b0c36706e445ac49d01a61a8d8ea/findings/assets/wdj0042-5753-rapid-modulation/figure.png
   survey: auto
-  fov_arcsec: 40
+  cutout: https://raw.githubusercontent.com/CraigVG/skydex/b02aff1c0049b0c36706e445ac49d01a61a8d8ea/findings/assets/wdj0042-5753-rapid-modulation/field.jpg
+  cutout_label: unWISE · north up, east left
+  crosshair: false
+  fov_arcsec: 204.8
+  scale_label: 204.8″ field
+  figure_caption: Gaia DR4 G magnitudes folded at 7.793947 minutes. Error bars are photometric uncertainties.
+    Field for context only. unWISE / NASA/JPL-Caltech / D. Lang (Perimeter Institute) (CC BY 4.0).
 coords:
   ra_deg: 10.505964198970085
   dec_deg: 57.89278591746497
@@ -346,7 +352,11 @@ A search of 89 Gaia G transits finds a 7.793947 minute brightness cycle at this 
 
 I fitted separate zero points by ZTF object or Pan-STARRS1 filter and changed the signs of null residuals by whole observing night. At the Gaia frequency, 0 of 9,999 ZTF g trials and 21 of 9,999 Pan-STARRS1 trials equalled or exceeded the measured improvement over constant brightness. These are targeted tests. They do not give a false alarm rate for the original search.
 
+[Sky field](https://www.legacysurvey.org/viewer/jpeg-cutout?ra=10.505964198970085&dec=57.89278591746497&pixscale=0.4&size=512&layer=unwise-neo7) · [unWISE / NASA/JPL-Caltech / D. Lang (Perimeter Institute)](https://www.legacysurvey.org/acknowledgment/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). North is up and east is left. The survey mosaic provides context only. The plotted data test the claim.
+
 ## Measured
+
+[Open the full plot](https://raw.githubusercontent.com/CraigVG/skydex/b02aff1c0049b0c36706e445ac49d01a61a8d8ea/findings/assets/wdj0042-5753-rapid-modulation/figure.png). Gaia DR4 G magnitudes folded at 7.793947 minutes. Error bars are photometric uncertainties.
 
 The Gaia semi-amplitude is 0.0996 ± 0.0048 mag. The 56 ZTF g measurements within 0.5 arcsec give 0.145 ± 0.025 mag at that frequency. The 51 Pan-STARRS1 detections give 0.103 ± 0.018 mag. The three series span 13.23 years. The plot uses Gaia G with phase zero at BMJD 58000 TDB.
 
@@ -356,7 +366,7 @@ A common-phase, constant-period solution of 467.636849 ± 0.000026 s fits the lo
 
 ## Confidence
 
-The photometric period is well supported. A rotation period twice as long is possible if two regions contribute similar signals. No mass, magnetic field, orbital period or gravitational-wave classification follows from the light curve alone.
+Vetted (checked by two independent AI reviews) for the brightness period. The photometric period is well supported. A rotation period twice as long is possible if two regions contribute similar signals. No mass, magnetic field, orbital period or gravitational-wave classification follows from the light curve alone.
 
 ## Left out
 
@@ -364,11 +374,11 @@ I required at least five Gaia CCD measurements and rejected flagged transits. ZT
 
 ## Open questions
 
-High-speed multicolour photometry could reveal additional pulsation frequencies or alternating cycles. Spectroscopy could test magnetism or binarity. Earlier surveys checked include [Lin et al.](https://doi.org/10.3847/1538-4357/ae9d7d) and [Burdge and Householder](https://arxiv.org/abs/2612.20959), including their tabulated periods.
+Follow-up is welcome to test the origin of this modulation. High-speed multicolour photometry could reveal additional pulsation frequencies or alternating cycles. Spectroscopy could test magnetism or binarity. Earlier surveys checked include [Lin et al.](https://doi.org/10.3847/1538-4357/ae9d7d) and [Burdge and Householder](https://arxiv.org/abs/2612.20959), including their tabulated periods.
 
 ## Reproduce
 
-Run `python3 findings/code/wdj0042-5753-rapid-modulation/rebuild.py` with NumPy, SciPy and Astropy. The file contains barycentric midpoints and fit errors including floors of 0.006, 0.012 and 0.015 mag for Gaia, ZTF and Pan-STARRS1. The group column specifies the fitted intercept. The ground data use the Palomar and Haleakalā observing sites.
+[Data and analysis](https://doi.org/10.5281/zenodo.25270635). Run `python3 findings/code/wdj0042-5753-rapid-modulation/rebuild.py` with NumPy, SciPy and Astropy. The file contains barycentric midpoints and fit errors including floors of 0.006, 0.012 and 0.015 mag for Gaia, ZTF and Pan-STARRS1. The group column specifies the fitted intercept. The ground data use the Palomar and Haleakalā observing sites.
 
 ## AI disclosure
 
@@ -376,4 +386,4 @@ Google Gemini searched the Gaia time series and examined candidate interpretatio
 
 ## Corrections
 
-None at posting.
+2026-12-16 · Added images of the field and measurements. Clarified the scope of internal checks. The measurements are unchanged.

@@ -3,7 +3,7 @@ id: nscn-v3x-0065
 name: "nscn-v3x-0065"
 short_description: "A candidate uncatalogued body beyond Neptune: 13 checked positions in public DECam images of February 2019"
 subtitle: "Candidate · uncatalogued trans-Neptunian body · 13 positions on 4 nights, checked twice"
-claim: "A faint moving source in 13 public DECam exposures on 4 nights in February 2019, measured blind and measured again blind by a second session, moves as one body beyond Neptune, lies on the orbit fitted to 15 NOIRLab Source Catalog detections of 2017 to 2019, and on 2026-12-14 matched nothing in the Minor Planet Center's files: an uncatalogued candidate, its 13 positions submitted to the MPC by the poster on 2026-12-14, possibly found before by another searcher."
+claim: "A faint moving source in 13 public DECam exposures on 4 nights in February 2019, measured blind and measured again blind by a second session, moves as one body beyond Neptune, lies on the orbit fitted to 15 NOIRLab Source Catalog detections of 2017 to 2019, and on 2026-12-14 matched nothing in the Minor Planet Center's files: an uncatalogued candidate, its 13 positions submitted to the MPC by the poster on 2026-12-14. Gioele Cerati found the same body independently and, by his dated account, earlier (GCS0048)."
 claim_type: uncatalogued candidate
 status: candidate
 kind: trans-neptunian-object-candidate
@@ -13,6 +13,7 @@ discovered_date: "2026-12-13"
 viewer: solar-orbit
 identifiers:
   - "nscn-v3x-0065 (working name; trkSub n3ac in the attached ADES file)"
+  - "GCS0048 (Gioele Cerati's name for the same body)"
 coords:
   ra_deg: 149.716459
   dec_deg: 7.229980
@@ -44,8 +45,8 @@ summary_rows:
     value: "a 44.93 au · e 0.102 · i 13.58°"
     dim: "heliocentric · fitted to 15 catalogue detections, 2017–2019 · the 13 image positions lie on it"
   - label: MPC
-    value: "not reported"
-    dim: "no position of this body has been sent to the MPC; no designation"
+    value: "reported 2026-12-14"
+    dim: "the 13 attached positions, sent by the poster; no designation when last checked, 2026-12-14"
   - label: next
     value: "opposition about 2027-02-27"
     dim: "RA 158.45°, Dec +6.03° · place known to 5.1″ × 0.4″ (1σ) on that orbit"
@@ -96,7 +97,7 @@ reproduce:
 credit:
   observed_by: "Archival DECam exposures on the Blanco 4-m telescope at Cerro Tololo (W84). Image positions: programme 2019A-0305 (PI Drlica-Wagner; observers in the headers: Keith Bechtol, Mitch McNanna, Sid Mau, Douglas Tucker, Clara Martinez-Vasquez). Catalogue detections of the orbit also from 2014B-0404 (PI Schlegel) and 2017A-0060 (PI Crnojevic)"
   measured_by: "AI agent sessions directed by the poster: one linked the catalogue detections, a second fitted the orbit and found the body in images, a third measured the 13 positions blind, a fourth measured them again blind"
-  found_by: "Sergiy Usatyuk (@Rasbora1337), with AI agent sessions under the poster's direction"
+  found_by: "Sergiy Usatyuk (@Rasbora1337), with AI agent sessions under the poster's direction. Found earlier, by his dated account, and independently by Gioele Cerati as GCS0048"
 data:
   survey: "DECam single exposures (InstCal CCDs) of programme 2019A-0305, February 2019; detections from NOIRLab Source Catalog DR2, 2017–2019"
   release: "Public archive data as served in December 2026"
@@ -107,6 +108,7 @@ known_check:
     - "MPC files of 2026-12-14 15:12 UTC, read whole: MPCORB.DAT and DAILY.DAT (1,599,614 orbits) followed to the 13 observation times and to 2026-12-14: no orbit within 2′ of the body at any of them. The Isolated Tracklet File (8,895,975 observations read), 2000–2027, along the body's track: none within max(30″, 5σ), the nearest 271″ away. All 932 principal designations of 2025 to March 2026 in the MPC's identification file (as served, last changed 2026-06-03) have orbits in those files, so all were in that screen; a later designation without a published orbit could not be searched. The same search on the MPC files of 2026-12-14 04:05 UTC found the same."
     - "JPL sb_ident and MPChecker, read-only, at the body's place on 2019-02-09 and 2019-02-25 (1σ 0.03–0.04″) and on 2026-12-14 at 15:00 UTC (1σ 5.2″ × 1.0″), asked again on 2026-12-14 at about 15:15 UTC: nothing within 2′. The nearest are main-belt asteroids: (294793) 2008 CX70 at 186″ (2019-02-09), 2025 NN405 at 151″ (2019-02-25, JPL's orbit) and (410225) 2007 SN15 at 132″ (2026-12-14, a 2.38 au), the only object within 2.5′. Asked first at about 06:25 UTC the same day: the same at the 2019 places."
     - "Skydex findings, read whole at commit 6811e07d (2026-12-14 15:04 UTC), and the public lists cited by Skydex entries, matched by a separate session (Skydex commit 14e750e3, 2026-12-14 02:21 UTC): the body is in none of them."
+    - "Gioele Cerati's follow-up to this entry, posted 2026-12-15: the body is GCS0048 of his own search, which had not been public. He gives no positions; he finds four of his five on exposures of our file, 0.04–0.07″ from ours, and the fifth on 2019-02-16. None of the 464 bodies in his public Skydex catalogue, read 2026-12-16, is this one."
   result: "No catalogued or reported object found at the body's places. Not searchable: a 2025–2026 designation that has no published orbit yet, and lists that publish no positions."
 reported_to: "Minor Planet Center, 2026-12-14 15:33:19 UTC, submission 2026-12-14T15:33:19.531_0000CPN0 (accepted for processing; trkSub n3ac, station W84): the 13 attached positions, submitted by the poster before this entry was posted. No other position of this body has been sent to the MPC or to anyone else."
 ---
@@ -188,7 +190,11 @@ background galaxy (Legacy Surveys DR10, g 23.2).
 - **Same programme, same nights.** The image positions and the 2019 catalogue detections come from exposures of the
   same programme, often minutes apart. They are independent exposures, not an independent telescope.
 - **Not new, only uncatalogued.** Nothing at the Minor Planet Center matched on 2026-12-14. That says the body is not
-  catalogued with a published orbit; it does not say no one has seen it.
+  catalogued with a published orbit. Someone else had seen it: Gioele Cerati (next point).
+- **Found independently by another searcher.** Gioele Cerati holds the body as GCS0048 from his own search of DECam images.
+  He reports four of his five positions on exposures of our file (2019-02-08 and 02-09), 0.04–0.07″ from ours, and one
+  orbit through his and ours. His positions are not public, so we have not repeated that comparison. His measuring is
+  separate from ours; on those four exposures the pixels are the same.
 
 ## Left out
 
@@ -197,7 +203,10 @@ background galaxy (Legacy Surveys DR10, g 23.2).
   and 06:32 UTC), under the S/N 7 the file requires. Two others: one with the body blended with a galaxy
   (2019-02-10 05:06), one with the body on masked pixels (2019-02-10 05:44).
 - Found by the third session and not in this entry:
-  - single positions on 2017-04-25, 2018-03-19, 2019-02-16 and 2019-02-26;
+  - single positions on 2017-04-25, 2018-03-19, 2019-02-16 and 2019-02-26. The one of 2019-02-16 is the night Gioele Cerati
+    also has. Measured again on 2026-12-16: S/N 9.4, 0.16″ from the orbit of the 13 positions alone (1σ of the position
+    0.05″ per coordinate, of the orbit 0.24″ in RA and 0.15″ in Dec), with nothing at the place on other dates. It stays out of the file
+    because it is a single position on its night;
   - a night of 2014-05-26 where the body sits on a faint catalogued source.
 
 ## Open questions
@@ -240,6 +249,12 @@ positions until its own were committed.
 
 `discovered_date` is 2026-12-13, the day the body was first seen in images.
 
+**Gioele Cerati's dates**, by his account: a possible link on 2026-11-14, confirmed in images on 2026-11-26, catalogued as
+GCS0048 on 2026-12-05, made public on 2026-12-15. All but the last are before ours. He attached a timestamp proof; we
+checked that it ties a list of files to Bitcoin blocks of 2026-12-05 (the first at 10:28 UTC). The list itself is not
+public, so that GCS0048 is in it rests on his word, which we have no reason to doubt. This entry was the first public
+post of the body, and its 13 positions are the only report of it to the Minor Planet Center that either of us made.
+
 The positions come from archival exposures of the Dark Energy Camera (DECam) on the NSF Víctor M. Blanco 4-meter
 Telescope at Cerro Tololo Inter-American Observatory (W84). They are NOIRLab programme 2019A-0305 (PI
 Drlica-Wagner); the exposures' headers name the observers Keith Bechtol, Mitch McNanna, Sid Mau, Douglas Tucker and
@@ -258,3 +273,6 @@ providers' own acknowledgement texts, verbatim, are in the attached `acknowledge
 ## Corrections
 
 - 2026-12-14: first posting.
+- 2026-12-16: Gioele Cerati's independent and, by his dated account, earlier finding of the same body (GCS0048) added, with credit
+  and dates; the night of 2019-02-16 measured again; the summary row "MPC" said "not reported", which was wrong: the 13
+  positions were submitted on 2026-12-14, as `reported_to` says. Attached files unchanged.

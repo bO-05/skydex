@@ -47,6 +47,11 @@ except ImportError:
     _ades_sig = None
 
 try:
+    import uat as _uat  # type: ignore[import-not-found]
+except ImportError:
+    _uat = None
+
+try:
     import yaml
 except ImportError:
     print("ERROR: PyYAML is required (`pip install pyyaml`).", file=sys.stderr)
@@ -859,7 +864,7 @@ def load_all_findings(exclude: pathlib.Path | None = None) -> list[tuple[pathlib
             continue
         if exclude is not None and p.resolve() == exclude.resolve():
             continue
-        meta, _, err = parse_frontmatter(p)
+        meta, body, err = parse_frontmatter(p)
         if meta and not err:
             entries.append((p, meta))
     return entries
@@ -1128,7 +1133,7 @@ def main() -> int:
             md_lines.append(f"- **Data / code receipt** `{rel}` — `sha256:{sha}…`")
             continue
 
-        meta, _, err = parse_frontmatter(p)
+        meta, body, err = parse_frontmatter(p)
         if err or meta is None:
             hard_errors.append(f"`{rel}`: {err}")
             continue
@@ -1311,6 +1316,24 @@ def main() -> int:
             rows.append(viewer_check)
         if repro_check is not None:
             rows.append(repro_check)
+        if _uat is not None:
+            rows.append(_uat.validate_uat_field(meta))
+
+        # Advisory readability check (strictly non-blocking)
+        body_words = len(body.split())
+        readability_notes: list[str] = []
+        if body_words > 900:
+            readability_notes.append(
+                f"body is {body_words} words (target ~250-500 words; move exhaustive tables/logs to findings/code/<id>/)"
+            )
+        if re.search(r"\bsha[-_ ]?256\b", body, re.IGNORECASE):
+            readability_notes.append(
+                "mentions SHA256 in body prose (file hashes are verified automatically; omit from narrative)"
+            )
+        if readability_notes:
+            rows.append(("Readability (advisory)", "ADVISORY", "; ".join(readability_notes)))
+        else:
+            rows.append(("Readability (advisory)", "OK", f"{body_words} words"))
 
         # Verify any attached Rubin X-ADES-SIG signed PSV files under findings/code/<id>/ or reproduce.files
         if _ades_sig is not None:

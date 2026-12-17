@@ -7,6 +7,7 @@ on:
     paths:
       - "findings/**"
       - "!findings/_timestamps.json"
+      - "!findings/_aliases.json"
       - "report-astro-discovery.md"
 
 permissions:
@@ -158,7 +159,7 @@ jobs:
           SLUGS_JSON: ${{ needs.revalidate-fast.outputs.slugs_json }}
           AUTHORS_JSON: ${{ needs.revalidate-fast.outputs.authors_json }}
         run: |
-          python3 -m pip install -q certifi cryptography || true
+          python3 -m pip install -q certifi cryptography pyyaml || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -167,11 +168,12 @@ jobs:
             git fetch origin main --quiet
             git reset --hard origin/main --quiet
             python3 scripts/generate_timestamps.py
-            if git diff --quiet -- findings/_timestamps.json; then
+            python3 scripts/generate_aliases.py --limit 25 || true
+            if git diff --quiet -- findings/_timestamps.json findings/_aliases.json; then
               break
             fi
-            git add findings/_timestamps.json
-            git commit -m "chore: update findings/_timestamps.json [skip ci]"
+            git add findings/_timestamps.json findings/_aliases.json
+            git commit -m "chore: update findings/_timestamps.json and _aliases.json [skip ci]"
             if git push origin main; then
               pushed=true
               break

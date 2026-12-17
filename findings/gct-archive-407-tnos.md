@@ -1,9 +1,9 @@
 ---
 id: gct-archive-407-tnos
 name: "GCT survey (lead: GCT0136)"
-batch_count: 464
-short_description: "464 distant Solar System objects found by one amateur in public telescope archives"
-claim: "464 trans-Neptunian objects, Centaurs and other distant objects found in public archival images (mainly DECam, plus CFHT MegaCam and Subaru HSC) and not identified with any known object at registration: 457 with an orbit from at least two oppositions and 7 seen at one opposition only (GCT0514, GCT0516 and GCT0517 on unusual orbits, with their own pages; GCT0518, GCT0538 and the Jupiter Trojans GCT0521 and GCT0522); 379 have been submitted to the MPC and 2 are now designated (2026 WM7, 2026 XB1)."
+batch_count: 465
+short_description: "465 distant Solar System objects found by one amateur in public telescope archives"
+claim: "465 trans-Neptunian objects, Centaurs and other distant objects found in public archival images (mainly DECam, plus CFHT MegaCam and Subaru HSC) and not identified with any known object at registration: 458 with an orbit from at least two oppositions and 7 seen at one opposition only (GCT0514, GCT0516 and GCT0517 on unusual orbits, with their own pages; GCT0518, GCT0538 and the Jupiter Trojans GCT0521 and GCT0522); 380 have been submitted to the MPC and 2 are now designated (2026 WM7, 2026 XB1)."
 claim_type: new discovery
 status: candidate
 kind: trans-neptunian-object-candidates
@@ -16,22 +16,22 @@ identifiers:
   - "arXiv:2611.14330"
 summary_rows:
   - label: objects
-    value: "464: 457 with orbits from ≥ 2 oppositions, 7 single-opposition"
+    value: "465: 458 with orbits from ≥ 2 oppositions, 7 single-opposition"
     dim: "median arc 4.1 yr · 3–76 nights each"
   - label: classes
-    value: "145 hot classical · 75 scattered disk · 58 plutinos · 52 cold classical"
+    value: "146 hot classical · 75 scattered disk · 58 plutinos · 52 cold classical"
     dim: "34 scattering · 28 detached · 25 other resonant · 14 Centaurs · 7 extreme TNOs · 6 Neptune Trojans · 3 retrograde · 2 Jupiter Trojans"
   - label: lead object
     value: "GCT0136: retrograde, i 110°, a ≈ 208 AU (barycentric), q 22.8 AU"
     dim: "Find_Orb, 38 positions 2015–2023, rms 0.10″"
   - label: MPC
-    value: "379 of 464 submitted (Oct–Dec 2026)"
+    value: "380 of 465 submitted (Oct–Dec 2026)"
     dim: "2 designated: 2026 WM7, 2026 XB1 · others pending"
   - label: overlap
     value: "13 also posted here by others"
     dim: "listed in catalog.csv, column also_reported_by"
 viewer_data:
-  export_pill: "464 TNOs and Centaurs · archival DECam, CFHT, HSC · lead GCT0136 retrograde"
+  export_pill: "465 TNOs and Centaurs · archival DECam, CFHT, HSC · lead GCT0136 retrograde"
   orbits_file: findings/code/gct-archive-407-tnos/catalog.csv
   el:
     a: 214.669879
@@ -99,7 +99,7 @@ reproduce:
   command: null
   files:
     - path: findings/code/gct-archive-407-tnos/catalog.csv
-      label: "Catalog of the 464 objects: class, a, e, i, q, Q, node, argument of perihelion, H, arc, nights, MPC status, overlaps"
+      label: "Catalog of the 465 objects: class, a, e, i, q, Q, node, argument of perihelion, H, arc, nights, MPC status, overlaps"
     - path: findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part2_part1.psv
       label: "ADES (PSV) as sent to the MPC, submission 2026-12-10T20:12:25.155_0000COa5: 5 objects (GCT0049, GCT0052, GCT0053, GCT0118, GCT0208)"
     - path: findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part1_part1.psv
@@ -204,7 +204,7 @@ known_check:
   date: "2026-12-10"
   sources: ["MPCORB.DAT and Distant.txt (MPC), MPC comet list, checked per object at registration (Oct–Dec 2026) with orbit fits counted", "Skydex findings (orbit and same-exposure position match, 2026-12-10)"]
   result: "No identification with known numbered or designated objects at registration. 13 objects match candidates later or independently posted on Skydex by others (see catalog.csv)."
-reported_to: "MPC: 379 of 464 submitted (2 designated: 2026 WM7, 2026 XB1; the rest pending). The other 85: not yet."
+reported_to: "MPC: 380 of 465 submitted (2 designated: 2026 WM7, 2026 XB1; the rest pending). The other 85: not yet."
 ---
 
 ## Evidence
@@ -270,3 +270,4 @@ AI disclosure: the search, the fits and the checks were run with AI agents (Clau
 - 2026-12-13: MPC count updated to 355 of 438: 143 more objects were submitted to the MPC on 13 Dec 2026 as part of the archival backlog (submission IDs 2026-12-13T09:12:59.460_0000COyL to 2026-12-13T09:14:14.234_0000COyR, all accepted for processing). submitted_to_mpc updated in catalog.csv; no other change.
 - 2026-12-14: +19 objects with orbits from 2 or more oppositions (archival CFHT MegaCam 2011–2025), total 457: GCT0527, GCT0528, GCT0529, GCT0530, GCT0531, GCT0532, GCT0533, GCT0534, GCT0535, GCT0536, GCT0537, GCT0543, GCT0544, GCT0545, GCT0546, GCT0547, GCT0548, GCT0549, GCT0550. All accepted by the MPC for processing (submission IDs 2026-12-14T11:01:50.233_0000CP9v to 2026-12-14T11:06:10.363_0000CPAJ). GCT0519 updated with its 2021 DECam observations (2026-12-14T11:01:38.035_0000CP9u): arc 2021–2022, 2 oppositions, new elements in catalog.csv. MPC count updated to 374 of 457. Orbital elements only, no positions.
 - 2026-12-15: +7 objects, total 464. GCT0551, GCT0552, GCT0553 and GCT0554: orbits from 2 oppositions (archival CFHT MegaCam 2009–2011), submitted to the MPC (submission IDs 2026-12-14T12:16:22.153_0000CPDz to 2026-12-14T12:16:56.461_0000CPE2). GCT0555 and GCT0556: orbits from 2 or more oppositions (archival DECam 2016–2021), not yet submitted. GCT0538: one opposition (DECam 2021, 26 nights, 133 days), submitted to the MPC (2026-12-14T11:03:54.526_0000CPA7). MPC count updated to 379 of 464. Orbital elements only, no positions.
+- 2026-12-16: +1 object, total 465. GCT0139: second opposition found in archival DECam images of 2019, so its orbit now rests on 2019 and 2025–2026 (23 positions on 16 nights; hot classical, a 43.70 AU, e 0.098, i 10.8°). Its 2025–2026 positions were accepted by the MPC for processing; the 2019 ones are not yet submitted. GCT0555 and GCT0556: elements refreshed after their positions were re-measured. MPC count 380 of 465. Orbital elements only, no positions.

@@ -28,6 +28,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import random
 import re
 import ssl
 import subprocess
@@ -53,7 +54,16 @@ ESTABLISHED_MIN_MERGED_PRS = 5
 MAX_MERGES_PER_24H_NEW = 10
 BATCH_NUDGE_THRESHOLD_24H = 10
 MAX_MERGES_PER_24H_CIRCUIT_BREAKER = 50
-MERGE_RETRY_DELAYS = (3, 6, 9)
+MERGE_RETRY_DELAYS = (1.0, 2.0, 4.0, 7.0, 12.0)
+TRANSIENT_405_PHRASES = (
+    "base branch was modified",
+    "try the merge again",
+    "try again",
+    "not mergeable",
+    "mergeability",
+    "merge is in progress",
+    "head branch was modified",
+)
 MAX_PR_FILES = 100
 FINDING_MD_RE = re.compile(r"^findings/([^/_][^/]*)\.md$")
 FINDING_SUB_RE = re.compile(r"^findings/(?:assets|code)/([^/_][^/]*)/")
@@ -373,24 +383,17 @@ def count_author_recent_new_finding_merges(
     return new_finding_count
 
 
-def main() -> int:
-    token = os.environ.get("GITHUB_TOKEN", "").strip()
-    repo = os.environ.get("REPO_FULL", "macrogrants/skydex").strip()
-    head_sha = (
-        os.environ.get("WORKFLOW_RUN_HEAD_SHA") or os.environ.get("PR_HEAD_SHA") or ""
-    ).strip()
-    revalidate_secret = os.environ.get("REVALIDATE_SECRET", "").strip()
+def process_pr(
+    repo: str,
+    pr: dict[str, Any],
+    head_sha: str,
+    token: str,
+    revalidate_secret: str,
+) -> tuple[bool, list[str], list[str], str]:
+    """Verify guardrails and squash-merge a single passing PR.
 
-    if not token or not head_sha:
-        note("Auto-merge skipped: missing GITHUB_TOKEN or head SHA.")
-        return 0
-
-    # 1. Resolve open PR matching exact checked SHA
-    pr = find_pr_by_head_sha(repo, head_sha, token)
-    if not pr:
-        note(f"Auto-merge skipped: no open PR found for commit `{head_sha[:8]}`.")
-        return 0
-
+    Returns `(merged, affected_slugs, affected_authors, merge_sha)`.
+    """
     pr_number = pr.get("number")
     pr_author = str((pr.get("user") or {}).get("login") or "").strip()
     author_assoc = str(pr.get("author_association") or "NONE").strip().upper()
@@ -398,16 +401,16 @@ def main() -> int:
 
     if pr.get("state") != "open":
         note(f"Auto-merge skipped: PR #{pr_number} is no longer open.")
-        return 0
+        return False, [], [], ""
     if pr.get("draft"):
         note(f"Auto-merge skipped: PR #{pr_number} is a draft.")
-        return 0
+        return False, [], [], ""
 
     # 2. Verify PR file scope via GitHub API (defense in depth — prevents workflow tampering)
     files = list_pr_files(repo, pr_number, token)
     if not files:
         note(f"Auto-merge skipped: PR #{pr_number} has no changed files.")
-        return 0
+        return False, [], [], ""
     slugs = extract_finding_slugs(files)
     followups = extract_followup_links(files)
     preview_url = f"https://skydex.org/pr/{pr_number}"
@@ -421,6 +424,7 @@ def main() -> int:
             "findings/_template.md",
             "findings/followups/_template.md",
             "findings/_timestamps.json",
+            "findings/_aliases.json",
         )
     ]
     if bad_paths:
@@ -428,7 +432,7 @@ def main() -> int:
             f"Auto-merge held for maintainer review on PR #{pr_number}: "
             f"touches non-finding path(s): `{', '.join(bad_paths[:5])}`."
         )
-        return 0
+        return False, [], [], ""
 
     if not is_maintainer:
         if len(files) > MAX_PR_FILES:
@@ -442,13 +446,13 @@ def main() -> int:
                 f"Auto-merge is held for a quick maintainer review ({reason}).",
                 dedup_marker=preview_url,
             )
-            return 0
+            return False, [], [], ""
 
         # 3. Account age gate (>= 7 days)
         ucode, user = gh_json("GET", f"/users/{urllib.parse.quote(pr_author)}", token)
         if ucode != 200 or not isinstance(user, dict) or not user.get("created_at"):
             note(f"Auto-merge held for maintainer review: could not verify account age for `@{pr_author}`.")
-            return 0
+            return False, [], [], ""
         created_at = dt.datetime.fromisoformat(str(user["created_at"]).replace("Z", "+00:00"))
         age_days = (dt.datetime.now(dt.timezone.utc) - created_at).total_seconds() / 86400.0
         if age_days < MIN_ACCOUNT_AGE_DAYS:
@@ -462,7 +466,7 @@ def main() -> int:
                 f"Auto-merge is held for a quick maintainer review ({reason}).",
                 dedup_marker=preview_url,
             )
-            return 0
+            return False, [], [], ""
 
         # 4. Daily per-author guardrails & soft batching nudge (follow-ups & updates are exempt)
         batch_nudge: str | None = None
@@ -488,7 +492,7 @@ def main() -> int:
                     f"Auto-merge is held for a quick maintainer review ({reason}).",
                     dedup_marker=preview_url,
                 )
-                return 0
+                return False, [], [], ""
             if (
                 is_established
                 and recent_merges is not None
@@ -505,7 +509,9 @@ def main() -> int:
     else:
         batch_nudge = None
 
-    # 5. Atomic squash merge locked to the exact checked commit SHA (retry briefly on concurrent 409 base-branch races)
+    # 5. Atomic squash merge locked to the exact checked commit SHA.
+    # Retry with jitter on concurrent base-branch races (HTTP 405 "Base branch was modified",
+    # HTTP 409, or transient 5xx), nudging GET /pulls/{n} so GitHub recalculates mergeability.
     mcode: int = 0
     mres: Any = {}
     for attempt in range(len(MERGE_RETRY_DELAYS) + 1):
@@ -521,15 +527,30 @@ def main() -> int:
         if mcode == 200 and isinstance(mres, dict) and mres.get("merged"):
             break
         err_lower = str(mres.get("message") if isinstance(mres, dict) else mres).lower()
-        retryable = mcode == 409 or (
-            mcode == 405 and "not mergeable" in err_lower
+        retryable = (
+            mcode == 409
+            or mcode >= 500
+            or (mcode == 405 and any(p in err_lower for p in TRANSIENT_405_PHRASES))
         )
         if retryable and attempt < len(MERGE_RETRY_DELAYS):
-            delay = MERGE_RETRY_DELAYS[attempt]
-            note(f"- Merge race on PR #{pr_number} (HTTP {mcode}); retrying in {delay}s...")
+            delay = MERGE_RETRY_DELAYS[attempt] + random.uniform(0.15, 0.85)
+            note(
+                f"- Merge race on PR #{pr_number} (HTTP {mcode}: {err_lower[:80]}); "
+                f"retrying in {delay:.1f}s..."
+            )
             time.sleep(delay)
+            # Nudge GitHub to recompute mergeability against the updated base branch.
+            pcode, refreshed = gh_json("GET", f"/repos/{repo}/pulls/{pr_number}", token)
+            if pcode == 200 and isinstance(refreshed, dict):
+                if refreshed.get("state") != "open":
+                    note(f"- PR #{pr_number} is no longer open; stopping retries.")
+                    return False, [], [], ""
+                if str((refreshed.get("head") or {}).get("sha") or "") != head_sha:
+                    note(f"- PR #{pr_number} head commit changed during retry; stopping.")
+                    return False, [], [], ""
             continue
         break
+
     if mcode == 200 and isinstance(mres, dict) and mres.get("merged"):
         merge_sha = str(mres.get("sha") or "").strip()
         affected_slugs = extract_affected_slugs(files)
@@ -541,14 +562,6 @@ def main() -> int:
             slugs=affected_slugs,
             authors=affected_authors,
             sha=merge_sha,
-        )
-        write_github_output(
-            {
-                "merged": "true",
-                "merge_sha": merge_sha,
-                "slugs_json": json.dumps(affected_slugs),
-                "authors_json": json.dumps(affected_authors),
-            }
         )
 
         if len(slugs) == 1 and not followups:
@@ -571,10 +584,175 @@ def main() -> int:
         if batch_nudge:
             comment_body += f"\n\n{batch_nudge}"
         post_pr_comment(repo, pr_number, token, comment_body)
-        return 0
+        return True, affected_slugs, affected_authors, merge_sha
 
     err_msg = mres.get("message") if isinstance(mres, dict) else str(mres)
     note(f"Auto-merge skipped on PR #{pr_number} (HTTP {mcode}): {err_msg}")
+    return False, [], [], ""
+
+
+def pr_check_passed(repo: str, head_sha: str, token: str) -> bool:
+    """Return True if the latest `check` check-run on `head_sha` completed with `success`."""
+    code, data = gh_json(
+        "GET",
+        f"/repos/{repo}/commits/{head_sha}/check-runs?check_name=check&per_page=20",
+        token,
+    )
+    if code != 200 or not isinstance(data, dict):
+        return False
+    runs = data.get("check_runs")
+    if not isinstance(runs, list) or not runs:
+        return False
+    # Pick the newest check run by id/completed_at.
+    runs_sorted = sorted(
+        (r for r in runs if isinstance(r, dict)),
+        key=lambda r: (str(r.get("completed_at") or ""), int(r.get("id") or 0)),
+        reverse=True,
+    )
+    latest = runs_sorted[0]
+    return latest.get("status") == "completed" and latest.get("conclusion") == "success"
+
+
+def list_open_passing_prs_graphql(repo: str, token: str, limit: int = 50) -> list[int]:
+    """Return PR numbers of recently updated open non-draft PRs whose latest commit checks succeeded (single real-time GraphQL call)."""
+    if "/" not in repo:
+        return []
+    owner, name = repo.split("/", 1)
+    query = """
+      query OpenPassingPRs($owner: String!, $name: String!, $limit: Int!) {
+        repository(owner: $owner, name: $name) {
+          pullRequests(states: OPEN, first: $limit, orderBy: {field: UPDATED_AT, direction: DESC}) {
+            nodes {
+              number
+              isDraft
+              commits(last: 1) {
+                nodes {
+                  commit {
+                    statusCheckRollup {
+                      state
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    """
+    code, res = gh_json(
+        "POST",
+        "/graphql",
+        token,
+        payload={"query": query, "variables": {"owner": owner, "name": name, "limit": limit}},
+    )
+    if code != 200 or not isinstance(res, dict):
+        return []
+    nodes = (
+        ((res.get("data") or {}).get("repository") or {})
+        .get("pullRequests", {})
+        .get("nodes")
+    )
+    if not isinstance(nodes, list):
+        return []
+    pr_nums: list[int] = []
+    for node in nodes:
+        if not isinstance(node, dict) or node.get("isDraft"):
+            continue
+        commits = (node.get("commits") or {}).get("nodes") or []
+        state = (
+            ((commits[0].get("commit") or {}).get("statusCheckRollup") or {}).get("state")
+            if commits and isinstance(commits[0], dict)
+            else None
+        )
+        if state == "SUCCESS" and isinstance(node.get("number"), int):
+            pr_nums.append(node["number"])
+    return pr_nums
+
+
+def sweep_open_passing_prs(
+    repo: str,
+    token: str,
+    revalidate_secret: str,
+    max_merges: int = 15,
+) -> int:
+    """Fast real-time catch-up sweep via single GraphQL query (zero search-index lag)."""
+    all_slugs: list[str] = []
+    all_authors: list[str] = []
+    last_sha = ""
+    merged_count = 0
+
+    pr_nums = list_open_passing_prs_graphql(repo, token, limit=50)
+    for pr_num in pr_nums:
+        if merged_count >= max_merges:
+            break
+        pcode, pr = gh_json("GET", f"/repos/{repo}/pulls/{pr_num}", token)
+        if pcode != 200 or not isinstance(pr, dict) or pr.get("state") != "open" or pr.get("draft"):
+            continue
+        head_sha = str((pr.get("head") or {}).get("sha") or "").strip()
+        if not head_sha or not pr_check_passed(repo, head_sha, token):
+            continue
+        merged, slugs, authors, msha = process_pr(
+            repo, pr, head_sha, token, revalidate_secret
+        )
+        if merged:
+            merged_count += 1
+            last_sha = msha
+            for s in slugs:
+                if s not in all_slugs:
+                    all_slugs.append(s)
+            for a in authors:
+                if a not in all_authors:
+                    all_authors.append(a)
+
+    if merged_count > 0:
+        write_github_output(
+            {
+                "merged": "true",
+                "merge_sha": last_sha,
+                "slugs_json": json.dumps(all_slugs),
+                "authors_json": json.dumps(all_authors),
+            }
+        )
+    note(f"Sweep complete: checked {len(pr_nums)} real-time passing PR(s), merged {merged_count}.")
+    return 0
+
+
+def main() -> int:
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    repo = os.environ.get("REPO_FULL", "macrogrants/skydex").strip()
+    revalidate_secret = os.environ.get("REVALIDATE_SECRET", "").strip()
+
+    if not token:
+        note("Auto-merge skipped: missing GITHUB_TOKEN.")
+        return 0
+
+    if "--sweep-open" in sys.argv[1:]:
+        return sweep_open_passing_prs(repo, token, revalidate_secret)
+
+    head_sha = (
+        os.environ.get("WORKFLOW_RUN_HEAD_SHA") or os.environ.get("PR_HEAD_SHA") or ""
+    ).strip()
+    if not head_sha:
+        note("Auto-merge skipped: missing head SHA.")
+        return 0
+
+    pr = find_pr_by_head_sha(repo, head_sha, token)
+    if not pr:
+        note(f"Auto-merge skipped: no open PR found for commit `{head_sha[:8]}`.")
+        return 0
+
+    merged, affected_slugs, affected_authors, merge_sha = process_pr(
+        repo, pr, head_sha, token, revalidate_secret
+    )
+    if merged:
+        write_github_output(
+            {
+                "merged": "true",
+                "merge_sha": merge_sha,
+                "slugs_json": json.dumps(affected_slugs),
+                "authors_json": json.dumps(affected_authors),
+            }
+        )
     return 0
 
 

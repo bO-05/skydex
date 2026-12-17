@@ -5,6 +5,8 @@ obsTime_utc,archive_file,band,exptime_s,telescope,instrument,observatory,program
 2016-10-22T11:40:38.182Z,2009761p,Pr,40,CFHT 3.6m,MegaPrime,,16BH96,Richard Wainscoat,QSO Team,Canadian Astronomy Data Centre (CFHT archive)
 2017-07-22T09:33:54.540Z,c4d_170722_093529_ooi_r_ls9,Pr,79,CTIO 4.0-m telescope,DECam,,2014B-0404,Schlegel,"Bob Blum, Stephanie Juneau",NSF NOIRLab Astro Data Archive
 2017-09-21T05:44:21.092Z,c4d_170921_054253_ooi_r_ls9,Pr,175,CTIO 4.0-m telescope,DECam,,2014B-0404,Schlegel,D. Herrera,NSF NOIRLab Astro Data Archive
+2018-01-16T05:26:56.718Z,2240378p,Pr,300,CFHT 3.6m,MegaPrime,,17BH18,David Tholen,QSO Team,Canadian Astronomy Data Centre (CFHT archive)
+2018-01-16T05:32:38.187Z,2240379p,Pr,300,CFHT 3.6m,MegaPrime,,17BH18,David Tholen,QSO Team,Canadian Astronomy Data Centre (CFHT archive)
 2018-02-19T07:24:45.129Z,c4d_180219_072417_ooi_r_ls9.fits.fz,Pr,55,CTIO 4.0-m telescope,DECam,,2014B-0404,Schlegel,"Rongpu Zhou, Tobias Meier",NSF NOIRLab Astro Data Archive
 2018-02-22T07:17:04.768Z,c4d_180222_071608_ooi_g_ls9.fits.fz,Pg,111,CTIO 4.0-m telescope,DECam,,2014B-0404,Schlegel,Tobias Meier,NSF NOIRLab Astro Data Archive
 2018-02-24T07:21:32.334Z,c4d_180224_072026_ooi_g_ls9,Pg,130,CTIO 4.0-m telescope,DECam,,2014B-0404,Schlegel,Tobias Meier,NSF NOIRLab Astro Data Archive

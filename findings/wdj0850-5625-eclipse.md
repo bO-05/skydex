@@ -12,9 +12,15 @@ discoverer: Craig Vander Galien (@CraigVG)
 discovered_date: '2026-12-06'
 viewer: data-plot
 images:
-  cutout: null
+  figure: https://raw.githubusercontent.com/CraigVG/skydex/b02aff1c0049b0c36706e445ac49d01a61a8d8ea/findings/assets/wdj0850-5625-eclipse/figure.png
   survey: auto
-  fov_arcsec: 40
+  cutout: https://raw.githubusercontent.com/CraigVG/skydex/b02aff1c0049b0c36706e445ac49d01a61a8d8ea/findings/assets/wdj0850-5625-eclipse/field.jpg
+  cutout_label: unWISE · north up, east left
+  crosshair: false
+  fov_arcsec: 204.8
+  scale_label: 204.8″ field
+  figure_caption: TESS flux loss around the predicted eclipse minimum. Each bin spans three minutes. Field for
+    context only. unWISE / NASA/JPL-Caltech / D. Lang (Perimeter Institute) (CC BY 4.0).
 coords:
   ra_deg: 132.69710166541404
   dec_deg: -56.423404142082006
@@ -183,7 +189,11 @@ Two faint Gaia G transits led to a search for eclipses. The timing from Gaia and
 
 Two 30-second Blanco DECam r exposures on 2019 January 13 locate the eclipse. Their separation was 13.3 minutes. After matching the point spread functions and calibrating against 21 stars, the residual light was 4.13 ± 0.69% of the initial flux. The difference centroid lies 0.023 arcsec from the propagated Gaia position. A variable 10.5 arcsec away stayed constant.
 
+[Sky field](https://www.legacysurvey.org/viewer/jpeg-cutout?ra=132.69710166541404&dec=-56.423404142082006&pixscale=0.4&size=512&layer=unwise-neo7) · [unWISE / NASA/JPL-Caltech / D. Lang (Perimeter Institute)](https://www.legacysurvey.org/acknowledgment/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). North is up and east is left. The survey mosaic provides context only. The plotted data test the claim.
+
 ## Measured
+
+[Open the full plot](https://raw.githubusercontent.com/CraigVG/skydex/b02aff1c0049b0c36706e445ac49d01a61a8d8ea/findings/assets/wdj0850-5625-eclipse/figure.png). TESS flux loss around the predicted eclipse minimum. Each bin spans three minutes.
 
 The joint TESS and ATLAS primary minimum is BJD (TCB) = 2460032.11815(42) + 0.90952594(80) E for integer cycle E. Parentheses give formal uncertainties on the final digits. The 200-second TESS data suggest about 17 minutes between first and last contact. The graph tests an earlier prediction from Gaia and ATLAS, before the TESS timing fit.
 
@@ -195,7 +205,7 @@ Outside eclipse VHS DR5 gives J = 17.392 ± 0.031 and Ks = 16.746 ± 0.078 mag (
 
 ## Confidence
 
-The recurring loss of light is secure. The late-M subtype is a candidate interpretation. Blending with the companion affects single-star estimates of the white dwarf mass.
+Vetted (checked by two independent AI reviews) for the measured eclipses. The recurring loss of light is secure. The late-M subtype is a candidate interpretation. Blending with the companion affects single-star estimates of the white dwarf mass.
 
 ## Left out
 
@@ -207,7 +217,7 @@ Radial velocities and resolved ingress and egress would test the component masse
 
 ## Reproduce
 
-Run `python3 findings/code/wdj0850-5625-eclipse/rebuild.py` using Python 3. The script combines the two separate period estimates by inverse variance. It bins the TESS flux deficits in three-minute intervals with a four-scaled-MAD cut. Times are BJD (TCB) minus 2400000.5. The supplied minute offsets use the prediction 57815.10270566413 + 0.9095262843504571 E on that scale. Positive flux deficits indicate lost light.
+[Data and analysis](https://doi.org/10.5281/zenodo.25270643). Run `python3 findings/code/wdj0850-5625-eclipse/rebuild.py` using Python 3. The script combines the two separate period estimates by inverse variance. It bins the TESS flux deficits in three-minute intervals with a four-scaled-MAD cut. Times are BJD (TCB) minus 2400000.5. The supplied minute offsets use the prediction 57815.10270566413 + 0.9095262843504571 E on that scale. Positive flux deficits indicate lost light.
 
 ## AI disclosure
 
@@ -215,4 +225,4 @@ Anthropic Claude Opus 5.5 planned the analysis. OpenAI Codex (GPT-6.2-astra) wro
 
 ## Corrections
 
-None at posting.
+2026-12-16 · Added images of the field and measurements. Clarified the scope of internal checks. The measurements are unchanged.

@@ -6,6 +6,9 @@ short_description: "Plain-English one-liner shown under the title (e.g. '600 km 
 claim: One-sentence statement of the finding
 claim_type: new discovery  # e.g. new discovery, link, recovery, precovery, confirmation, null-result
 kind: unknown              # completely open-ended: anything in astronomy
+# uat:                     # Optional (recommended): 1-4 Unified Astronomy Thesaurus (UAT) concepts or numeric IDs (https://vocabs.ardc.edu.au/viewById/119)
+#   - Trans-Neptunian objects
+#   - Dwarf planets
 moving: false              # set true for Solar System bodies so dedup uses a wider cone + SkyBoT at epoch_mjd
 # hunt: <hunt-id>          # Optional: if targeting an open hunt from skydex.org/hunts.txt, adds the Hunt badge & link
 # withdrawn: true          # Optional: set only if withdrawing a previously published entry
@@ -92,26 +95,17 @@ known_check:
 reported_to: "not yet"     # authority, date, submission ID, or "not yet"
 ---
 
-## Evidence
-What shows the signal is real (control result, split-half/local-background check, independent data, blind known-object recovery).
+## Plain-language summary
+2 sentences (AstroBites style): explain what was found and why it matters to a curious non-specialist without dumbing it down.
 
-## Measured
-Raw quantities with uncertainties (timestamps, positions, fluxes/magnitudes, bands, source IDs).
+## Introduction
+1-2 sentences: the scientific question or context and why this target stands out.
 
-## Inferred
-Derived quantities (distance, radius, mass, orbit, velocity, redshift, etc.) with the explicit assumptions behind them.
+## Methods
+2-3 sentences: the public datasets, key selection/analysis steps, and primary control or null check. Put full scripts, p-value grids, and catalogs in `findings/code/<id>/`—never paste SHA256 hashes or raw pipeline logs here.
 
-## Confidence
-How sure you are, and whether that is computed or a judgment call.
+## Results
+2-3 sentences (plus an optional compact key-numbers table): main measured quantities with uncertainties and physical interpretation.
 
-## Left out
-Any detections, epochs, or data dropped, and why.
-
-## Open questions
-What independent observation or check would confirm or refute this.
-
-## Reproduce
-Code location and version, pinned input list, and exact command to rebuild the result.
-
-## Corrections
-Dated log of anything changed after first posting.
+## Discussion
+2-3 sentences: main caveats or alternative explanations, anything dropped/left out, and the single decisive observation or check that would confirm or refute this.
