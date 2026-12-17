@@ -248,6 +248,10 @@
       "at": "2026-12-13T16:29:37Z",
       "sha": "66e1607"
     },
+    "asteroid-pass-615892-558284-2028": {
+      "at": "2026-12-17T12:47:34Z",
+      "sha": "e586e46"
+    },
     "astral-1": {
       "at": "2026-12-14T22:40:35Z",
       "sha": "666d41a"
@@ -267,6 +271,10 @@
     "at-2022vxg-difference-localization": {
       "at": "2026-12-10T19:52:17Z",
       "sha": "e443bba"
+    },
+    "at-2023cmt-radio-brightening": {
+      "at": "2026-12-17T05:14:40Z",
+      "sha": "99dd3e9"
     },
     "at-2023mhs-radio-brightening": {
       "at": "2026-12-16T04:38:14Z",
@@ -356,6 +364,10 @@
       "at": "2026-12-13T13:49:42Z",
       "sha": "acee049"
     },
+    "catwise-gaia-dr4-desi-dipole-dissection": {
+      "at": "2026-12-17T06:39:19Z",
+      "sha": "d30d5d0"
+    },
     "catwise-j014857-cold-dwarf-candidate": {
       "at": "2026-12-16T06:07:52Z",
       "sha": "df8fd3a"
@@ -416,6 +428,10 @@
       "at": "2026-12-11T21:20:55Z",
       "sha": "05100ac"
     },
+    "cold-ism-ifu-multiwavelength-galaxy-couplings": {
+      "at": "2026-12-17T11:20:48Z",
+      "sha": "0d4fb2b"
+    },
     "compact-hierarchical-triples-tess-gaia-dr4": {
       "at": "2026-12-13T09:06:54Z",
       "sha": "b55c4c3"
@@ -447,6 +463,14 @@
     "cwise-j022920-321750": {
       "at": "2026-12-12T00:12:10Z",
       "sha": "f31a40e"
+    },
+    "cwise-j023818-212008": {
+      "at": "2026-12-17T12:21:08Z",
+      "sha": "2520e83"
+    },
+    "cwise-j035618-225901": {
+      "at": "2026-12-17T12:21:08Z",
+      "sha": "2520e83"
     },
     "cwise-j052859-425952": {
       "at": "2026-12-11T00:05:54Z",
@@ -571,6 +595,14 @@
     "desi-dr1-laser-line-search": {
       "at": "2026-12-13T13:52:45Z",
       "sha": "3a58912"
+    },
+    "desi-dr1-seven-lowz-little-red-dots": {
+      "at": "2026-12-17T11:15:53Z",
+      "sha": "7218b06"
+    },
+    "desi-j1014-7123": {
+      "at": "2026-12-17T12:21:08Z",
+      "sha": "2520e83"
     },
     "desi-j1054-damped-lyman-alpha-quasar": {
       "at": "2026-12-13T14:24:13Z",
@@ -964,6 +996,10 @@
       "at": "2026-12-15T19:51:22Z",
       "sha": "3f0c4d9"
     },
+    "euclid-dr1-meerkat-fornax-41hi-clouds": {
+      "at": "2026-12-17T07:06:17Z",
+      "sha": "4f9ecb7"
+    },
     "euclid-dr1-ngc7793-dw1": {
       "at": "2026-12-15T13:31:32Z",
       "sha": "2e7dcb8"
@@ -1016,6 +1052,10 @@
       "at": "2026-12-16T06:12:05Z",
       "sha": "13074b5"
     },
+    "euclid-q1-desi-j1758-edge-on-einstein-spiral": {
+      "at": "2026-12-17T11:15:48Z",
+      "sha": "091e90c"
+    },
     "euclid-roman-edfn-white-dwarf-candidates": {
       "at": "2026-12-10T22:47:49Z",
       "sha": "2560452"
@@ -1043,6 +1083,10 @@
     "fashi-zoa-465-galaxies": {
       "at": "2026-12-09T16:30:39Z",
       "sha": "23e903c"
+    },
+    "fashi-zoa-pps-5spirals": {
+      "at": "2026-12-17T12:19:44Z",
+      "sha": "b111365"
     },
     "fermi-4fgl-dr4-antistar-candidates": {
       "at": "2026-12-09T21:40:24Z",
@@ -1168,6 +1212,10 @@
       "at": "2026-12-14T18:46:44Z",
       "sha": "873efe3"
     },
+    "gaia-dr3-allwise-w3-screen-318425": {
+      "at": "2026-12-17T13:13:32Z",
+      "sha": "2f3137b"
+    },
     "gaia-dr3-long-period-orbit-eclipses": {
       "at": "2026-12-11T19:13:35Z",
       "sha": "793e4f5"
@@ -1187,6 +1235,10 @@
     "gaia-dr4-1105691059219319936-new-dipper-candidate-census": {
       "at": "2026-12-11T21:18:04Z",
       "sha": "1cc9e2a"
+    },
+    "gaia-dr4-1106573382943852032": {
+      "at": "2026-12-17T12:20:00Z",
+      "sha": "aae22a0"
     },
     "gaia-dr4-1157310724961055104": {
       "at": "2026-12-11T16:27:55Z",
@@ -1224,6 +1276,10 @@
       "at": "2026-12-10T07:40:02Z",
       "sha": "be0dc35"
     },
+    "gaia-dr4-1819170609817506304": {
+      "at": "2026-12-17T12:20:00Z",
+      "sha": "aae22a0"
+    },
     "gaia-dr4-1826385849976147840": {
       "at": "2026-12-13T03:34:40Z",
       "sha": "f87ac2d"
@@ -1256,9 +1312,17 @@
       "at": "2026-12-11T19:04:38Z",
       "sha": "aa1cdf0"
     },
+    "gaia-dr4-2024978231455049984": {
+      "at": "2026-12-17T12:21:08Z",
+      "sha": "2520e83"
+    },
     "gaia-dr4-2025509879656895616": {
       "at": "2026-12-10T19:40:59Z",
       "sha": "fcf019c"
+    },
+    "gaia-dr4-2061184560884198784": {
+      "at": "2026-12-17T12:21:08Z",
+      "sha": "2520e83"
     },
     "gaia-dr4-2080412755816404224-accelerating-white-dwarf": {
       "at": "2026-12-12T18:02:25Z",
@@ -1304,6 +1368,10 @@
       "at": "2026-12-13T03:34:40Z",
       "sha": "f87ac2d"
     },
+    "gaia-dr4-31-untouched-streams-subhalo-audit": {
+      "at": "2026-12-17T11:16:09Z",
+      "sha": "6a00c04"
+    },
     "gaia-dr4-3112602038233556736": {
       "at": "2026-12-12T02:53:26Z",
       "sha": "207d7a4"
@@ -1340,6 +1408,10 @@
       "at": "2026-12-10T00:15:38Z",
       "sha": "d37f834"
     },
+    "gaia-dr4-3604705445250272384": {
+      "at": "2026-12-17T12:20:07Z",
+      "sha": "11c407b"
+    },
     "gaia-dr4-3686630125355192832-retrograde-supersolar-inner-galaxy-ejecta": {
       "at": "2026-12-16T20:42:42Z",
       "sha": "b42360e"
@@ -1351,6 +1423,10 @@
     "gaia-dr4-3788606324138190848-eclipse-period": {
       "at": "2026-12-12T18:02:25Z",
       "sha": "2c24851"
+    },
+    "gaia-dr4-3798169910636154368": {
+      "at": "2026-12-17T12:20:00Z",
+      "sha": "aae22a0"
     },
     "gaia-dr4-3798169910636154368-host-weighs-0p62-not-0p86": {
       "at": "2026-12-11T21:09:01Z",
@@ -1400,6 +1476,10 @@
       "at": "2026-12-11T19:04:22Z",
       "sha": "f3b195e"
     },
+    "gaia-dr4-4311179908525129088": {
+      "at": "2026-12-17T12:20:00Z",
+      "sha": "aae22a0"
+    },
     "gaia-dr4-4404112795931977984": {
       "at": "2026-12-09T18:37:52Z",
       "sha": "0790e25"
@@ -1416,6 +1496,10 @@
       "at": "2026-12-11T03:55:02Z",
       "sha": "e81dc40"
     },
+    "gaia-dr4-4566717337182183936": {
+      "at": "2026-12-17T12:20:07Z",
+      "sha": "11c407b"
+    },
     "gaia-dr4-45715567475322496": {
       "at": "2026-12-11T06:41:28Z",
       "sha": "b7a9412"
@@ -1423,6 +1507,10 @@
     "gaia-dr4-4798783250633738496": {
       "at": "2026-12-13T03:34:40Z",
       "sha": "f87ac2d"
+    },
+    "gaia-dr4-4826162395835746176": {
+      "at": "2026-12-17T12:20:07Z",
+      "sha": "11c407b"
     },
     "gaia-dr4-4858371279004216192": {
       "at": "2026-12-13T03:34:40Z",
@@ -1460,6 +1548,10 @@
       "at": "2026-12-11T16:27:55Z",
       "sha": "c1b7cfc"
     },
+    "gaia-dr4-53-ari-hd-61770-orion-runaway-pair": {
+      "at": "2026-12-17T11:16:16Z",
+      "sha": "e31a6ca"
+    },
     "gaia-dr4-5362426995896831104": {
       "at": "2026-12-11T22:02:56Z",
       "sha": "0955318"
@@ -1480,6 +1572,10 @@
       "at": "2026-12-13T16:30:38Z",
       "sha": "bd5f377"
     },
+    "gaia-dr4-548058859427458688": {
+      "at": "2026-12-17T12:20:07Z",
+      "sha": "11c407b"
+    },
     "gaia-dr4-5589555964705650048-ellipsoidal-binary": {
       "at": "2026-12-12T18:02:25Z",
       "sha": "2c24851"
@@ -1499,6 +1595,14 @@
     "gaia-dr4-5714152755501738368": {
       "at": "2026-12-10T07:39:34Z",
       "sha": "a90c68b"
+    },
+    "gaia-dr4-572320030170942848": {
+      "at": "2026-12-17T12:20:07Z",
+      "sha": "11c407b"
+    },
+    "gaia-dr4-5750619883999186176": {
+      "at": "2026-12-17T12:20:00Z",
+      "sha": "aae22a0"
     },
     "gaia-dr4-5805568321200905728": {
       "at": "2026-12-09T18:37:52Z",
@@ -1656,6 +1760,10 @@
       "at": "2026-12-13T02:49:12Z",
       "sha": "7c369cc"
     },
+    "gaia-dr4-black-holes-disfavour-pulsar-velocity-natal-kicks": {
+      "at": "2026-12-17T06:53:32Z",
+      "sha": "2ffea44"
+    },
     "gaia-dr4-blended-2plus2-check": {
       "at": "2026-12-11T19:02:04Z",
       "sha": "ea513dd"
@@ -1791,6 +1899,14 @@
     "gaia-dr4-gaia1-stream-empty-void": {
       "at": "2026-12-15T11:43:12Z",
       "sha": "a302171"
+    },
+    "gaia-dr4-gaia6-stream-gap-m3": {
+      "at": "2026-12-17T09:51:36Z",
+      "sha": "eebd529"
+    },
+    "gaia-dr4-grav-lens-nine-new-quasar-time-delays": {
+      "at": "2026-12-17T11:15:58Z",
+      "sha": "ff78d28"
     },
     "gaia-dr4-hd34239-b": {
       "at": "2026-12-12T00:12:10Z",
@@ -1928,6 +2044,10 @@
       "at": "2026-12-15T11:43:58Z",
       "sha": "45a86e3"
     },
+    "gaia-dr4-rv-constrained-mass-function-audit-six-orbits": {
+      "at": "2026-12-17T11:16:31Z",
+      "sha": "ca4a3b0"
+    },
     "gaia-dr4-rvs-black-hole-orbits-refuted-by-astrometry": {
       "at": "2026-12-11T20:36:54Z",
       "sha": "c66612b"
@@ -1939,6 +2059,10 @@
     "gaia-dr4-sb2-heartbeats": {
       "at": "2026-12-11T05:06:49Z",
       "sha": "922e16d"
+    },
+    "gaia-dr4-sdss-dr19-dissolved-cluster-audit": {
+      "at": "2026-12-17T11:32:30Z",
+      "sha": "caa3762"
     },
     "gaia-dr4-sextuple-and-new-quintuples": {
       "at": "2026-12-11T13:40:08Z",
@@ -2031,6 +2155,10 @@
     "gaia-dr4-unbound-halo-runaway-stars": {
       "at": "2026-12-15T15:03:04Z",
       "sha": "ceacbb9"
+    },
+    "gaia-dr4-uncatalogued-wide-companions": {
+      "at": "2026-12-17T14:49:14Z",
+      "sha": "25f7de4"
     },
     "gaia-dr4-unlisted-transients": {
       "at": "2026-12-12T00:48:33Z",
@@ -2195,6 +2323,10 @@
     "gwosc-o4c-gwtc6-bbh-completeness-null": {
       "at": "2026-12-17T01:56:53Z",
       "sha": "7efffd7"
+    },
+    "gwosc-o4c-multiday-coherent-bbh-null": {
+      "at": "2026-12-17T11:18:51Z",
+      "sha": "5377591"
     },
     "halo-dark-companions-five-gaia-dr4": {
       "at": "2026-12-12T11:22:37Z",
@@ -2376,6 +2508,10 @@
       "at": "2026-12-14T17:06:08Z",
       "sha": "0e697aa"
     },
+    "hsc-ls-extreme-udg-j022120-xmm-lss": {
+      "at": "2026-12-17T11:18:54Z",
+      "sha": "38f31b9"
+    },
     "hsc-ls-twelve-etg-tidal-features": {
       "at": "2026-12-16T12:20:50Z",
       "sha": "d14f7dc"
@@ -2411,6 +2547,10 @@
     "iras-planet-nine-source-stayed-put": {
       "at": "2026-12-12T14:06:52Z",
       "sha": "4447426"
+    },
+    "isolated-lg-dwarfs-satellite-search-null": {
+      "at": "2026-12-17T15:39:20Z",
+      "sha": "01499bc"
     },
     "izanamisia-probable-isolated-black-hole-gaia-dr4": {
       "at": "2026-12-11T20:54:30Z",
@@ -2475,6 +2615,10 @@
     "j1931-1653": {
       "at": "2026-12-16T03:25:49Z",
       "sha": "cf30dd8"
+    },
+    "jmrd258": {
+      "at": "2026-12-17T11:43:50Z",
+      "sha": "205951d"
     },
     "joint-pta-gaia-roman-sgwb-spectrum": {
       "at": "2026-12-12T20:51:30Z",
@@ -2547,6 +2691,10 @@
     "jwst-nircam-goods-s-37617": {
       "at": "2026-12-15T05:17:48Z",
       "sha": "bb3f6ba"
+    },
+    "jwst-published-z14-candidates-audit": {
+      "at": "2026-12-17T14:05:51Z",
+      "sha": "ca74b45"
     },
     "jwst-pyflip-below-stability-contrast-and-ap-col": {
       "at": "2026-12-16T21:10:15Z",
@@ -2668,6 +2816,10 @@
       "at": "2026-12-14T14:48:21Z",
       "sha": "f3d5f0e"
     },
+    "lotss-dr3-five-megaparsec-grgs": {
+      "at": "2026-12-17T12:19:44Z",
+      "sha": "b111365"
+    },
     "lotss-dr3-j0118-1029-giant-radio-galaxy": {
       "at": "2026-12-14T14:48:37Z",
       "sha": "cf9f439"
@@ -2735,6 +2887,10 @@
     "marbles-decam-201403": {
       "at": "2026-12-16T05:34:22Z",
       "sha": "8f8676e"
+    },
+    "massive-star-episodic-ejections-cross-hr": {
+      "at": "2026-12-17T11:19:20Z",
+      "sha": "830a1e1"
     },
     "mct-0413-4029": {
       "at": "2026-12-10T03:11:52Z",
@@ -2984,6 +3140,10 @@
       "at": "2026-12-14T10:10:55Z",
       "sha": "184f5e5"
     },
+    "outer-sso-517717-347449": {
+      "at": "2026-12-17T12:19:44Z",
+      "sha": "b111365"
+    },
     "parallax-crn-kbo-f4-tno2-4opp": {
       "at": "2026-12-17T00:24:27Z",
       "sha": "064e17a"
@@ -3011,6 +3171,10 @@
     "phl-1494": {
       "at": "2026-12-11T10:37:30Z",
       "sha": "7ea9b82"
+    },
+    "planck-pr4-act-dr6-hi4pi-birefringence-dust-stratification": {
+      "at": "2026-12-17T13:46:05Z",
+      "sha": "3e34d71"
     },
     "planet9-galactic-plane-exclusion-2026-12-11": {
       "at": "2026-12-11T04:15:42Z",
@@ -3052,6 +3216,10 @@
       "at": "2026-12-13T17:22:23Z",
       "sha": "4b65177"
     },
+    "rl00k6w-decam-3opp-tno": {
+      "at": "2026-12-17T10:01:22Z",
+      "sha": "a30308f"
+    },
     "rl00k8m": {
       "at": "2026-12-09T09:11:44Z",
       "sha": "3f0ae51"
@@ -3068,9 +3236,17 @@
       "at": "2026-12-12T21:04:42Z",
       "sha": "20a79bc"
     },
+    "roman-1014-1017-smc-prism-grism": {
+      "at": "2026-12-17T12:20:02Z",
+      "sha": "cc8cda8"
+    },
     "roman-1014-z7-quasar-null": {
       "at": "2026-12-12T17:45:03Z",
       "sha": "e366ab5"
+    },
+    "roman-1018-lmc-dsct": {
+      "at": "2026-12-17T12:19:57Z",
+      "sha": "d1fc55f"
     },
     "roman-1020-aquarius-tracks-j2105018": {
       "at": "2026-12-12T21:17:45Z",
@@ -3112,6 +3288,10 @@
       "at": "2026-12-11T10:20:53Z",
       "sha": "bcb9cb0"
     },
+    "roman-1020-six-tdwarfs": {
+      "at": "2026-12-17T12:20:46Z",
+      "sha": "4df5d1b"
+    },
     "roman-1020-two-visit-object-52au": {
       "at": "2026-12-11T23:08:09Z",
       "sha": "f63c978"
@@ -3123,6 +3303,10 @@
     "roman-1042-at2026amwt": {
       "at": "2026-12-11T16:13:45Z",
       "sha": "81e3c5c"
+    },
+    "roman-1049-cosmos-sne": {
+      "at": "2026-12-17T12:20:46Z",
+      "sha": "4df5d1b"
     },
     "roman-1049-j1002006p021644": {
       "at": "2026-12-12T21:08:48Z",
@@ -3136,6 +3320,10 @@
       "at": "2026-12-15T02:11:44Z",
       "sha": "4479b3f"
     },
+    "roman-1053-pne": {
+      "at": "2026-12-17T12:20:25Z",
+      "sha": "48e8060"
+    },
     "roman-1054-bulge-ir-variables": {
       "at": "2026-12-12T08:18:55Z",
       "sha": "38ff349"
@@ -3143,6 +3331,10 @@
     "roman-1054-bulge-ir-variables-wfi02-05": {
       "at": "2026-12-12T18:45:33Z",
       "sha": "6be34f0"
+    },
+    "roman-1054-gc-ebs": {
+      "at": "2026-12-17T12:20:46Z",
+      "sha": "4df5d1b"
     },
     "roman-1054-j1745146-285300": {
       "at": "2026-12-12T21:11:59Z",
@@ -3156,9 +3348,29 @@
       "at": "2026-12-12T21:16:31Z",
       "sha": "44c8b3d"
     },
+    "roman-1055-m13": {
+      "at": "2026-12-17T12:20:25Z",
+      "sha": "48e8060"
+    },
+    "roman-1059-carina": {
+      "at": "2026-12-17T12:20:25Z",
+      "sha": "48e8060"
+    },
+    "roman-1060-lrds": {
+      "at": "2026-12-17T12:20:02Z",
+      "sha": "cc8cda8"
+    },
     "roman-1061-abell3128-dropouts": {
       "at": "2026-12-11T16:09:18Z",
       "sha": "f604d2c"
+    },
+    "roman-1061-grism": {
+      "at": "2026-12-17T12:20:02Z",
+      "sha": "cc8cda8"
+    },
+    "roman-1062-strong-lenses": {
+      "at": "2026-12-17T12:20:02Z",
+      "sha": "cc8cda8"
     },
     "roman-1083-12-unlisted-movers": {
       "at": "2026-12-11T15:46:03Z",
@@ -3176,6 +3388,10 @@
       "at": "2026-12-11T19:22:04Z",
       "sha": "d6bc34c"
     },
+    "roman-1083-kbos": {
+      "at": "2026-12-17T12:19:44Z",
+      "sha": "b111365"
+    },
     "roman-1083-orion-capricornus-tracklets": {
       "at": "2026-12-12T06:16:31Z",
       "sha": "6f3540a"
@@ -3192,6 +3408,10 @@
       "at": "2026-12-10T14:35:52Z",
       "sha": "21a66f9"
     },
+    "roman-1084-nep-transient": {
+      "at": "2026-12-17T12:20:46Z",
+      "sha": "4df5d1b"
+    },
     "roman-1084-uncatalogued-qso-locus-host-decomposition": {
       "at": "2026-12-16T21:42:01Z",
       "sha": "27f63fb"
@@ -3199,6 +3419,10 @@
     "roman-1085-vega-wide-companions-null": {
       "at": "2026-12-12T13:33:06Z",
       "sha": "ff29709"
+    },
+    "roman-1086-ecliptic-asteroids": {
+      "at": "2026-12-17T12:20:46Z",
+      "sha": "4df5d1b"
     },
     "roman-1086-j2045279-200433": {
       "at": "2026-12-12T21:11:19Z",
@@ -3219,6 +3443,18 @@
     "roman-1086-j2054088-191812": {
       "at": "2026-12-12T21:09:45Z",
       "sha": "27e49a5"
+    },
+    "roman-1087-kepler-companions": {
+      "at": "2026-12-17T12:20:25Z",
+      "sha": "48e8060"
+    },
+    "roman-1088-quasars": {
+      "at": "2026-12-17T12:20:02Z",
+      "sha": "cc8cda8"
+    },
+    "roman-1092-binaries": {
+      "at": "2026-12-17T12:20:46Z",
+      "sha": "4df5d1b"
     },
     "roman-1092-stare-variables": {
       "at": "2026-12-10T23:29:16Z",
@@ -3243,6 +3479,10 @@
     "roman-bcg-envelope-profiles-limits": {
       "at": "2026-12-12T23:06:15Z",
       "sha": "c30a0df"
+    },
+    "roman-bds124-hii": {
+      "at": "2026-12-17T12:20:25Z",
+      "sha": "48e8060"
     },
     "roman-bulge-gaia-dr4-nss-orbital-measurement": {
       "at": "2026-12-16T21:42:08Z",
@@ -3596,6 +3836,10 @@
       "at": "2026-12-16T21:43:33Z",
       "sha": "a1e7757"
     },
+    "roman-fornax-a": {
+      "at": "2026-12-17T12:19:57Z",
+      "sha": "d1fc55f"
+    },
     "roman-gaia-dr4-dormant-bh-remnant-candidates": {
       "at": "2026-12-13T01:10:31Z",
       "sha": "d7ad2bb"
@@ -3643,6 +3887,10 @@
     "roman-globular-cluster-search-limits": {
       "at": "2026-12-12T12:00:36Z",
       "sha": "54b6a1d"
+    },
+    "roman-highz-clusters": {
+      "at": "2026-12-17T12:20:02Z",
+      "sha": "cc8cda8"
     },
     "roman-hst-cosmos-faint-proper-motion-candidates": {
       "at": "2026-12-11T23:05:28Z",
@@ -3780,6 +4028,10 @@
       "at": "2026-12-11T01:42:48Z",
       "sha": "e95911d"
     },
+    "roman-lmc-clusters": {
+      "at": "2026-12-17T12:19:57Z",
+      "sha": "d1fc55f"
+    },
     "roman-lmc-completeness-vs-crowding-limits": {
       "at": "2026-12-12T21:19:25Z",
       "sha": "bf7d2f2"
@@ -3876,6 +4128,10 @@
       "at": "2026-12-12T18:05:41Z",
       "sha": "817db3f"
     },
+    "roman-lmc-leavitt": {
+      "at": "2026-12-17T12:19:57Z",
+      "sha": "d1fc55f"
+    },
     "roman-lmc-old-cluster-search-limits": {
       "at": "2026-12-12T21:08:28Z",
       "sha": "1fed260"
@@ -3935,6 +4191,14 @@
     "roman-nearby-galaxy-tidal-features-limits": {
       "at": "2026-12-12T20:29:28Z",
       "sha": "8292ed8"
+    },
+    "roman-ngc1433": {
+      "at": "2026-12-17T12:19:57Z",
+      "sha": "d1fc55f"
+    },
+    "roman-ngc300": {
+      "at": "2026-12-17T12:19:57Z",
+      "sha": "d1fc55f"
     },
     "roman-old-claims-modern-verdicts": {
       "at": "2026-12-12T21:07:50Z",
@@ -4088,6 +4352,10 @@
       "at": "2026-12-12T20:17:45Z",
       "sha": "6d99cc3"
     },
+    "roman-wd-ir-excess": {
+      "at": "2026-12-17T12:20:25Z",
+      "sha": "48e8060"
+    },
     "roman-wd-m6-binary-1440791069146031104": {
       "at": "2026-12-11T11:03:08Z",
       "sha": "1bd12e7"
@@ -4152,6 +4420,10 @@
       "at": "2026-12-15T17:45:10Z",
       "sha": "fe0f490"
     },
+    "rsg-dwarf-irregulars-dimming-null": {
+      "at": "2026-12-17T15:39:23Z",
+      "sha": "394f89e"
+    },
     "rsg-five-galaxy-episodic-dimmings": {
       "at": "2026-12-15T08:34:55Z",
       "sha": "11657df"
@@ -4175,6 +4447,10 @@
     "rubin-fink-146-tno-recoveries": {
       "at": "2026-12-14T09:05:25Z",
       "sha": "9f133fe"
+    },
+    "rubin-galplane-tno-j1907-2327": {
+      "at": "2026-12-17T06:56:50Z",
+      "sha": "441eb3b"
     },
     "rubin-ztf-bulge-recurrent-dwarf-novae": {
       "at": "2026-12-14T16:38:18Z",
@@ -4227,6 +4503,10 @@
     "sdss-j170059-hot-wd-reflection-binary": {
       "at": "2026-12-13T20:48:59Z",
       "sha": "5029f1e"
+    },
+    "sdss5-mwm-eleven-heavy-ncapture-cemp-stars": {
+      "at": "2026-12-17T11:19:25Z",
+      "sha": "5d87aab"
     },
     "sdssv-euclid-six-lowz-little-red-dots": {
       "at": "2026-12-15T08:33:46Z",
@@ -4379,6 +4659,10 @@
     "tess-four-eclipsing-binaries-gaia-dr4": {
       "at": "2026-12-13T14:20:35Z",
       "sha": "b176570"
+    },
+    "tess-gaia-dr4-highlat-galactic-tno-survey": {
+      "at": "2026-12-17T16:36:07Z",
+      "sha": "abc36b4"
     },
     "tess-galah-ucac4-301-056063-roap": {
       "at": "2026-12-16T20:19:35Z",
@@ -4544,6 +4828,14 @@
       "at": "2026-12-12T16:23:49Z",
       "sha": "8bf8d94"
     },
+    "tic-235941358-01": {
+      "at": "2026-12-17T07:46:28Z",
+      "sha": "3619d3c"
+    },
+    "tic-238868282-eclipses": {
+      "at": "2026-12-17T09:13:07Z",
+      "sha": "bdfe578"
+    },
     "tic-238891168": {
       "at": "2026-12-10T12:23:39Z",
       "sha": "66918f7"
@@ -4588,6 +4880,10 @@
       "at": "2026-12-11T02:07:53Z",
       "sha": "efd1532"
     },
+    "tic-264875309-gaia-scan": {
+      "at": "2026-12-17T05:51:19Z",
+      "sha": "0724b09"
+    },
     "tic-29261958-two-detached-eclipsing-binaries": {
       "at": "2026-12-15T21:36:11Z",
       "sha": "fe1877f"
@@ -4619,6 +4915,10 @@
     "tic-321916531-eclipse-timing": {
       "at": "2026-12-13T17:23:09Z",
       "sha": "2742972"
+    },
+    "tic-325018789-01": {
+      "at": "2026-12-17T06:22:57Z",
+      "sha": "3c00476"
     },
     "tic-333716609": {
       "at": "2026-12-14T04:10:28Z",
@@ -4748,6 +5048,10 @@
       "at": "2026-12-11T02:07:53Z",
       "sha": "efd1532"
     },
+    "tic-466169044-01": {
+      "at": "2026-12-17T07:09:25Z",
+      "sha": "28bb8c7"
+    },
     "tic-651059545-eclipse-candidate": {
       "at": "2026-12-16T02:56:26Z",
       "sha": "87aca86"
@@ -4832,6 +5136,10 @@
       "at": "2026-12-16T16:36:02Z",
       "sha": "5085d99"
     },
+    "toi-5705-b": {
+      "at": "2026-12-17T14:50:14Z",
+      "sha": "76c1398"
+    },
     "toi-6673-b": {
       "at": "2026-12-16T15:50:33Z",
       "sha": "747bfe6"
@@ -4871,6 +5179,10 @@
     "trappist-1-gaia-dr4-joint-outer-planet-limits": {
       "at": "2026-12-15T17:13:01Z",
       "sha": "dec38c7"
+    },
+    "trojan-24485-2000-yl102": {
+      "at": "2026-12-17T12:19:44Z",
+      "sha": "b111365"
     },
     "two-heavy-white-dwarf-or-neutron-star-candidates-within-300-ly": {
       "at": "2026-12-11T20:43:22Z",
@@ -5060,6 +5372,10 @@
       "at": "2026-12-16T03:47:49Z",
       "sha": "0e657b9"
     },
+    "vlass-j064749-1543-radio-brightening": {
+      "at": "2026-12-17T05:07:43Z",
+      "sha": "8dfb8e0"
+    },
     "vlass-j093308-0911-radio-flare": {
       "at": "2026-12-16T17:37:56Z",
       "sha": "964c2ba"
@@ -5076,9 +5392,17 @@
       "at": "2026-12-16T17:48:57Z",
       "sha": "ce315b2"
     },
+    "vlass-j175727-3027-rising-radio-source": {
+      "at": "2026-12-17T15:00:48Z",
+      "sha": "b5c8ade"
+    },
     "vlass-j1828-4043-radio-synchrotron-transient": {
       "at": "2026-12-14T08:35:21Z",
       "sha": "b3efb4d"
+    },
+    "vlass-j213155-1048-radio-brightening": {
+      "at": "2026-12-17T06:00:59Z",
+      "sha": "1c31ad4"
     },
     "vlass-late-time-tde-and-supernova-rebrightenings": {
       "at": "2026-12-14T08:38:37Z",
@@ -5132,6 +5456,10 @@
       "at": "2026-12-09T17:45:42Z",
       "sha": "63bc37d"
     },
+    "vultur-tidal-dark-companion-candidates": {
+      "at": "2026-12-17T16:38:26Z",
+      "sha": "640411e"
+    },
     "vultur-variable-candidates": {
       "at": "2026-12-11T02:54:09Z",
       "sha": "78d0e2f"
@@ -5139,6 +5467,10 @@
     "vvv-virac2-six-gc-great-dimmers-and-wc9d": {
       "at": "2026-12-16T21:10:36Z",
       "sha": "ec10940"
+    },
+    "wallaby-four-isolated-hi-dark-halos": {
+      "at": "2026-12-17T11:19:32Z",
+      "sha": "42fc992"
     },
     "wd-0618-134": {
       "at": "2026-12-11T10:38:12Z",
@@ -5187,6 +5519,10 @@
     "white-dwarf-black-hole-close-companion-rate-gaia-dr4": {
       "at": "2026-12-11T20:44:15Z",
       "sha": "05c7129"
+    },
+    "white-dwarf-escape-dynamics": {
+      "at": "2026-12-17T05:01:36Z",
+      "sha": "3bc8bbb"
     },
     "white-dwarf-pairs-gw-decay-factor-21-correction": {
       "at": "2026-12-11T20:45:25Z",
@@ -5358,6 +5694,10 @@
     }
   },
   "followups": {
+    "1h-1249-637-gaia-dr4-astrometric-orbit/v4-period-error-likelihood-ratio-fov-offset": {
+      "at": "2026-12-17T09:23:01Z",
+      "sha": "a21e093"
+    },
     "2006-rh120-2020-cd3-minimoon-returns/capture-frame-check": {
       "at": "2026-12-15T05:23:59Z",
       "sha": "06ab5ff"
@@ -5482,9 +5822,17 @@
       "at": "2026-12-11T02:22:58Z",
       "sha": "9853bb4"
     },
+    "atlas-known-black-holes-neutron-stars-gaia-dr4/v6-recount-6954-entries-820-gaia-dr4-sources": {
+      "at": "2026-12-17T07:56:56Z",
+      "sha": "7315b6b"
+    },
     "bd-11-557/orbit-parallax-and-mass-audit": {
       "at": "2026-12-15T05:18:47Z",
       "sha": "2e12a82"
+    },
+    "bd-48-95-neutron-star-candidate/v6-direct-refit-limits-giant-mass-caveat": {
+      "at": "2026-12-17T07:56:03Z",
+      "sha": "a814bbb"
     },
     "bd-plus20-1726/dr4-dark-companion-scorecard": {
       "at": "2026-12-11T22:47:18Z",
@@ -5886,6 +6234,14 @@
       "at": "2026-12-13T02:02:17Z",
       "sha": "5677701"
     },
+    "gaia-bhoi-059-probable-black-hole/v3-hidden-hierarchy-search-and-proved-floors": {
+      "at": "2026-12-17T05:21:38Z",
+      "sha": "385d38c"
+    },
+    "gaia-bhoi-075-hidden-eclipsing-binary/v3-separation-limit-13-au-wang-credited": {
+      "at": "2026-12-17T12:08:03Z",
+      "sha": "7c25f9b"
+    },
     "gaia-blackout-420/guillochon-five-survey-followup": {
       "at": "2026-12-09T23:12:17Z",
       "sha": "d73f1b2"
@@ -5897,6 +6253,10 @@
     "gaia-dr3-1376763865657488512/technosignature-claims-scorecard": {
       "at": "2026-12-13T13:55:48Z",
       "sha": "f8a4bc5"
+    },
+    "gaia-dr3-1376763865657488512/wise-offset-template-test": {
+      "at": "2026-12-17T09:27:15Z",
+      "sha": "66564be"
     },
     "gaia-dr3-long-period-orbit-eclipses/priori-tess-three-systems": {
       "at": "2026-12-14T05:11:20Z",
@@ -6534,6 +6894,10 @@
       "at": "2026-12-15T01:23:25Z",
       "sha": "b1fd41a"
     },
+    "gaia-dr4-thisbe-mass-too-high-no-new-binary-asteroids/v4-formal-significance-li-2023-credited": {
+      "at": "2026-12-17T07:57:51Z",
+      "sha": "d8d3d05"
+    },
     "gaia-dr4-three-eclipsing-nss-systems/earlier-listing-ucac4-406-141482": {
       "at": "2026-12-11T19:16:35Z",
       "sha": "470ed93"
@@ -6553,6 +6917,18 @@
     "gaia-dr4-two-new-subparsec-flybys/galactic-orbit-and-binary-test": {
       "at": "2026-12-12T03:32:19Z",
       "sha": "1e8cb89"
+    },
+    "gaia-dr4-uncatalogued-wide-companions/lead-star-simbad-name-clarification": {
+      "at": "2026-12-17T14:54:26Z",
+      "sha": "6d1f5c6"
+    },
+    "gaia-dr4-uncatalogued-wide-companions/tier-and-decoy-addendum": {
+      "at": "2026-12-17T14:56:18Z",
+      "sha": "b6dd164"
+    },
+    "gaia-dr4-uncatalogued-wide-companions/wb7-framework-transition-candidate": {
+      "at": "2026-12-17T16:14:09Z",
+      "sha": "3e3ee66"
     },
     "gaia-dr4-vcc-tess-ellipsoidal-confirmations/hunt-audit": {
       "at": "2026-12-15T05:11:54Z",
@@ -6754,6 +7130,10 @@
       "at": "2026-12-11T17:32:49Z",
       "sha": "0378ee9"
     },
+    "hd165353-nearest-neutron-star-candidate/v19-light-limit-machine-checked-exclusions": {
+      "at": "2026-12-17T05:42:09Z",
+      "sha": "9c0519d"
+    },
     "hestia-anomalous-ir-excess-k-dwarfs/d1-correction": {
       "at": "2026-12-11T09:31:44Z",
       "sha": "75c641e"
@@ -6790,6 +7170,10 @@
       "at": "2026-12-16T03:17:50Z",
       "sha": "4aa5658"
     },
+    "hot-subdwarf-binary-candidates-gaia-dr4-ztf/southern-tess-test-85-new-periods": {
+      "at": "2026-12-17T07:12:46Z",
+      "sha": "887e5dd"
+    },
     "hot-subdwarf-binary-candidates-gaia-dr4-ztf/tess-confirms-16-more-outside-ztf": {
       "at": "2026-12-15T08:20:30Z",
       "sha": "0ee29dd"
@@ -6809,6 +7193,10 @@
     "hz-hosts-300k-hephaistos-f/technosignature-claims-scorecard": {
       "at": "2026-12-13T13:55:48Z",
       "sha": "f8a4bc5"
+    },
+    "igr-j16194-2810-gaia-mass/v2-mass-range-chandrasekhar-statement-withdrawn": {
+      "at": "2026-12-17T07:54:48Z",
+      "sha": "c6a6e27"
     },
     "kepler-603-hidden-giant/sap-timing": {
       "at": "2026-12-13T21:06:13Z",
@@ -7190,6 +7578,10 @@
       "at": "2026-12-13T20:45:34Z",
       "sha": "d02bf50"
     },
+    "sdss-j023012-quintuple/v3-mass-budget-corrected-tyc7188-prior-work-credited": {
+      "at": "2026-12-17T12:08:55Z",
+      "sha": "b2c0697"
+    },
     "sdss-j111505-204845-grg/catalogue-and-ne-peak-check": {
       "at": "2026-12-10T01:22:10Z",
       "sha": "a09995a"
@@ -7261,6 +7653,10 @@
     "stardiscovery-tess-eb-batch1/version-10-eighteen-more-stars": {
       "at": "2026-12-16T06:56:32Z",
       "sha": "f871e93"
+    },
+    "stardiscovery-tess-eb-batch1/version-11-five-more-stars": {
+      "at": "2026-12-17T07:56:08Z",
+      "sha": "0e08d0e"
     },
     "stardiscovery-tess-eb-batch1/version-2-two-more-stars": {
       "at": "2026-12-12T13:57:19Z",
@@ -7578,6 +7974,10 @@
       "at": "2026-12-16T08:15:16Z",
       "sha": "8f7392b"
     },
+    "xte-j1858-034-wrong-gaia-counterpart/v4-error-circle-roche-conditions-donor-tables": {
+      "at": "2026-12-17T09:22:00Z",
+      "sha": "1d4641e"
+    },
     "ztf-auriga-five-new-variables/tess-ps1-wise": {
       "at": "2026-12-13T20:58:28Z",
       "sha": "e7228ca"
@@ -7764,6 +8164,9 @@
     "euclid-dr1-j1355-6908-achromatic-dual-qso/sir-psf-gate6-self-audit": [
       "findings/followups/euclid-dr1-j1355-6908-achromatic-dual-qso/assets/sir-psf-gate6-self-audit/j1355_sir_psf_audit.webp"
     ],
+    "gaia-dr3-1376763865657488512/wise-offset-template-test": [
+      "findings/followups/gaia-dr3-1376763865657488512/assets/wise-offset-template-test/offset.webp"
+    ],
     "gaia-dr3-long-period-orbit-eclipses/priori-tess-three-systems": [
       "findings/followups/gaia-dr3-long-period-orbit-eclipses/assets/priori-tess-three-systems/TIC-285767040-source.png"
     ],
@@ -7867,6 +8270,10 @@
     ],
     "gaia-dr4-two-bright-ellipsoidal-ns-candidates/rvs-astrometry-and-uv-audit": [
       "findings/followups/gaia-dr4-two-bright-ellipsoidal-ns-candidates/assets/rvs-astrometry-and-uv-audit/figure.webp"
+    ],
+    "gaia-dr4-uncatalogued-wide-companions/wb7-framework-transition-candidate": [
+      "findings/followups/gaia-dr4-uncatalogued-wide-companions/assets/wb7-framework-transition-candidate/cutouts.jpg",
+      "findings/followups/gaia-dr4-uncatalogued-wide-companions/assets/wb7-framework-transition-candidate/gravity_figure.jpg"
     ],
     "gaia-dr4-wide-triple-coherence/independent-reproduction-and-code-rerun": [
       "findings/followups/gaia-dr4-wide-triple-coherence/assets/independent-reproduction-and-code-rerun/corotation_audit.webp"
@@ -9955,7 +10362,96 @@
     "2031": "/tic-339398136-01",
     "2032": "/decam-cfht-f6-ak5379",
     "2033": "/decam-cfht-f6-ak5379",
-    "2034": "/sn-2024rjq-late-radio-detection"
+    "2034": "/sn-2024rjq-late-radio-detection",
+    "2035": "/vultur-sb1-eclipsing-candidates",
+    "2036": "/tic-339398136-01",
+    "2037": "/white-dwarf-escape-dynamics",
+    "2038": "/vlass-j064749-1543-radio-brightening",
+    "2039": "/at-2023cmt-radio-brightening",
+    "2040": "/gaia-bhoi-059-probable-black-hole#followup-v3-hidden-hierarchy-search-and-proved-floors",
+    "2041": "/hd165353-nearest-neutron-star-candidate#followup-v19-light-limit-machine-checked-exclusions",
+    "2042": "/tic-264875309-gaia-scan",
+    "2043": "/vlass-j213155-1048-radio-brightening",
+    "2044": "/tess-prior-candidate-statistical-validations-2026",
+    "2045": "/tic-325018789-01",
+    "2046": "/catwise-gaia-dr4-desi-dipole-dissection",
+    "2047": "/tess-prior-candidate-statistical-validations-2026",
+    "2048": "/gaia-dr4-black-holes-disfavour-pulsar-velocity-natal-kicks",
+    "2049": "/rubin-galplane-tno-j1907-2327",
+    "2051": "/euclid-dr1-meerkat-fornax-41hi-clouds",
+    "2052": "/tic-466169044-01",
+    "2053": "/hot-subdwarf-binary-candidates-gaia-dr4-ztf#followup-southern-tess-test-85-new-periods",
+    "2054": "/tic-235941358-01",
+    "2055": "/igr-j16194-2810-gaia-mass#followup-v2-mass-range-chandrasekhar-statement-withdrawn",
+    "2056": "/bd-48-95-neutron-star-candidate#followup-v6-direct-refit-limits-giant-mass-caveat",
+    "2057": "/stardiscovery-tess-eb-batch1#followup-version-11-five-more-stars",
+    "2058": "/atlas-known-black-holes-neutron-stars-gaia-dr4#followup-v6-recount-6954-entries-820-gaia-dr4-sources",
+    "2059": "/gaia-dr4-thisbe-mass-too-high-no-new-binary-asteroids#followup-v4-formal-significance-li-2023-credited",
+    "2060": "/toi-7153-b",
+    "2061": "/toi-6673-b",
+    "2062": "/toi-4071-b",
+    "2063": "/toi-6961-b",
+    "2064": "/tic-238868282-eclipses",
+    "2065": "/gliese-12-02",
+    "2066": "/xte-j1858-034-wrong-gaia-counterpart#followup-v4-error-circle-roche-conditions-donor-tables",
+    "2067": "/1h-1249-637-gaia-dr4-astrometric-orbit#followup-v4-period-error-likelihood-ratio-fov-offset",
+    "2068": "/gaia-dr3-1376763865657488512#followup-wise-offset-template-test",
+    "2069": "/gaia-dr4-bh-impostor-triples",
+    "2070": "/gaia-dr4-gaia6-stream-gap-m3",
+    "2071": "/rl00k6w-decam-3opp-tno",
+    "2072": "/desi-dr1-seven-lowz-little-red-dots",
+    "2073": "/euclid-q1-desi-j1758-edge-on-einstein-spiral",
+    "2074": "/gaia-dr4-31-untouched-streams-subhalo-audit",
+    "2075": "/gaia-dr4-53-ari-hd-61770-orion-runaway-pair",
+    "2076": "/gaia-dr4-grav-lens-nine-new-quasar-time-delays",
+    "2077": "/gaia-dr4-rv-constrained-mass-function-audit-six-orbits",
+    "2078": "/gwosc-o4c-multiday-coherent-bbh-null",
+    "2079": "/hsc-ls-extreme-udg-j022120-xmm-lss",
+    "2080": "/massive-star-episodic-ejections-cross-hr",
+    "2081": "/sdss5-mwm-eleven-heavy-ncapture-cemp-stars",
+    "2082": "/wallaby-four-isolated-hi-dark-halos",
+    "2083": "/cold-ism-ifu-multiwavelength-galaxy-couplings",
+    "2084": "/toi-863-b",
+    "2085": "/gaia-dr4-sdss-dr19-dissolved-cluster-audit",
+    "2086": "/2025-nm236",
+    "2087": "/gct-archive-407-tnos",
+    "2088": "/jmrd258",
+    "2089": "/gaia-bhoi-075-hidden-eclipsing-binary#followup-v3-separation-limit-13-au-wang-credited",
+    "2090": "/sdss-j023012-quintuple#followup-v3-mass-budget-corrected-tyc7188-prior-work-credited",
+    "2091": "/roman-1014-1017-smc-prism-grism",
+    "2092": "/roman-1018-lmc-dsct",
+    "2093": "/roman-1053-pne",
+    "2094": "/roman-1020-six-tdwarfs",
+    "2095": "/fashi-zoa-pps-5spirals",
+    "2096": "/gaia-dr4-1106573382943852032",
+    "2097": "/gaia-dr4-3604705445250272384",
+    "2098": "/cwise-j023818-212008",
+    "2099": "/gaia-dr4-4311179908525129088",
+    "2100": "/gaia-dr4-bh-impostor-triples",
+    "2101": "/asteroid-pass-615892-558284-2028",
+    "2102": "/gaia-dr4-vcc-tess-ellipsoidal-confirmations",
+    "2103": "/gaia-dr4-3788606324138190848-eclipse-period",
+    "2104": "/southern-cvz-high-eccentricity-detached-ebs",
+    "2105": "/tic-99363286-beer-compact-binary",
+    "2106": "/galah-dr4-four-przybylski-star-analogs",
+    "2107": "/gaia-dr4-hypervelocity-m-subdwarfs",
+    "2108": "/lotss-dr3-five-megaparsec-grgs",
+    "2109": "/roman-1049-cosmos-sne",
+    "2110": "/asteroid-pass-615892-558284-2028",
+    "2111": "/gaia-dr3-allwise-w3-screen-318425",
+    "2112": "/planck-pr4-act-dr6-hi4pi-birefringence-dust-stratification",
+    "2113": "/jwst-published-z14-candidates-audit",
+    "2115": "/gaia-dr4-uncatalogued-wide-companions",
+    "2116": "/toi-5705-b",
+    "2117": "/gaia-dr4-uncatalogued-wide-companions#followup-lead-star-simbad-name-clarification",
+    "2118": "/gaia-dr4-uncatalogued-wide-companions#followup-tier-and-decoy-addendum",
+    "2119": "/vlass-j175727-3027-rising-radio-source",
+    "2120": "/rsg-dwarf-irregulars-dimming-null",
+    "2121": "/isolated-lg-dwarfs-satellite-search-null",
+    "2122": "/hsc-coias-itf-0010",
+    "2123": "/gaia-dr4-uncatalogued-wide-companions#followup-wb7-framework-transition-candidate",
+    "2124": "/tess-gaia-dr4-highlat-galactic-tno-survey",
+    "2125": "/vultur-tidal-dark-companion-candidates"
   },
   "verifications": {
     "jws059": [
