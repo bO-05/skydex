@@ -653,3 +653,124 @@ batch30_demotion,23986126,known17,ok,"Kostov gaia_tess_eclipsing_sb1_survey_v2.0
 batch30_demotion,19057921,fresh_candidate,ok,"NewVar EA+GDOR + pulsating-EB catalogues prior EB listing, P6.080 d",2026-12-16,,,,1,demoted FLAG_prior_zenodo,303348882
 batch32_headline2,summary,headline,ok,zero hits; 347/347 records incl OBAF_full streamed and 980/982 mass grid members,2026-12-16,,,discovery_sb1_6600 report,,0 EB identifications,50494241
 batch32_headline2,summary,headline,ok,zero hits; 347/347 records incl OBAF_full streamed and 980/982 mass grid members,2026-12-16,,,discovery_sb1_6600 report,,0 EB identifications,302240754
+batch38_headline1,summary,headline,ok,"zero hits; 347/347 records incl OBAF streamed, cap-skipped extra check clean",2026-12-16,,,,,0 EB identifications,356677571
+batch38_headline5,summary,headline,ok,"zero hits; known17 17/17 + fresh 330/330 + OBAF streamed, cap-skipped extra check; BPM zip 23760259 not recovered stated not-done",2026-12-16,,,,,0 EB identifications,260071327
+batch38_headline5,summary,headline,ok,"zero hits; known17 17/17 + fresh 330/330 + OBAF streamed, cap-skipped extra check; BPM zip 23760259 not recovered stated not-done",2026-12-16,,,,,0 EB identifications,110909908
+batch38_headline5,summary,headline,ok,"zero hits; known17 17/17 + fresh 330/330 + OBAF streamed, cap-skipped extra check; BPM zip 23760259 not recovered stated not-done",2026-12-16,,,,,0 EB identifications,328085481
+batch38_headline5,20123193,headline,ok,"OBAF parent sample presence only, absent OBAF_EB subset; not an EB identification",2026-12-16,,,,,0 EB identifications,375302184
+batch38_headline5,summary,headline,ok,"gaia-orbit-transits fdr_flags search rows flagged NONE,NONE, presence-only; not an EB identification",2026-12-16,,,,,0 EB identifications,417021154
+batch38_demotion,24886983,fresh_candidate,ok,"EMONT EA + VSX bulk import prior EB listing (also Liu EA 23303750, Kostov tess10k 23986126)",2026-12-16,,,,1,demoted FLAG_prior_zenodo,121196452
+batch38_demotion,20481440,fresh_candidate,ok,Ellipsoidal EB candidates + EMONT EA + VSX bulk import prior listing (also Liu EA),2026-12-16,,,,1,demoted FLAG_prior_zenodo,187203061
+batch38_demotion,24886983,fresh_candidate,ok,"EMONT gold + VSX bulk import prior listing, position 0.20 arcsec",2026-12-16,,,,1,demoted FLAG_prior_zenodo,452210127
+batch38_demotion,19057921,fresh_candidate,ok,NewVar EA+GDOR + EB_Pul/GDOR catalogue family prior listing,2026-12-16,,,,1,demoted FLAG_prior_zenodo,601646479
+batch38_demotion,19057921,fresh_candidate,ok,NewVar EA+ROT + EB_Pul catalogue family prior listing,2026-12-16,,,,1,demoted FLAG_prior_zenodo,373896170
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,303055875
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,413509988
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,251842813
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,373621318
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,220114970
+batch121_headline83,summary,headline,ok,presence/adjudication: True,2026-12-17,,,,,0 EB identifications,752335249
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,306649896
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,2026655087
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,137207255
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,88457347
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,186008053
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,306477840
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,264317896
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,59954919
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,348302938
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,49713372
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,309215240
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,1820628886
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,380673165
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,52280153
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,147685818
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,143911435
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,644651441
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,5191034
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,393095956
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,354824826
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,174200080
+batch121_headline83,summary,headline,ok,presence/adjudication: True,2026-12-17,,,,,0 EB identifications,34751070
+batch121_headline83,summary,headline,ok,presence/adjudication: True,2026-12-17,,,,,0 EB identifications,830508741
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,324044388
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,266910344
+batch121_headline83,summary,headline,ok,presence/adjudication: True,2026-12-17,,,,,0 EB identifications,238126968
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,381198782
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,98973838
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,288605754
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,367175164
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,140281693
+batch121_headline83,summary,headline,ok,presence/adjudication: True,2026-12-17,,,,,0 EB identifications,200433448
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,205791824
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,13133976
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,117537976
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,441717428
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,386090201
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,113936622
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,398335538
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,312338478
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,172106840
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,186100980
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,238666296
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,233154075
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,193784912
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,30753325
+batch121_headline83,summary,headline,ok,presence/adjudication: True,2026-12-17,,,,,0 EB identifications,458572183
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,295945076
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,668848946
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,177285916
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,235512374
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,285145433
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,408506001
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,159836610
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,65965788
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,306553279
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,375780448
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,427854591
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,191146789
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,6946549
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,220601503
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,355917711
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,118906328
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,374833408
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,154770036
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,279065540
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,1507866688
+batch121_headline83,summary,headline,ok,presence/adjudication: True,2026-12-17,,,,,0 EB identifications,150693986
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,1949147113
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,320808020
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,212359828
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,24472557
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,188174289
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,10697190
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,161817918
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,121242130
+batch121_headline83,summary,headline,ok,presence/adjudication: False,2026-12-17,,,,,0 EB identifications,316913462
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,82169845
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,393132187
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,93334206
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,100097716
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,257391740
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,206550313
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,64600977
+batch121_demotion,summary,fresh_candidate,ok,False,2026-12-17,,,,1,demoted FLAG_prior_zenodo,128825695
+batch121_demotion,summary,fresh_candidate,ok,False,2026-12-17,,,,1,demoted FLAG_prior_zenodo,10157430
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,190736332
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,7795044
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,177390542
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,410280277
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,139790293
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,36078695
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,428068444
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,394722677
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,145971480
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,279168891
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,260797021
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,234305091
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,22685537
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,297821934
+batch121_demotion,summary,fresh_candidate,ok,False,2026-12-17,,,,1,demoted FLAG_prior_zenodo,260407924
+batch121_demotion,summary,fresh_candidate,ok,False,2026-12-17,,,,1,demoted FLAG_prior_zenodo,382360740
+batch121_demotion,summary,fresh_candidate,ok,True,2026-12-17,,,,1,demoted FLAG_prior_zenodo,253926767
+batch121_demotion,summary,fresh_candidate,ok,False,2026-12-17,,,,1,demoted FLAG_prior_zenodo,142240367
