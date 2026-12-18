@@ -99,4 +99,4 @@ Both binaries were discovered from periodless Gaia DR4 `vari_unsupervised` dippe
 - Full QLP light curves, TESSCut TPFs, and Gaia DR4 `vari_unsupervised` rows are public via MAST and ESA Gaia TAP.
 
 ## Corrections
-- None yet.
+- **2026-12-17 (`TIC 369711521` `T0` table typo fixed):** Corrected `T0_btjd` for `Gaia DR4 5193427626297133312` (`TIC 369711521`) in `targets_summary.csv` from `1338.15` (off by `11.72 d` / `0.386` cycles) to **`1599.58635`** (`BTJD`), following the independent TESS QLP timing follow-up by `@carpati360` (`findings/followups/southern-cvz-high-eccentricity-detached-ebs/corrected-t0-timing-and-eccentricity.md`) and our direct re-verification on NASA MAST TESS QLP FITS (`S11–S13` deep `44%` primary eclipses at `BTJD = 1599.596, 1629.929, 1660.284`, matching `T0 = 1599.58635` to `Δφ < 0.0003`). Note also that `@carpati360`'s full eclipse-timing + width-ratio refinement gives slightly tighter photometric eccentricities (`e = 0.577` and `0.537`) vs our approximate Kopal/Sterne `e_est = 0.588` and `0.559`; both uncatalogued high-eccentricity detached binaries and their orbital periods are independently confirmed.

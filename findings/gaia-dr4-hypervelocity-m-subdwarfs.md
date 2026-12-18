@@ -2,11 +2,11 @@
 id: gaia-dr4-hypervelocity-m-subdwarfs
 name: "Two Unclaimed Gaia DR4 Extreme-Velocity Halo / Unbound-Edge M-Subdwarfs"
 batch_count: 2
-short_description: "Two unclaimed ZP-corrected M-subdwarfs with RV-invariant v_GC,min = 561 & 577 km/s above Deason+19 escape speed"
-claim: "100,000-draw Monte Carlo parallax + zero-point-systematic propagations confirm two unclaimed, astrometrically clean (RUWE = 0.965 & 0.997, excess_noise = 0.0, ipd_frac_multi_peak = 0) Gaia DR4 metal-poor M-subdwarfs retaining RV-invariant minimum Galactocentric speeds exceeding the Deason et al. (2019) local escape speed (531.7 km/s): Gaia DR4 6803979236321664000 (v_GC,min = 560.7 [498.4, 643.1] km/s, P>531.7 = 66.6%, P>450 = 97.7%) and Gaia DR4 1179724436996819328 (v_GC,min = 577.2 [488.5, 696.8] km/s, P>531.7 = 68.4%, P>450 = 93.5%)."
+short_description: "Two unclaimed extreme-velocity halo M-subdwarfs (nominal v_GC,min = 561 & 577 km/s; bound within +1 sigma)"
+claim: "100,000-draw Monte Carlo parallax + zero-point-systematic propagations identify two unclaimed, astrometrically clean (RUWE = 0.965 & 0.997, excess_noise = 0.0, ipd_frac_multi_peak = 0) Gaia DR4 extreme-velocity halo / unbound-edge M-subdwarfs whose nominal RV-invariant minimum Galactocentric speeds sit above the Deason et al. (2019) local escape speed (531.7 km/s) while remaining gravitationally bound within +1 sigma parallax uncertainty: Gaia DR4 6803979236321664000 (v_GC,min = 560.7 [498.4, 643.1] km/s, P>531.7 = 66.6%, P>450 = 97.7%) and Gaia DR4 1179724436996819328 (v_GC,min = 577.2 [488.5, 696.8] km/s, P>531.7 = 68.4%, P>450 = 93.5%; 501.9 km/s at ap_xp 661 pc). Neither star has a measured RV and no Galactic Centre or globular-cluster ejection origin is claimed."
 claim_type: new discovery
 status: candidate
-kind: hypervelocity-star
+kind: high-velocity-halo-subdwarfs
 moving: false
 known_host: false
 discoverer: "@SinatrasC, with Paradigma Discovery Well"
@@ -54,3 +54,7 @@ Two astrometrically clean, visually isolated late-M subdwarfs in Gaia DR4 remain
 ## What Would Change This
 
 Single-epoch optical spectroscopy (`R ≥ 2,000` on a `4–8 m` telescope) measuring radial velocity (`±10 km/s`) and metallicity (`[Fe/H]`) will determine exact 3D Galactocentric speeds and distinguish unbound runaway/ejection origins from the extreme tail of the bound metal-poor halo.
+
+## Corrections
+
+- **2026-12-17 (Scope & `kind` tag clarified):** Following the `galactic-centre-cluster-hvs` hunt audit by `@WoshuaJolk` (`findings/followups/gaia-dr4-hypervelocity-m-subdwarfs/hunt-audit.md`) and our own live ESA Gaia DR4 TAP re-verification (`v_GC,min = 561.6 & 578.3 km/s` nominal; `499.7 & 489.1 km/s` at `+1σ` parallax; `574.5 & 501.9 km/s` at `ap_xp` distances), updated `kind` from `hypervelocity-star` to `high-velocity-halo-subdwarfs` and stated explicitly in `claim` that both targets sit `< 0.5σ` above `v_esc` (gravitationally bound within `+1σ` parallax uncertainty), lack RVs, and make no Galactic-Centre or cluster-ejection claim (this entry was never tagged with `hunt: galactic-centre-cluster-hvs`).
