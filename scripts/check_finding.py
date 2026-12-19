@@ -27,7 +27,9 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import csv
+from dataclasses import dataclass
 import datetime as dt
+from functools import cache
 import hashlib
 import io
 import json
@@ -116,13 +118,101 @@ VIEWER_REQUIRED_FIELDS: dict[str, list[str]] = {
 }
 
 
-def check_plot_series_labels(series: list[Any], rel: str, prefix: str) -> list[str]:
-    """Ensure every plot series defines a non-empty string `label` (not `name`)."""
+def finite_number(value: Any) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (ValueError, OverflowError):
+        return False
+
+
+def valid_orbit(row: Any) -> bool:
+    if not isinstance(row, dict):
+        return False
+    src = row.get("el") if isinstance(row.get("el"), dict) else row
+    groups = (
+        ("a", "a_au"),
+        ("e", "ecc"),
+        ("i", "i_deg", "incl", "inc"),
+        ("node", "node_deg", "Omega", "om", "lan", "omega_big", "long_node"),
+        ("peri", "peri_deg", "omega", "w", "argperi", "arg_peri"),
+    )
+    return all(any(finite_number(src.get(k)) for k in keys) for keys in groups)
+
+
+def check_solar_orbit(data: dict[str, Any]) -> list[str]:
+    errors = []
+    if not any(data.get(k) is not None for k in ("el", "orbits", "orbits_file", "dots")):
+        return ["supply el + obs_jd, orbits, orbits_file or dots"]
+    el = data.get("el")
+    if el is not None:
+        dates = data.get("obs_jd")
+        dates = dates if isinstance(dates, list) else [dates]
+        if not valid_orbit(el) or not all(finite_number(el.get(k)) for k in ("M0", "n", "epoch")):
+            errors.append("el requires finite a, e, i, node, peri, M0, n and epoch")
+        if not dates or not all(finite_number(jd) for jd in dates):
+            errors.append("obs_jd must be a finite Julian date or a nonempty list of dates")
+
+    for field in ("orbits", "orbits_file"):
+        rows = data.get(field)
+        if rows is None:
+            continue
+        if field == "orbits_file":
+            try:
+                if not isinstance(rows, str) or not rows.strip():
+                    raise ValueError("expected a repository-relative CSV or JSON path")
+                ref = pathlib.Path(rows.strip())
+                root_resolved = REPO_ROOT.resolve()
+                path = (root_resolved / ref).resolve()
+                if ref.is_absolute() or not path.is_relative_to(root_resolved) or not path.is_file():
+                    raise ValueError("expected a file inside the repository")
+                if path.stat().st_size > MAX_FILE_BYTES:
+                    raise ValueError("catalog exceeds 500 KB")
+                with path.open(encoding="utf-8-sig", newline="") as src:
+                    if path.suffix.lower() == ".csv":
+                        rows = list(csv.DictReader(src, skipinitialspace=True))
+                    elif path.suffix.lower() == ".json":
+                        rows = json.load(src)
+                        if isinstance(rows, dict):
+                            rows = rows.get("objects") if isinstance(rows.get("objects"), list) else rows.get("orbits")
+                    else:
+                        raise ValueError("expected CSV or JSON")
+            except (ValueError, OSError, csv.Error, RuntimeError) as exc:
+                errors.append(f"invalid orbits_file ({exc})")
+                continue
+        if not isinstance(rows, list) or not rows or not all(valid_orbit(row) for row in rows):
+            errors.append(f"{field} requires orbit rows with finite a, e, i, node and peri")
+
+    dots = data.get("dots")
+    if dots is not None:
+        if not isinstance(dots, list) or not dots:
+            errors.append("dots must be a nonempty list")
+        else:
+            for idx, point in enumerate(dots):
+                if isinstance(point, dict) and all(finite_number(point.get(k)) for k in ("x", "y", "z")):
+                    continue
+                if (isinstance(point, list) and len(point) in (2, 3) and all(map(finite_number, point))
+                        and 0 <= float(point[0]) <= 360 and -90 <= float(point[1]) <= 90):
+                    continue
+                errors.append(f"invalid dots[{idx}] (expected [ra, dec, optional distance] or x/y/z)")
+                break
+    return errors
+
+
+def check_plot_series(series: list[Any], rel: str, prefix: str) -> list[str]:
+    """Require a label and finite numeric rows for each plot series."""
     errs: list[str] = []
     for idx, s in enumerate(series):
         if not isinstance(s, dict):
             errs.append(f"`{rel}`: `{prefix}.series[{idx}]` must be a mapping with `label` and `points`")
             continue
+        points = s.get("points")
+        if not isinstance(points, list) or not points or any(
+            not isinstance(row, list) or len(row) not in (2, 3) or not all(map(finite_number, row))
+            for row in points
+        ):
+            errs.append(f"`{rel}`: `{prefix}.series[{idx}].points` requires finite [x, y] or [x, y, yerr] rows")
         lbl = s.get("label")
         if not isinstance(lbl, str) or not lbl.strip():
             hint = " (found `name` instead — rename `name` to `label`)" if "name" in s else ""
@@ -142,7 +232,7 @@ KNOWN_ID_PREFIX_RE = re.compile(
 HOST_STAR_KIND_TOKENS = (
     "black-hole", "black_hole", "bh", "companion", "exoplanet", "planet",
     "binary", "multiple", "triple", "dipper", "blackout", "variable",
-    "flare", "debris", "disk", "transit", "eclipse", "eclipsing", "rv",
+    "flare", "debris", "disk", "transit", "eclipse", "eclipsing",
     "microlens", "white-dwarf-binary", "pulsar-binary",
 )
 
@@ -160,7 +250,7 @@ def is_host_star_finding(meta: dict[str, Any]) -> bool:
     if meta.get("moving") is True:
         return False
     kind = str(meta.get("kind") or "").lower()
-    if any(tok in kind for tok in HOST_STAR_KIND_TOKENS):
+    if "rv" in re.split(r"[^a-z0-9]+", kind) or any(tok in kind for tok in HOST_STAR_KIND_TOKENS):
         return True
     return False
 
@@ -241,7 +331,7 @@ def extract_coords(meta: dict[str, Any]) -> tuple[float | None, float | None, fl
         ra_f = float(ra) if ra is not None else None
         dec_f = float(dec) if dec is not None else None
         mjd_f = float(mjd) if mjd is not None else None
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None, None, None
     if ra_f is not None and dec_f is not None:
         if not (0.0 <= ra_f <= 360.0 and -90.0 <= dec_f <= 90.0):
@@ -308,7 +398,7 @@ def check_simbad(
     host_star_claim: bool = False,
 ) -> tuple[str, str]:
     adql = (
-        f"SELECT TOP 5 main_id, otype, ra, dec "
+        f"SELECT TOP 101 main_id, otype, ra, dec "
         f"FROM basic "
         f"WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {rad_as/3600.0:.6f})) = 1"
     )
@@ -336,11 +426,16 @@ def check_simbad(
                     otype = p[1].strip()
                     hits.append((sep, mid, otype, f"{mid} ({otype}) @ {sep:.1f}\""))
             hits.sort()
+            if len(hits) != len(rows) - 1:
+                last_err = "incomplete SIMBAD rows"
+                continue
             summary = "; ".join(h[3] for h in hits[:3])
-            has_companion_otype = any(
-                h[2] in SIMBAD_COMPANION_OTYPES or any(tok in h[2] for tok in ("BH", "SB*", "EB*", "XB", "Pl"))
-                for h in hits[:3]
-            )
+            companions = [
+                h for h in hits
+                if h[2] in SIMBAD_COMPANION_OTYPES or any(tok in h[2] for tok in ("BH", "SB*", "EB*", "XB", "Pl"))
+            ]
+            if companions and companions[0] not in hits[:3]:
+                summary += "; " + companions[0][3]
             closest_is_declared = bool(
                 hits
                 and (
@@ -348,8 +443,12 @@ def check_simbad(
                     or _norm_id_for_match(hits[0][1].lstrip("* ")) in declared
                 )
             )
-            if (host_star_claim or closest_is_declared) and not has_companion_otype:
-                return "HOST_CATALOGUED", f"{summary} (host star catalogued; no companion/BH/binary otype in SIMBAD)"
+            # A nearby source alone does not identify the host. Require a stellar
+            # class plus a matching ID or close positional agreement.
+            stellar = "*" in hits[0][2]
+            likely_host = closest_is_declared or (host_star_claim and hits[0][0] <= 1.0)
+            if stellar and likely_host and not companions and len(hits) <= 100:
+                return "HOST_CATALOGUED", f"{summary} (stellar match; no companion type in returned rows)"
             return "MATCH_FOUND", summary
         except Exception as exc:
             last_err = str(exc)[:80]
@@ -418,7 +517,7 @@ def check_gaia_dr3(
                 hits.append((sep, sid, f"Gaia DR3 {sid} ({gmag}) @ {sep:.1f}\""))
         hits.sort()
         summary = "; ".join(h[2] for h in hits[:3])
-        if host_star_claim or any(h[1] in declared_gaia for h in hits[:3]):
+        if (host_star_claim and hits and hits[0][0] <= 1.0) or any(h[1] in declared_gaia for h in hits[:3]):
             return "HOST_CATALOGUED", f"{summary} (catalogued host star; see NSS/BH tables below for companion claims)"
         return "MATCH_FOUND", summary
     except Exception as exc:
@@ -532,11 +631,11 @@ def check_gaia_dr4_exoplanets(
     gaia_ids: list[int] | None = None,
 ) -> tuple[str, str]:
     """Fast 2-step lookup in gaiadr4.gaia_exoplanet_candidates (9,595 candidates) via source_id index."""
-    sids: list[int] = list(gaia_ids or [])[:4]
+    sids = set(gaia_ids or [])
     try:
         # Resolve nearby Gaia DR4 source_ids (indexed spatial query, <0.4s)
         cone_adql = (
-            f"SELECT TOP 5 source_id, ra, dec FROM gaiadr4.gaia_source "
+            f"SELECT TOP 101 source_id, ra, dec FROM gaiadr4.gaia_source "
             f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {rad_as/3600.0:.6f}))"
         )
         cone_url = "https://gea.esac.esa.int/tap-server/tap/sync?" + urllib.parse.urlencode(
@@ -545,17 +644,22 @@ def check_gaia_dr4_exoplanets(
         ctxt = http_get_text(cone_url, timeout=12)
         crows = parse_csv_rows(ctxt)
         sep_by_id: dict[str, float] = {}
-        if crows and "source_id" in ",".join(crows[0]).lower():
-            for p in crows[1:]:
-                if len(p) >= 3 and p[0]:
-                    sid_i = int(p[0].strip())
-                    if sid_i not in sids:
-                        sids.append(sid_i)
-                    if p[1] and p[2]:
-                        sep_by_id[p[0].strip()] = ang_sep_arcsec(ra, dec, float(p[1]), float(p[2]))
+        if not crows or [col.strip().lower() for col in crows[0]] != ["source_id", "ra", "dec"]:
+            return "UNAVAILABLE", "invalid Gaia DR4 source response"
+        for row in crows[1:]:
+            if len(row) != 3 or not row[0].strip().isdigit():
+                return "UNAVAILABLE", "incomplete Gaia DR4 source row"
+            sid, src_ra, src_dec = int(row[0]), float(row[1]), float(row[2])
+            if not (0 <= src_ra <= 360 and -90 <= src_dec <= 90):
+                return "UNAVAILABLE", "invalid Gaia DR4 source position"
+            sids.add(sid)
+            sep_by_id[str(sid)] = ang_sep_arcsec(ra, dec, src_ra, src_dec)
+        # Limit the GET query size without reporting a partial search as clear.
+        if len(crows) > 101 or len(sids) > 100:
+            return "UNAVAILABLE", "Gaia DR4 search exceeds 100 sources; check manually"
         if not sids:
             return "CLEAR", f"0 Gaia DR4 sources / exoplanet candidates within {rad_as:.0f}\""
-        id_list = ", ".join(str(g) for g in sids[:8])
+        id_list = ", ".join(str(g) for g in sorted(sids))
         adql = (
             "SELECT TOP 5 source_id, gaia_candidate_id, gaia_confirmed_id, solution_type "
             f"FROM gaiadr4.gaia_exoplanet_candidates WHERE source_id IN ({id_list})"
@@ -565,8 +669,11 @@ def check_gaia_dr4_exoplanets(
         )
         txt = http_get_text(url, timeout=12)
         rows = parse_csv_rows(txt)
-        if not rows or rows[0][0].lstrip().startswith("<") or "source_id" not in ",".join(rows[0]).lower():
-            return "UNAVAILABLE", "non-CSV / error response from Gaia DR4 exoplanets TAP"
+        columns = ["source_id", "gaia_candidate_id", "gaia_confirmed_id", "solution_type"]
+        if not rows or [col.strip().lower() for col in rows[0]] != columns:
+            return "UNAVAILABLE", "invalid Gaia DR4 exoplanet response"
+        if any(len(row) != 4 or int(row[0]) not in sids for row in rows[1:]):
+            return "UNAVAILABLE", "invalid Gaia DR4 exoplanet row"
         if len(rows) == 1:
             return "CLEAR", f"0 of 9,595 Gaia DR4 exoplanet candidates within {rad_as:.0f}\""
         hits = []
@@ -575,8 +682,9 @@ def check_gaia_dr4_exoplanets(
                 sid = p[0].strip()
                 cid = p[2].strip() or p[1].strip() or f"Gaia DR4 {sid}"
                 stype = p[3].strip()
-                sep = sep_by_id.get(sid, 0.0)
-                hits.append((sep, f"{cid} ({stype}) @ {sep:.1f}\""))
+                sep = sep_by_id.get(sid)
+                position = f" @ {sep:.1f} arcsec" if sep is not None else " (declared ID)"
+                hits.append((sep if sep is not None else math.inf, f"{cid} ({stype}){position}"))
         hits.sort()
         return "MATCH_FOUND", "; ".join(h[1] for h in hits[:3])
     except Exception as exc:
@@ -855,36 +963,43 @@ def check_hygiene(paths: list[pathlib.Path]) -> list[str]:
     return errs
 
 
-def load_all_findings(exclude: pathlib.Path | None = None) -> list[tuple[pathlib.Path, dict[str, Any]]]:
+@dataclass
+class Finding:
+    path: pathlib.Path
+    rel: pathlib.Path
+    meta: dict[str, Any]
+    identifiers: set[str]
+    coords: tuple[float | None, float | None, float | None]
+
+
+def load_all_findings(parse) -> list[Finding]:
     entries = []
-    if not FINDINGS_DIR.exists():
-        return entries
     for p in sorted(FINDINGS_DIR.glob("*.md")):
         if p.name.startswith("_"):
             continue
-        if exclude is not None and p.resolve() == exclude.resolve():
-            continue
-        meta, body, err = parse_frontmatter(p)
+        path = p.resolve()
+        meta, _, err = parse(path)
         if meta and not err:
-            entries.append((p, meta))
+            entries.append(Finding(path, p.relative_to(REPO_ROOT), meta,
+                                   extract_identifiers(meta), extract_coords(meta)))
     return entries
 
 
-def check_internal_dupes(target: pathlib.Path, meta: dict[str, Any], others: list[tuple[pathlib.Path, dict[str, Any]]]) -> list[str]:
+def check_internal_dupes(meta: dict[str, Any], others: list[Finding]) -> list[str]:
     flags: list[str] = []
     tid = str(meta.get("id") or "").strip().lower()
     t_ids = extract_identifiers(meta)
     t_ra, t_dec, t_mjd = extract_coords(meta)
     t_mov = is_moving_entry(meta)
 
-    for op, ometa in others:
-        rel = op.relative_to(REPO_ROOT) if op.is_relative_to(REPO_ROOT) else op
+    for other in others:
+        ometa, rel = other.meta, other.rel
         oid = str(ometa.get("id") or "").strip().lower()
         if tid and oid and tid == oid:
             flags.append(f"duplicate `id: {meta.get('id')}` already used in `{rel}`")
 
         # Open-ended cross-domain identifier overlap
-        shared = sorted(t_ids & extract_identifiers(ometa))
+        shared = sorted(t_ids & other.identifiers)
         is_wd = ometa.get("withdrawn") is True or str(ometa.get("status") or "").lower() == "withdrawn"
         okey = f"`{ometa.get('kind')}`" + (", `withdrawn`" if is_wd else "")
         if shared:
@@ -893,11 +1008,14 @@ def check_internal_dupes(target: pathlib.Path, meta: dict[str, Any], others: lis
             )
 
         # Spatial cone overlap
-        o_ra, o_dec, o_mjd = extract_coords(ometa)
+        o_ra, o_dec, o_mjd = other.coords
         if t_ra is not None and t_dec is not None and o_ra is not None and o_dec is not None:
             o_mov = is_moving_entry(ometa)
-            sep_as = ang_sep_arcsec(t_ra, t_dec, o_ra, o_dec)
             thresh_as = 7200.0 if (t_mov or o_mov) else 60.0
+            # A declination difference alone can rule out distant pairs.
+            if abs(t_dec - o_dec) * 3600 > thresh_as + 1e-8:
+                continue
+            sep_as = ang_sep_arcsec(t_ra, t_dec, o_ra, o_dec)
             if sep_as <= thresh_as:
                 dt_note = f", Δt={abs(t_mjd - o_mjd):.1f}d" if (t_mjd is not None and o_mjd is not None) else ""
                 sep_str = f"{sep_as/60.0:.2f}'" if sep_as >= 120.0 else f"{sep_as:.1f}\""
@@ -928,6 +1046,9 @@ def main() -> int:
         print("No finding files to check.")
         return 0
 
+    # Scope cached YAML to this invocation. Follow-up-only checks need no index.
+    parse = cache(parse_frontmatter)
+    catalog = None
     hard_errors = check_hygiene(paths)
     md_lines = ["## skydex check summary", ""]
 
@@ -940,6 +1061,7 @@ def main() -> int:
         rel_posix = rel.as_posix() if isinstance(rel, pathlib.Path) else str(rel).replace("\\", "/")
         fup_match = FOLLOWUP_MD_RE.match(rel_posix)
         if fup_match:
+            error_count = len(hard_errors)
             dir_parent, file_slug = fup_match.group(1), fup_match.group(2)
             meta, body_txt, err = parse_frontmatter(p)
             if err or meta is None:
@@ -1023,6 +1145,7 @@ def main() -> int:
                         if ref:
                             fup_img_refs.append((f"images.cutouts[{idx}]", ref))
 
+            visual_errors = len(hard_errors)
             for img_label, img_ref in fup_img_refs:
                 if not img_ref.startswith(("http://", "https://")):
                     img_path = (REPO_ROOT / img_ref.lstrip("./")).resolve()
@@ -1050,11 +1173,13 @@ def main() -> int:
                         f"`{rel}`: `plot` requires real numeric points under `plot.series[*].points`"
                     )
                 else:
-                    hard_errors.extend(check_plot_series_labels(series, rel, "plot"))
-                    n_pts = sum(len(s.get("points", [])) for s in series if isinstance(s, dict))
+                    hard_errors.extend(check_plot_series(series, rel, "plot"))
+                    n_pts = sum(len(s.get("points", [])) for s in series if isinstance(s, dict) and isinstance(s.get("points"), list))
                     fup_visual_bits.append(f"plot ({len(series)} series, {n_pts} pts)")
             if fup_img_refs:
                 fup_visual_bits.append(f"{len(fup_img_refs)} image(s)")
+
+            visuals_ok = len(hard_errors) == visual_errors
 
             # Validate optional attached reproduction files under findings/followups/<parent>/code/<slug>/
             fup_repro = meta.get("reproduce") if isinstance(meta.get("reproduce"), dict) else {}
@@ -1089,10 +1214,13 @@ def main() -> int:
             md_lines.append("")
             md_lines.append("| Check | Result | Detail |")
             md_lines.append("| --- | --- | --- |")
-            md_lines.append(f"| Parent finding | **CLEAR** | `findings/{parent_id}.md` verified |")
-            md_lines.append(f"| Follow-up schema | **CLEAR** | `{fkind}` by `{author}` ({len(ev_rows)} evidence row(s)) |")
+            if parent_id == dir_parent and (FINDINGS_DIR / f"{parent_id}.md").is_file():
+                md_lines.append(f"| Parent finding | **CLEAR** | `findings/{parent_id}.md` verified |")
+            status = "FAIL" if len(hard_errors) > error_count else "CLEAR"
+            md_lines.append(f"| Follow-up schema | **{status}** | `{fkind}` by `{author}` ({len(ev_rows)} evidence row(s)) |")
             if fup_visual_bits:
-                md_lines.append(f"| Visuals | **CLEAR** | {', '.join(fup_visual_bits)} |")
+                visual_status = "CLEAR" if visuals_ok else "FAIL"
+                md_lines.append(f"| Visuals | **{visual_status}** | {', '.join(fup_visual_bits)} |")
             if fup_repro_detail:
                 md_lines.append(f"| Code & calculations | **CLEAR** | {fup_repro_detail} |")
             md_lines.append("")
@@ -1133,7 +1261,8 @@ def main() -> int:
             md_lines.append(f"- **Data / code receipt** `{rel}` — `sha256:{sha}…`")
             continue
 
-        meta, body, err = parse_frontmatter(p)
+        target = p.resolve()
+        meta, body, err = parse(target)
         if err or meta is None:
             hard_errors.append(f"`{rel}`: {err}")
             continue
@@ -1153,6 +1282,17 @@ def main() -> int:
             hard_errors.append(f"`{rel}`: missing `short_description` (plain-English one-liner shown under the title on the homescreen)")
         elif len(sdesc) > 120:
             hard_errors.append(f"`{rel}`: `short_description` is {len(sdesc)} chars (keep <= 120 chars)")
+
+        coords = meta.get("coords")
+        if coords is not None and not isinstance(coords, dict):
+            hard_errors.append(f"`{rel}`: coords must be a mapping")
+        if isinstance(coords, dict):
+            for key, low, high in (("ra_deg", 0, 360), ("dec_deg", -90, 90)):
+                value = coords.get(key)
+                if value is not None and (not finite_number(value) or not low <= float(value) <= high):
+                    hard_errors.append(f"`{rel}`: coords.{key} must be between {low} and {high}")
+            if coords.get("epoch_mjd") is not None and not finite_number(coords["epoch_mjd"]):
+                hard_errors.append(f"`{rel}`: coords.epoch_mjd must be finite")
 
         viewer = str(meta.get("viewer") or "").strip()
         viewer_check: tuple[str, str, str] | None = None
@@ -1239,26 +1379,16 @@ def main() -> int:
                 missing = [k for k in VIEWER_REQUIRED_FIELDS[viewer] if vdata.get(k) is None and meta.get(k) is None]
                 if viewer == "figure" and not (images.get("figure") or vdata.get("figure_image")):
                     missing.append("images.figure")
-                if viewer == "solar-orbit":
-                    has_el = isinstance(vdata.get("el"), dict) and vdata.get("obs_jd") is not None
-                    raw_dots = vdata.get("dots")
-                    has_dots = isinstance(raw_dots, list) and len(raw_dots) > 0
-                    if not has_el and not has_dots:
-                        missing.append("viewer_data.el + obs_jd OR viewer_data.dots")
                 if missing:
                     hard_errors.append(
                         f"`{rel}`: `viewer: {viewer}` requires field(s): {', '.join(missing)}"
                     )
                 elif viewer == "solar-orbit":
-                    has_el = isinstance(vdata.get("el"), dict) and vdata.get("obs_jd") is not None
-                    raw_dots = vdata.get("dots")
-                    n_dots = len(raw_dots) if isinstance(raw_dots, list) else 0
-                    mode_desc = (
-                        f"orbit + {n_dots} dot(s)" if (has_el and n_dots)
-                        else f"{n_dots} unlinked dot(s)" if n_dots
-                        else "fitted Keplerian orbit"
-                    )
-                    viewer_check = ("Viewer schema", "CLEAR", f"`viewer: solar-orbit` ({mode_desc})")
+                    problems = check_solar_orbit(vdata)
+                    hard_errors.extend(f"`{rel}`: solar-orbit: {problem}" for problem in problems)
+                    fields = [k for k in ("el", "orbits", "orbits_file", "dots") if vdata.get(k) is not None]
+                    viewer_check = ("Viewer schema", "FAIL" if problems else "CLEAR",
+                                    "solar-orbit: " + ", ".join(problems or fields))
                 elif viewer in ("data-plot", "graph"):
                     plot_obj = vdata.get("plot") or meta.get("plot")
                     series = plot_obj.get("series") if isinstance(plot_obj, dict) else None
@@ -1270,12 +1400,12 @@ def main() -> int:
                             f"`{rel}`: `viewer: {viewer}` requires real numeric points under `viewer_data.plot.series[*].points`"
                         )
                     else:
-                        label_errs = check_plot_series_labels(series, rel, "viewer_data.plot")
-                        if label_errs:
-                            hard_errors.extend(label_errs)
-                            viewer_check = ("Viewer schema", "FAIL", "`viewer_data.plot.series[*].label` missing")
+                        series_errors = check_plot_series(series, rel, "viewer_data.plot")
+                        if series_errors:
+                            hard_errors.extend(series_errors)
+                            viewer_check = ("Viewer schema", "FAIL", "invalid plot series")
                         else:
-                            n_pts = sum(len(s.get("points", [])) for s in series if isinstance(s, dict))
+                            n_pts = sum(len(s.get("points", [])) for s in series if isinstance(s, dict) and isinstance(s.get("points"), list))
                             viewer_check = ("Viewer schema", "CLEAR", f"`viewer: {viewer}` ({len(series)} series, {n_pts} real points)")
                 else:
                     viewer_check = ("Viewer schema", "CLEAR", f"`viewer: {viewer}` validated for `skydex.org/{meta.get('id')}`")
@@ -1300,14 +1430,16 @@ def main() -> int:
 
         ra, dec, mjd = extract_coords(meta)
         moving = is_moving_entry(meta)
-        others = load_all_findings(exclude=p)
+        if catalog is None:
+            catalog = load_all_findings(parse)
+        others = [entry for entry in catalog if entry.path != target]
         tid = str(meta.get("id") or "").strip().lower()
-        for op, ometa in others:
-            oid = str(ometa.get("id") or "").strip().lower()
+        for other in others:
+            oid = str(other.meta.get("id") or "").strip().lower()
             if tid and oid and tid == oid:
-                orel = op.relative_to(REPO_ROOT) if op.is_relative_to(REPO_ROOT) else op
+                orel = other.rel
                 hard_errors.append(f"`{rel}`: duplicate `id: {meta.get('id')}` already exists in `{orel}`")
-        dupes = check_internal_dupes(p, meta, others)
+        dupes = check_internal_dupes(meta, others)
 
         rows: list[tuple[str, str, str]] = [
             ("Internal skydex dedup", "MATCH_FOUND" if dupes else "CLEAR", "; ".join(dupes) if dupes else f"0 matches across {len(others)} existing finding(s)"),
