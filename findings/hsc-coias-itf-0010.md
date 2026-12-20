@@ -54,8 +54,8 @@ summary_rows:
     value: "COIAS"
     dim: "its tracklets were reported to the MPC from Subaru station T09 before ours; still unlinked on 2026-12-14"
   - label: MPC
-    value: "positions submitted 2026-12-02"
-    dim: "our 3 positions of 2015-07-14; the 8 of 2016 not sent; no link or designation in the MPC's files of 2026-12-14"
+    value: "positions submitted 2026-12-02 and 2026-12-17"
+    dim: "our 3 positions of 2015-07-14 and our 8 of 2016; not processed yet; no link or designation in the MPC's files of 2026-12-14"
 viewer_data:
   export_pill: "Candidate link · COIAS tracklets + our positions on four nights · Subaru HSC, 2015 and 2016"
 reproduce:
@@ -93,7 +93,7 @@ known_check:
     - "MPChecker at our position of 2015-07-14 and at the first position of each COIAS night of 2015 (not of 2016), asked 2026-12-14, with (14570) Burkam, 0.67° away on 2015-07-14, found at its place as a control: no known object within 1′; the nearest is 2015 RV330, 1.2′ from the July 22 position. JPL's small-body identification service did not answer that night (time-outs of 120 s, three times at each place, and of 300 s once more at the control). MPChecker asked again on 2026-12-14 at about 15:30 UTC at the same four places found the control again and no known object within 1′; JPL's service timed out once more (120 s) and was not asked again. So JPL's service is not part of this check"
     - "Skydex findings, read whole in a local copy of the public repository (commit 51d3e791, 2026-12-14 00:54 UTC) by a separate session: no entry has positions near the object in 2015, and no file there names H495293, H430117 or H495294 (searched 2026-12-14, and again at Skydex commit 6811e07d, 15:04 UTC) or H489648 (searched 2026-12-15 in both copies). Its possible orbits spread over degrees in other years, so whether another entry holds it then cannot be told"
   result: "Not linked or designated by the MPC as of 2026-12-14. Not checked: a 2021 master's thesis (Su, National Central University, Taiwan) on HSC-SSP Deep-layer TNO candidates, whose text could not be reached from here."
-reported_to: "Minor Planet Center: our positions of 2015-07-14 were submitted by the poster, in the poster's own name, on 2026-12-02 (not through COIAS; no link or designation in the MPC's files of 2026-12-14). COIAS reported its four tracklets earlier. Our positions of 2016 have not been sent to anyone."
+reported_to: "Minor Planet Center: our positions of 2015-07-14 were submitted by the poster, in the poster's own name, on 2026-12-02 (not through COIAS; no link or designation in the MPC's files of 2026-12-14). COIAS reported its four tracklets earlier. Our 8 positions of 2016 were submitted by the poster on 2026-12-17 (submission 2026-12-17T16:09:05.509_0000CQLF). The link has not been proposed formally."
 ---
 
 ## Evidence
@@ -226,3 +226,4 @@ attached `acknowledgements.md`.
   include it.
 - 2026-12-17: the object found on 2016 August 28 and September 5 and measured on two more exposures of September 7; H489648 thereby confirmed
   without our two weaker nights, and the orbit closed; text, counts, pictures and link file changed, files `0010_2016` added.
+- 2026-12-17, later: our positions of 2016 were submitted to the MPC; the MPC row and `reported_to` say so.

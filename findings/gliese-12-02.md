@@ -2,8 +2,8 @@
 id: gliese-12-02
 name: Gliese 12 c (TOI-6251.02, candidate)
 short_description: 0.65 Earth-radius temperate sub-Earth candidate 12.16 pc away, interior to Gliese 12 b
-subtitle: 12.16 pc M4V · P = 9.64785 d · 0.65 R⊕ · Teq = 316 K · Unboosted TRICERATOPS FPP = 7.53e-5
-claim: Public TESS SPOC photometry of the 12.16 pc M4V host Gliese 12 (TIC 52005579) reveals an uncatalogued inner 0.65 R⊕ sub-Earth planet candidate at P = 9.647849 d (0.80% short of 4:3 MMR with Gliese 12 b), statistically validated with unboosted TRICERATOPS FPP = 7.53e-5; no direct RV mass detection yet.
+subtitle: 12.16 pc M4V · P = 9.64785 d · 0.65 R⊕ · Teq = 316 K · Unboosted TRICERATOPS Post-TPF FPP = 4.99e-5
+claim: Public TESS SPOC photometry of the 12.16 pc M4V host Gliese 12 (TIC 52005579) reveals an uncatalogued inner 0.65 R⊕ sub-Earth planet candidate at P = 9.647849 d (0.80% short of 4:3 MMR with Gliese 12 b), statistically validated with unboosted TRICERATOPS Post-TPF FPP = 4.99e-5 (Pre-TPF FPP = 5.59e-4, NFPP = 5.09e-4; Zenodo v1.1.0 10.5281/zenodo.25321673); no direct RV mass detection yet.
 claim_type: new discovery
 status: candidate
 kind: exoplanet-transit-candidate
@@ -37,14 +37,14 @@ summary_rows:
   value: Teq = 316.4 K · S = 2.39 S⊕
   dim: Bond albedo A_B = 0.3
 - label: statistical validation
-  value: FPP = 7.53 × 10⁻⁵ (unboosted M=1)
-  dim: TRICERATOPS + archival imaging + 359 RVs + 14 TTVs
+  value: Post-TPF FPP = 4.99 × 10⁻⁵ (unboosted M=1)
+  dim: Pre-TPF FPP = 5.59 × 10⁻⁴ · NFPP = 5.09 × 10⁻⁴ (50M draws)
 - label: host star
   value: M4V dwarf, 12.16 pc, T = 10.18
   dim: Gaia DR3 RUWE = 1.198
 - label: preprint DOI
-  value: 10.5281/zenodo.25051339
-  dim: Published 2026-12-10 on Zenodo
+  value: 10.5281/zenodo.25321673
+  dim: v1.1.0 (2026-12-17; concept 10.5281/zenodo.25051338)
 viewer_data:
   plot:
     mode: phase
@@ -264,7 +264,7 @@ reproduce:
   - path: findings/code/gliese-12-02/folds.json
     label: Measured local-linear binned PDCSAP & SAP phase-fold series
   repo: null
-  data_inputs: 'Public NASA MAST TESS SPOC 2-min light curves, MIT QLP / TessCut FFIs, ESA Gaia DR3/DR4 TAP, ExoFOP-TESS. Published Zenodo reproducibility bundles: https://zenodo.org/records/25051339.'
+  data_inputs: 'Public NASA MAST TESS SPOC 2-min light curves, MIT QLP / TessCut FFIs, ESA Gaia DR3/DR4 TAP, ExoFOP-TESS. Published Zenodo reproducibility bundles (v1.1.0): https://doi.org/10.5281/zenodo.25321673 (https://zenodo.org/records/25321673; concept DOI 10.5281/zenodo.25051338).'
 credit:
   observed_by: NASA TESS Mission (SPOC / MIT QLP / MAST), ESA Gaia DR3 & DR4, and archival ExoFOP speckle/AO programs where noted
   measured_by: Anton Wilhelm Doos (@dlab-anton) with AI-assisted transit search and vetting pipeline
@@ -283,11 +283,23 @@ known_check:
   - colindm/exofinder & eumemic/exoplanets community catalogs
   - Skydex findings/*.md (810 existing entries)
   result: Zero prior transit detections of the 9.648 d companion in NEA, ExoFOP, SIMBAD, Zenodo/OpenAlex, colindm/exofinder, or Skydex as of 2026-12-13 (host Gliese 12 b at 12.761 d is known and masked).
-reported_to: Zenodo 10.5281/zenodo.25051339 (2026-12-10); ExoFOP CTOI pending
+reported_to: 'Zenodo preprint v1.1.0 https://doi.org/10.5281/zenodo.25321673 (2026-12-17; https://zenodo.org/records/25321673; concept DOI 10.5281/zenodo.25051338; supersedes v1.0.0 10.5281/zenodo.25051339); ExoFOP CTOI pending'
 ---
 
 ## Evidence
-Masking the known 12.7614 d habitable-zone Earth-sized planet Gliese 12 b across public TESS SPOC 2-minute sectors reveals a coherent shallow sub-Earth transit signal at `P = 9.647849 d` (`SNR_GP = 7.41`). Local-linear per-transit phase folding (`9` transits across `5` SPOC sectors) recovers matching dips in both `PDCSAP` (`569.0 ± 63.4 ppm`, `8.98σ`) and raw `SAP` (`639.5 ± 63.9 ppm`, `10.01σ`) with odd/even consistency `0.58σ`. Full multi-stage validation (reported in [Zenodo 10.5281/zenodo.25051339](https://zenodo.org/records/25051339)) yields an unboosted `TRICERATOPS` false-positive probability `FPP_M1 = 7.53 × 10⁻⁵`, supported by archival high-resolution imaging, 359 archival radial velocities, 14 transit-timing measurements, and MEGNO N-body dynamical stability analysis.
+Masking the known 12.7614 d habitable-zone Earth-sized planet Gliese 12 b across public TESS SPOC 2-minute sectors reveals a coherent shallow sub-Earth transit signal at `P = 9.647849 d` (`SNR_GP = 7.41`). Local-linear per-transit phase folding (`9` transits across `5` SPOC sectors) recovers matching dips in both `PDCSAP` (`569.0 ± 63.4 ppm`, `8.98σ`) and raw `SAP` (`639.5 ± 63.9 ppm`, `10.01σ`) with odd/even consistency `0.58σ`.
+
+Full statistical validation in Version `1.1.0` of the archival preprint ([Zenodo 10.5281/zenodo.25321673](https://doi.org/10.5281/zenodo.25321673); Concept DOI `10.5281/zenodo.25051338`, superseding v1.0.0 `10.5281/zenodo.25051339`) evaluates unboosted (`M = 1`) `TRICERATOPS` false-positive probabilities across the final 13-dimensional GP-folded transit solution with high-resolution contrast curves, supported by archival imaging, 359 archival radial velocities, 14 transit-timing measurements, and MEGNO N-body dynamical stability analysis:
+
+| `TRICERATOPS` Configuration (`M = 1`) | Draws | Pre-TPF `NFPP` | Pre-TPF `FPP_M1` | Post-TPF `FPP_M1` |
+| --- | --- | --- | --- | --- |
+| **WIYN `832 nm` (primary)** | `50 × 10⁶` | `5.09 × 10⁻⁴` (`0.0509%`, 95% CI `[4.98, 5.20] × 10⁻⁴`, `0/50 > 10⁻³`) | `5.59 × 10⁻⁴` | `4.99 × 10⁻⁵` (`301×` below `0.015`) |
+| WIYN `832 nm` (`-0.5 mag` stress) | `20 × 10⁶` | `5.21 × 10⁻⁴` | — | `4.11 × 10⁻⁵` |
+| Keck2 `K` | `20 × 10⁶` | `5.17 × 10⁻⁴` | — | `1.78 × 10⁻⁴` |
+| Keck2 `K` (`-0.5 mag` stress) | `20 × 10⁶` | — | — | `2.67 × 10⁻⁴` |
+| No-Contrast ablation | `20 × 10⁶` | `4.40 × 10⁻⁴` | — | `8.32 × 10⁻²` |
+
+In the primary WIYN `832 nm` calculation, the nearby field star **`TIC 52005581`** (`Gaia DR3 2768047838918170496`, separation `58.81″`, `ΔT = 5.09 mag`) accounts for 100% of the Pre-TPF `NFPP`; pixel-level TPF photometry empirically rules out this neighbor because explaining the observed transit would require a `22.3%` eclipse on `TIC 52005581`, versus the measured empirical `3σ` eclipse limit of `1.89%`. As a detrending sensitivity check, a linear-per-event baseline yields Pre-TPF `NFPP = 1.04 × 10⁻³`, compared to the final GP-folded result of `5.09 × 10⁻⁴`.
 
 ## Measured
 - **Host star:** Gliese 12 (`TIC 52005579`, `Gaia DR3 2768048564768256512`), `RA = 3.955177°`, `Dec = 13.5562°`, `Tmag = 10.177`, `G = 11.396`, `d = 12.16 pc`, `Gaia DR3 RUWE = 1.198`.
@@ -298,7 +310,7 @@ Masking the known 12.7614 d habitable-zone Earth-sized planet Gliese 12 b across
 - Adopting TIC v8 / literature M4V host parameters (`R* = 0.269 R☉`, `Teff = 3296.0 K`), the transit depth implies `Rp = 0.65 R⊕`, incident flux `S = 2.387 S⊕`, and equilibrium temperature `Teq = 316.4 K` (Bond albedo `A_B = 0.3`).
 
 ## Confidence
-**Computed statistical validation:** Unboosted `TRICERATOPS` `FPP = 7.53 × 10⁻⁵` (well below the `0.015` validation threshold), published in [Zenodo 10.5281/zenodo.25051339](https://zenodo.org/records/25051339). Remains a statistically validated planet candidate pending direct radial-velocity mass confirmation or JWST/space-based transit follow-up. Statistical validation does not constitute dynamical mass confirmation.
+**Computed statistical validation:** Unboosted (`M = 1`) `TRICERATOPS` with WIYN `832 nm` speckle imaging (`50 × 10⁶` draws) gives Post-TPF `FPP_M1 = 4.99 × 10⁻⁵` (`301×` below the `0.015` validation threshold), Pre-TPF `FPP_M1 = 5.59 × 10⁻⁴`, and Pre-TPF `NFPP = 5.09 × 10⁻⁴` (`95%` CI `[4.98, 5.20] × 10⁻⁴`, `0/50 > 10⁻³`), published in Version `1.1.0` at [Zenodo 10.5281/zenodo.25321673](https://doi.org/10.5281/zenodo.25321673) (Concept DOI `10.5281/zenodo.25051338`). Remains a statistically validated planet candidate pending direct radial-velocity mass confirmation or JWST/space-based transit follow-up. Statistical validation does not constitute dynamical mass confirmation.
 
 ## Left out
 In-transit cadences of known outer planet Gliese 12 b (`P = 12.7614 d`) and flagged TESS quality cadences (`QUALITY != 0`) are masked prior to folding.
@@ -307,7 +319,8 @@ In-transit cadences of known outer planet Gliese 12 b (`P = 12.7614 d`) and flag
 Ultra-precise space-based transit photometry (HST/JWST/PLATO) or high-precision NIR radial velocities to refine transit depth/TTVs and directly measure planet mass.
 
 ## Reproduce
-Run `python3 findings/code/gliese-12-02/verify.py` (requires `astroquery`, `astropy`, `numpy`) or download the frozen reproducibility bundle from [Zenodo 10.5281/zenodo.25051339](https://zenodo.org/records/25051339).
+Run `python3 findings/code/gliese-12-02/verify.py` (requires `astroquery`, `astropy`, `numpy`) or download the frozen Version `1.1.0` reproducibility bundle from [Zenodo 10.5281/zenodo.25321673](https://doi.org/10.5281/zenodo.25321673) ([`https://zenodo.org/records/25321673`](https://zenodo.org/records/25321673), Concept DOI `10.5281/zenodo.25051338`).
 
 ## Corrections
 - 2026-12-13: Fixed `viewer_data.plot.series[*].label` key (was `name`) so compact homepage & mobile plot legends render cleanly.
+- 2026-12-17: I published Version `1.1.0` of the archival preprint and reproducibility bundle on Zenodo at `https://doi.org/10.5281/zenodo.25321673` (`https://zenodo.org/records/25321673`, Concept DOI `10.5281/zenodo.25051338`, superseding v1.0.0 `10.5281/zenodo.25051339`), and updated `reported_to`, `## Evidence`, `## Confidence`, `## Reproduce`, and `findings/code/gliese-12-02/catalog.csv` in place. I replaced the earlier `TRICERATOPS` summary (`FPP_M1 = 7.53 × 10⁻⁵`) with the final 13-dimensional GP-folded `50 × 10⁶`-draw WIYN `832 nm` values (Pre-TPF `NFPP = 5.09 × 10⁻⁴`, 95% CI `[4.98, 5.20] × 10⁻⁴`, `0/50 > 10⁻³`; Pre-TPF `FPP_M1 = 5.59 × 10⁻⁴`; Post-TPF `FPP_M1 = 4.99 × 10⁻⁵`, `301×` below `0.015`) together with the `20 × 10⁶`-draw sensitivity checks (WIYN `-0.5 mag`, Keck2 `K`, Keck2 `K -0.5 mag`, and no-contrast ablation), the explicit `TIC 52005581` TPF exclusion (`22.3%` required eclipse vs `1.89%` empirical `3σ` limit), and the linear-per-event detrending sensitivity note (`NFPP = 1.04 × 10⁻³`). The statistical validation classification is unchanged; statistical validation does not constitute dynamical mass confirmation.

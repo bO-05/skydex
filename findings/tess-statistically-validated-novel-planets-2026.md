@@ -2,9 +2,9 @@
 id: tess-statistically-validated-novel-planets-2026
 name: TOI-6284.04
 batch_count: 31
-short_description: 31 novel TESS planet candidates (26 statistically validated, FPP < 1.5%) across 30 stars, led by 0.63 R⊕ TOI-6284.04
+short_description: 31 novel TESS planet candidates (24 validated, 7 candidates) across 30 stars, led by 0.63 R⊕ TOI-6284.04
 subtitle: 20 uncatalogued discoveries + 11 unpromoted SPOC TCEs · 0.42–5.93 R⊕ · 28 live Zenodo preprints
-claim: I report 31 novel transiting planet candidates across 30 TESS host stars (20 previously uncatalogued discoveries and 11 previously unpromoted SPOC TCEs), of which 26 pass formal statistical validation (TRICERATOPS FPP < 0.015) across 28 live Zenodo preprints; none has a direct RV mass measurement yet.
+claim: I report 31 novel transiting planet candidates across 30 TESS host stars (20 previously uncatalogued discoveries and 11 previously unpromoted SPOC TCEs), of which 24 pass formal statistical validation (TRICERATOPS FPP < 0.015 and NFPP < 0.001) and 7 remain unvalidated candidates across 28 live Zenodo preprints; none has a direct RV mass measurement yet.
 claim_type: new discovery
 status: candidate
 kind: exoplanet-transit-candidates
@@ -86,7 +86,7 @@ identifiers:
 - Gaia DR3 599682785775732480
 summary_rows:
 - label: sample size
-  value: 31 planets (26 validated FPP < 1.5%)
+  value: 31 planets (24 validated; 7 candidates)
   dim: 20 uncatalogued + 11 unpromoted SPOC TCEs
 - label: lead sub-Earth
   value: TOI-6284.04 · P = 2.6909 d · 0.63 R⊕
@@ -342,7 +342,7 @@ reported_to: 28 live Zenodo preprints (2026-12-06 to 2026-12-12); individual DOI
 This batch consolidates **31 novel TESS transiting planet candidates** across 30 host stars (excluding standalone flagships `gliese-12-02` and `toi-1231-c`, which have their own dedicated Skydex pages):
 - **20 `CLEAN_FIRST_ON_EARTH` discoveries** with zero prior catalog, TCE, CTOI, or literature mentions prior to my Zenodo preprints.
 - **11 `GROUP_B_UNVALIDATED_TCE` discoveries** promoting previously unvetted SPOC TCEs to full multi-sector vetting and statistical validation.
-- **26 / 31 achieve formal statistical validation (`TRICERATOPS FPP < 0.015`)** with full MCMC posteriors, archival high-resolution speckle/AO contrast curves, Gaia DR3/DR4 single-star vetting, and multi-round hostile review documented in their respective live Zenodo preprints.
+- **24 / 31 achieve formal statistical validation (`TRICERATOPS FPP < 0.015`, `NFPP < 0.001`)** with full MCMC posteriors, archival high-resolution speckle/AO contrast curves, Gaia DR3/DR4 single-star vetting, and multi-round hostile review documented in their respective live Zenodo preprints; **7 / 31** (`TOI-678 b (PC)`, `TOI-4572 b (PC)`, `TOI-2016 d (PC)`, `TOI-6621.02`, `TIC 220432308.03`, `TOI-1404 c (PC)`, and `TOI-6460.02`) are honestly retained as unvalidated planet candidates in their source preprints.
 - **Lead spotlight (TOI-6284.04 / `TIC 286763141`, shown in sky plate and phase plot):** `21.1 pc`, `P = 2.690886 d`, `0.63 R⊕` sub-Earth, `FPP_M1 = 0.001177` / `FPP_M20 = 5.89 × 10⁻⁵`; local-linear SPOC fold across `51` transits (`6` sectors) gives `PDCSAP = 141.8 ± 20.1 ppm` (`7.04σ`), `SAP = 135.6 ± 20.7 ppm` (`6.55σ`, odd/even `= 3.11σ`).
 
 ## Measured
@@ -360,24 +360,24 @@ Full measured parameters for all 31 planets are attached in `findings/code/tess-
 | TOI-2519.02 | TIC 47720259 | 0.22860 | 2460720.09999 | 1.21 | 2224.5 | 82.14 | 5.00e-05 / — | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25050937](https://doi.org/10.5281/zenodo.25050937) |
 | TOI-1082.02 | TIC 261108236 | 0.47829 | 2459767.9632 | 1.23 | 1453.0 | 100.37 | 0.0100 / 5.00e-04 | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.24993249](https://doi.org/10.5281/zenodo.24993249) |
 | TOI-4156.03 | TIC 462553953 | 1.17733 | 2459767.4061 | 1.27 | 1783.0 | 216.81 | 0.0296 / 0.0015 | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25034353](https://doi.org/10.5281/zenodo.25034353) |
-| TOI-7691.02 | TIC 47762924 | 0.83169 | 2460457.12253 | 1.27 | 1135.0 | 125.86 | 0.0031 / 1.54e-04 | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25039406](https://doi.org/10.5281/zenodo.25039406) |
+| TOI-7691.02 | TIC 47762924 | 0.83169 | 2460457.12253 | 1.27 | 1135.0 | 125.86 | 0.0031 / 1.50e-04 | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25039406](https://doi.org/10.5281/zenodo.25039406) |
 | TOI-7392.02 | TIC 198178859 | 11.99721 | 2459683.75805 | 1.33 | 723.0 | 119.54 | 0.0058 / 2.91e-04 | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25034415](https://doi.org/10.5281/zenodo.25034415) |
-| TOI-5727.02 | TIC 357048995 | 4.68628 | 2459706.13823 | 1.52 | 1272.3 | 264.9 | 0.0027 / — | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.25076982](https://doi.org/10.5281/zenodo.25076982) |
+| TOI-5727.02 | TIC 357048995 | 4.68628 | 2459706.13823 | 1.52 | 1272.3 | 264.9 | 0.0026 / — | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.25076982](https://doi.org/10.5281/zenodo.25076982) |
 | TOI-678 b (PC) | TIC 294395926 | 6.56226 | 2459589.97204 | 1.58 | 950.8 | 209.08 | 0.0169 / — | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.25125197](https://doi.org/10.5281/zenodo.25125197) |
 | TOI-5493 c | TIC 468979441 | 1.95259 | 2459608.34759 | 1.61 | 1544.0 | 224.09 | 0.0146 / 7.40e-04 | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.24969501](https://doi.org/10.5281/zenodo.24969501) |
-| TOI-4572 b (PC) | TIC 154940895 | 8.68312 | 2459498.21658 | 1.62 | 439.2 | 61.46 | 0.0573 / 0.0030 | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.25129899](https://doi.org/10.5281/zenodo.25129899) |
-| TOI-4424.02 | TIC 326386495 | 8.47639 | 2459241.50302 | 1.64 | 662.9 | 67.58 | 0.0096 / 0.0130 | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.25067098](https://doi.org/10.5281/zenodo.25067098) |
+| TOI-4572 b (PC) | TIC 154940895 | 8.68312 | 2459498.21658 | 1.62 | 439.2 | 61.46 | 0.0573 / — | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.25129899](https://doi.org/10.5281/zenodo.25129899) |
+| TOI-4424.02 | TIC 326386495 | 8.47639 | 2459241.50302 | 1.64 | 662.9 | 67.58 | 0.0096 / — | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.25067098](https://doi.org/10.5281/zenodo.25067098) |
 | TIC 233056078 b | TIC 233056078 | 1.17825 | 2459684.35461 | 1.72 | 2024.0 | 461.08 | 0.0026 / — | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25082593](https://doi.org/10.5281/zenodo.25082593) |
 | TOI-2016 d (PC) | TIC 219508169 | 25.33792 | 2459102.04714 | 1.95 | 511.5 | 115.52 | 0.0379 / — | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.25129186](https://doi.org/10.5281/zenodo.25129186) |
-| TOI-6850.02 | TIC 9166136 | 16.32407 | 2460915.46485 | 2.13 | 518.0 | 81.2 | 1.13e-04 / 4.90e-05 | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25080064](https://doi.org/10.5281/zenodo.25080064) |
-| TOI-6621.02 | TIC 374908396 | 1.98605 | 2460667.99376 | 2.33 | 966.8 | 195.5 | 0.0033 / 1.70e-04 | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.24891547](https://doi.org/10.5281/zenodo.24891547) |
+| TOI-6850.02 | TIC 9166136 | 16.32407 | 2460915.46485 | 2.13 | 518.0 | 81.2 | 1.03e-04 / — | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25080064](https://doi.org/10.5281/zenodo.25080064) |
+| TOI-6621.02 (PC) | TIC 374908396 | 1.98605 | 2460667.99376 | 2.33 | 966.8 | 195.5 | 0.0033 / 1.70e-04 | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.24891547](https://doi.org/10.5281/zenodo.24891547) |
 | TIC 220432308.03 | TIC 220432308 | 9.09503 | 2459686.35195 | 2.35 | 1040.2 | 345.3 | 0.0222 / — | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25074184](https://doi.org/10.5281/zenodo.25074184) |
 | TIC 235713297 b | TIC 235713297 | 5.55307 | 2460304.26736 | 2.66 | 1317.0 | 362.07 | 9.15e-04 / 4.60e-05 | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25097930](https://doi.org/10.5281/zenodo.25097930) |
 | TIC 198384864 b | TIC 198384864 | 17.05476 | 2459966.65656 | 2.73 | 990.7 | 263.35 | 0.0011 / 5.29e-05 | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25107120](https://doi.org/10.5281/zenodo.25107120) |
 | TOI-7874.02 | TIC 229155120 | 7.73491 | 2459390.95494 | 2.81 | 985.0 | 303.35 | 0.0115 / 5.81e-04 | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.25115607](https://doi.org/10.5281/zenodo.25115607) |
 | TOI-2531.02 | TIC 262843259 | 14.39131 | 2460929.37245 | 3.03 | 653.0 | 316.22 | 0.0132 / 6.69e-04 | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25033015](https://doi.org/10.5281/zenodo.25033015) |
 | TIC 220432308.02 | TIC 220432308 | 30.66966 | 2459697.95169 | 3.16 | 693.7 | 345.3 | 0.0031 / — | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25074184](https://doi.org/10.5281/zenodo.25074184) |
-| TOI-7103.02 | TIC 197604890 | 32.53379 | 2460123.63854 | 3.32 | 445.0 | 125.71 | 0.0070 / — | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25069448](https://doi.org/10.5281/zenodo.25069448) |
+| TOI-7103.02 | TIC 197604890 | 32.53379 | 2460123.63854 | 3.32 | 445.0 | 125.71 | 0.0071 / — | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25069448](https://doi.org/10.5281/zenodo.25069448) |
 | TOI-5034.02 | TIC 306990399 | 13.37544 | 2460397.06512 | 3.34 | 614.7 | 219.2 | 0.0020 / 1.00e-04 | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.24891547](https://doi.org/10.5281/zenodo.24891547) |
 | TOI-1404 c (PC) | TIC 352239069 | 14.43190 | 2459836.36591 | 4.55 | 799.7 | 248.01 | 0.0592 / — | GROUP_B_UNVALIDATED_TCE | [10.5281/zenodo.25144910](https://doi.org/10.5281/zenodo.25144910) |
 | TOI-6460.02 | TIC 93862917 | 37.64749 | 2459136.98463 | 5.93 | 550.6 | 297.34 | 0.4912 / — | CLEAN_FIRST_ON_EARTH | [10.5281/zenodo.25123786](https://doi.org/10.5281/zenodo.25123786) |
@@ -386,7 +386,7 @@ Full measured parameters for all 31 planets are attached in `findings/code/tess-
 Planetary radii (`0.42–5.93 R⊕`), insolations, and equilibrium temperatures (`A_B = 0.3`) follow TIC v8 / Gaia DR3 stellar parameters and transit-model MCMC posteriors documented in each Zenodo preprint.
 
 ## Confidence
-**Computed statistical validation:** `26/31` have `TRICERATOPS FPP < 0.015` (with exact `FPP_M1` and `FPP_M20` listed in `catalog.csv`); the remaining `5` are vetted photometric candidates with higher/unboosted FPP reported transparently. None has a direct RV mass confirmation yet. Statistical validation does not constitute dynamical mass confirmation.
+**Computed statistical validation:** `24/31` pass formal statistical validation (`TRICERATOPS FPP < 0.015`, `NFPP < 0.001`, with exact source-paper `FPP_M1` and `FPP_M20` listed in `catalog.csv`); the remaining `7` (`TOI-678 b (PC)`, `TOI-4572 b (PC)`, `TOI-2016 d (PC)`, `TOI-6621.02`, `TIC 220432308.03`, `TOI-1404 c (PC)`, and `TOI-6460.02`) are retained as unvalidated planet candidates in their source preprints due to higher FPP or unretired NFPP (`TOI-6621.02` has `NFPP = 0.00168 > 0.001`). None has a direct RV mass confirmation yet. Statistical validation does not constitute dynamical mass confirmation.
 
 ## Left out
 Standalone flagships `Gliese 12.02` (`gliese-12-02`) and `TOI-1231.02` (`toi-1231-c`) are published on separate standalone Skydex pages to avoid duplication. Thousands of transit false positives, background blends, and Gaia DR4 binaries rejected by my multi-stage vetting funnel are excluded.
@@ -400,3 +400,4 @@ Run `python3 findings/code/tess-statistically-validated-novel-planets-2026/verif
 ## Corrections
 - 2026-12-13: Set `images.survey: dss2` to fix southern-sky cutout coverage on lead star TOI-6284 (Dec = -38.84°) and standardized prose to first-person singular.
 - 2026-12-13: Fixed `viewer_data.plot.series[*].label` key (was `name`) so compact homepage & mobile plot legends render cleanly.
+- 2026-12-18: Reconciled `catalog.csv` and summary counts against the published source Zenodo preprints: changed `statistically_validated` from `True` to `False` for `TOI-4572 b (PC)` (`10.5281/zenodo.25129899`, unboosted `FPP = 0.057299`, retained as a planet candidate) and `TOI-6621.02` (`10.5281/zenodo.24891547`, `NFPP = 0.00168 > 0.001`, retained as a planet candidate), updating the tally from `26/31` to `24/31` validated (`7` candidates); cleared stray unapplied `fpp_m20` entries on strictly unboosted `M = 1` releases (`TOI-4572 b`, `TOI-4424.02`, `TOI-6850.02`); and aligned adopted `fpp_m1` values on `TOI-6850.02` (`0.000103`), `TOI-7691.02` (`0.003092` / `0.00015`), `TOI-5727.02` (`0.002618`), and `TOI-7103.02` (`0.007099`) to the exact published manuscripts.

@@ -2,10 +2,11 @@
 id: gaia-dr4-vcc-tess-ellipsoidal-confirmations
 name: "Multi-Sector TESS Non-Eclipsing Ellipsoidal Confirmations of Two Gaia DR4 vari_compact_companion Candidates"
 batch_count: 2
-short_description: "4-5 sector TESS pixel localization and low a4/a2 confirm two Gaia DR4 vari_compact_companion ellipsoidals pending RVs"
-claim: "Independent 4-to-5-sector TESSCut pixel localization (0.09-0.25 px) and harmonic Rucinski decomposition (a4/a2 = +0.026 and +0.019 to +0.037, ruling out contact eclipsing binaries) confirm genuine non-eclipsing ellipsoidal variability on two uncatalogued Southern Gaia DR4 vari_compact_companion candidates: Gaia DR4 5511875670060788352 (TIC 60080520, P = 0.517597 d, q_min = 0.580; verified after simultaneously pre-whitening a 9.257 hr neighbour 2.6-2.8 px away) and Gaia DR4 5989301696392830592 (TIC 254651979, P = 0.477868 d, q_min = 0.655; confirmed across 4 sectors including S103). Companion nature (dark compact remnant vs low-inclination main-sequence star) remains open pending RV spectroscopy."
+short_description: "WITHDRAWN (2026-12-17): Refuted compact-companion claim — DR4 overcontact W UMa, FLAME overflow & vcc q_min bias"
+claim: "WITHDRAWN (2026-12-17): Compact-companion and non-contact ellipsoidal claims withdrawn after independent audit (@WoshuaJolk) and our own live ESA Gaia DR4 TAP re-verification. Gaia DR4 5511875670060788352 is already solved in gaiadr4.nss_two_body_orbit as an EclipsingBinary (MassS2T2, P = 0.51759784 d, i = 46.0 +/- 4.5 deg, mass_ratio = 0.193, fill factors 1.032 / 1.078, g_luminosity_ratio = 0.335) — a low-inclination overcontact W UMa binary. Both stars also have gaiadr4.ap_xp FLAME radii (1.943 and 2.049 R_sun) overflowing Eggleton R_L1 (1.44 and 1.31 R_sun) by 1.35x and 1.56x, and Gaia DR4 vari_compact_companion magnitude-vs-flux A2 conversion reduces q_min by ~20% to M2_min ~ 0.63 M_sun (ordinary K/M dwarfs)."
 claim_type: confirmation
-status: candidate
+status: withdrawn
+withdrawn: true
 kind: ellipsoidal-binary-confirmations
 moving: false
 discoverer: "@SinatrasC, with Paradigma Discovery Well"
@@ -66,6 +67,8 @@ known_check:
 reported_to: "not yet"
 ---
 
+> **WITHDRAWN (2026-12-17):** Compact-companion and non-contact ellipsoidal claims are withdrawn following the independent audit by `@WoshuaJolk` (`findings/followups/gaia-dr4-vcc-tess-ellipsoidal-confirmations/hunt-audit.md`) and our own live ESA Gaia DR4 TAP re-verification. While the TESSCut pixel localizations and periods (`0.517597 d`, `0.477868 d`) are on-target, `5511875670060788352` is already an overcontact `EclipsingBinary` (`MassS2T2`, `i = 46.0°`, `fill_factor = 1.03 / 1.08`, `g_luminosity_ratio = 0.335`) in `gaiadr4.nss_two_body_orbit`, both stars' `ap_xp` FLAME radii (`1.94` & `2.05 R_sun`) exceed Eggleton `R_L1` (`1.44` & `1.31 R_sun`), and correcting Gaia's mag-vs-flux `A2` drops `q_min` by `~20%` (`M2_min ~ 0.63 M_sun`).
+
 ## Evidence
 Gaia DR4 places both stars in multiple variability tables (`vari_compact_companion`, `vari_eclipsing_binary`, `vari_short_timescale`, and `vari_classifier_result = ELL`, `used_in_training = False`), leaving contact-binary (`W UMa`) vs genuine non-eclipsing ellipsoidal geometry ambiguous from sparse Gaia epochs alone. Independent multi-sector TESSCut pixel cubes resolve both ambiguities:
 
@@ -99,4 +102,4 @@ Gaia DR4 places both stars in multiple variability tables (`vari_compact_compani
 - Raw TESSCut pixel cubes and Gaia DR4 variability tables are publicly available on MAST and ESA Gaia TAP.
 
 ## Corrections
-- None yet.
+- **2026-12-17 (Withdrawn):** Independently re-verified `@WoshuaJolk`'s audit directly against live ESA Gaia DR4 TAP (`nss_two_body_orbit`, `ap_xp`, `vari_compact_companion`). Confirmed all three refutation points (`5511875670060788352` is a `MassS2T2` overcontact binary with `i = 46.03 ± 4.45°`, `q = 0.193 ± 0.140`, fill factors `1.032 / 1.078`, `g_luminosity_ratio = 0.335`; FLAME radii `1.943` & `2.049 R_sun` overflow Eggleton `R_L1` by `1.35×` & `1.56×`; mag-to-flux `A2` scaling `0.9210×` with `d ln A2 / d ln q ≈ 0.36–0.38` lowers `q_min` by `~20%` to `~0.47 / 0.52`, `M2_min ~ 0.63 M_sun`). Entry marked `status: withdrawn` and `withdrawn: true`.
