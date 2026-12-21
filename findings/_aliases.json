@@ -43,6 +43,10 @@
     "2mass-j18563071-5821438": [
       "Gaia DR4 2153770522346281344"
     ],
+    "2qz-j1302-0149": [
+      "Gaia DR4 3691882694264384128",
+      "WISEA J130249.70+014918.0"
+    ],
     "4u-1954-319-joint-gaia-orbit": [
       "Gaia DR4 2034031438383765760",
       "DO 18341",
@@ -51,6 +55,9 @@
       "TYC 2673-2004-1",
       "Gaia DR3 2034031438383765760",
       "2MASS J19554232+3205492"
+    ],
+    "alfalfa-lsdr10-hi-udgs-and-dark-halos": [
+      "GALEXASC J232843.46+034711.3"
     ],
     "allsky-3-erosita-dark-tdes-gaia-dr4": [
       "Gaia DR4 1322762726448810240",
@@ -61,6 +68,10 @@
     ],
     "alpha-circini-dark-orbit-rv": [
       "Gaia DR4 5849837854861497856"
+    ],
+    "asas-j091029-4855-single-lined-dark-companion": [
+      "Gaia DR4 5326021891021427840",
+      "WISEA J091028.67-485525.8"
     ],
     "asassn-14dx-infrared-rise": [
       "Gaia DR4 2488974302977323008",
@@ -93,12 +104,34 @@
     "at-2022vxg-difference-localization": [
       "Gaia DR4 5676003417165188608"
     ],
+    "at-2023cmt-radio-brightening": [
+      "Gaia DR4 1330299187166137600",
+      "WISEA J162027.56+362140.0"
+    ],
     "at-2023mhs-radio-brightening": [
       "SDSS J134315.65+191500.9",
       "Gaia DR3 1248367055293264512"
     ],
+    "at2019aaqs-siblings": [
+      "Gaia DR4 718693683849224448",
+      "WISEA J085505.12+370129.4"
+    ],
+    "at2020arh-off-nuclear-radio-turn-on": [
+      "WISEA J235857.45+181257.4"
+    ],
+    "at2021abae": [
+      "WISEA J110516.50+323725.1"
+    ],
+    "at2021yky-delayed-ghz-radio-rebrightening": [
+      "Gaia DR4 307183315210129024",
+      "SN 2021yky"
+    ],
     "atlas-known-black-holes-neutron-stars-gaia-dr4": [
       "EQ J174540.04-290028.10"
+    ],
+    "bandit-gaia-dr4-1533758183184133120": [
+      "Gaia DR4 1533758183184133120",
+      "WISEA J123104.40+393455.1"
     ],
     "bd-06-1124-eccentric-eclipsing-binary": [
       "Gaia DR4 3208488866742992000",
@@ -150,6 +183,9 @@
       "2MASS J07110842+2009174",
       "TYC 1353-1217-1"
     ],
+    "bd17-3346-c-gaia-dr4-comoving-companion": [
+      "Gaia DR4 4550945633151517952"
+    ],
     "bd67-967-b-period-test": [
       "Gaia DR4 1636366188837668480",
       "BD+67 967B",
@@ -199,6 +235,10 @@
       "Gaia DR3 6438147116190958720",
       "2MASS J18584935-6445431"
     ],
+    "carina-red-clump-background-group-candidate": [
+      "Gaia DR4 5350669814992681984",
+      "WISEA J103709.33-584047.1"
+    ],
     "catwise-ultracool-ml-candidates": [
       "Gaia DR4 1700007536760882432"
     ],
@@ -223,6 +263,10 @@
       "CPD-40 4107",
       "TYC 7715-9-1",
       "2MASS J10003277-4115214"
+    ],
+    "cena-outer-halo-five-model-ippp-dwarf-limits": [
+      "Gaia DR4 6165703218751770368",
+      "NGC 5102:[KNP2005] 28"
     ],
     "cep-ob3b-yso-j22572702": [
       "Gaia DR4 2207244033419010432",
@@ -260,14 +304,49 @@
     "cosmos2025-665004": [
       "CANDELS COSMOS F160W J100026.35+021339.4"
     ],
+    "crispy-chicken-gaia-dr4-1360196939846587136": [
+      "Gaia DR4 1360196939846587136",
+      "WISEA J171817.36+425310.7"
+    ],
+    "crispy-chicken-gaia-dr4-3966667043935767168": [
+      "Gaia DR4 3966667043935767168",
+      "WISEA J112136.91+141430.9"
+    ],
+    "cwise-five-t-dwarfs-spherex-methane": [
+      "WISEA J092328.82-195928.0"
+    ],
     "cwise-j022920-321750": [
       "Gaia DR4 5063587878720870656"
+    ],
+    "cwise-j023818-212008": [
+      "2MASS J02381807-2120084"
     ],
     "cwise-j225942-061001": [
       "Gaia DR4 2634959451095193344"
     ],
+    "cwise-lt-t-dwarf-candidates-spherex": [
+      "WISEA J064010.33-570750.6"
+    ],
+    "decam-desi-south-two-edgeon-einstein-spirals": [
+      "WISEA J110013.38-080623.9"
+    ],
+    "decam-lsdr10-five-model-lv-resolved-dwarf-limits": [
+      "PGC1 0028913 GROUP"
+    ],
+    "decam-ps1-four-southern-tidal-shells-streams-2d": [
+      "ESO 542- G 015"
+    ],
+    "decam-ps1-sdss-five-northern-tidal-shells-streams-2d": [
+      "[EKL2017] ECO 7114"
+    ],
     "desi-2305843022006328308": [
       "Gaia DR4 1717410430709663616"
+    ],
+    "desi-dr1-eight-heavy-ncapture-cemp-stars": [
+      "WISEA J074355.01-025649.1"
+    ],
+    "desi-dr1-euclid-dr1-lowz-lrd-candidates-euc-lrd-1": [
+      "WISEA J180642.63+670048.4"
     ],
     "desi-dr1-five-misclassified-bal-quasars": [
       "Gaia DR4 2747871388231957120"
@@ -279,6 +358,24 @@
       "Gaia DR4 32056678120646016",
       "DESI J042.2300+14.0175",
       "Gaia DR3 32056678120646016"
+    ],
+    "desi-dr1-seven-lowz-little-red-dots": [
+      "WISEA J120239.62+280406.5"
+    ],
+    "desi-dr1-southern-three-lowz-little-red-dots": [
+      "WISEA J085828.83-062833.2"
+    ],
+    "desi-dr1-wdj122822-polluted-daz": [
+      "SDSS J122822.88-024737.1"
+    ],
+    "desi-hsc-three-edgeon-einstein-spirals-v2": [
+      "WISEA J100741.43+002650.1"
+    ],
+    "desi-hsc-two-inclined-disk-spectroscopic-lens-candidates": [
+      "WISEA J093624.16-001553.8"
+    ],
+    "desi-j1014-7123": [
+      "WISEA J101404.70+712340.1"
     ],
     "desi-j1054-damped-lyman-alpha-quasar": [
       "Gaia DR4 3807862719815255680"
@@ -457,6 +554,15 @@
     "elg-64-j193251": [
       "Gaia DR4 4296045268408315264"
     ],
+    "elg-65-j181010": [
+      "2MASS J18101087-2651281"
+    ],
+    "elg-66-j195555": [
+      "WISEA J195555.31+165300.3"
+    ],
+    "elg-67-gams-ms-compact-triples": [
+      "WISEA J221332.07+620446.3"
+    ],
     "elg-7-j110718": [
       "Gaia DR4 5400670862165771008"
     ],
@@ -469,6 +575,13 @@
     "elg-swarm-35-discoveries-audit": [
       "Gaia DR4 4757064961993784576"
     ],
+    "ep261114a-tess-optical-flare": [
+      "WISEA J043322.48-033013.7"
+    ],
+    "epic-210564155-b": [
+      "Gaia DR4 46269171580976128",
+      "WISEA J040151.24+162558.8"
+    ],
     "epic-211407700": [
       "Gaia DR4 598958581274116608",
       "Cl* NGC 2682 FBC 575"
@@ -476,16 +589,38 @@
     "erass-j064449-gaia-dr4-decam-tde": [
       "Gaia DR4 5479889884672158336"
     ],
+    "erosita-five-variable-agn-batch": [
+      "Gaia DR4 4784924181443800960",
+      "WISEA J044111.25-491302.7"
+    ],
     "erosita-gaia-dr4-compact-xray-binaries": [
       "Gaia DR4 5996887295822366976"
+    ],
+    "euclid-dr1-einstein-spirals-dspl-spectroscopy": [
+      "WISEA J004629.51+045630.5"
+    ],
+    "euclid-dr1-fashi-dr2-narrow-hi-lsb-udg-catalog": [
+      "WISEA J172410.59+592607.0"
     ],
     "euclid-dr1-four-etg-tidal-shells": [
       "Gaia DR4 4733509020566946688",
       "LEDA 128640",
       "Gaia DR3 4733509020566946688"
     ],
+    "euclid-dr1-gaia-white-dwarfs-strong-h2-absorption": [
+      "Gaia DR4 4922114228674321792"
+    ],
+    "euclid-dr1-j0605-3042-orthogonal-polar-structure-galaxies": [
+      "WISEA J060520.20-304226.5"
+    ],
     "euclid-dr1-j1020-6928-radio-dual-qso": [
       "NVSS J102033+692829"
+    ],
+    "euclid-dr1-karp2026-einstein-rings-spiral-lens-j1744-j0919": [
+      "WISEA J174441.45+592515.9"
+    ],
+    "euclid-dr1-l011037-dspl": [
+      "WISEA J104915.66+781317.3"
     ],
     "euclid-dr1-mage-j1211-6939": [
       "SMDG J1211142+693908"
@@ -510,6 +645,12 @@
     "euclid-gaia-wide-white-dwarf-pairs": [
       "Gaia DR4 4778990563864395136"
     ],
+    "euclid-q1-desi-j1758-edge-on-einstein-spiral": [
+      "WISEA J175805.54+652623.2"
+    ],
+    "fashi-zoa-pps-5spirals": [
+      "WISEA J043535.01+481308.2"
+    ],
     "first-j0911-5158-vanished-dwarf-galaxy-radio": [
       "Gaia DR4 1022409646188567168",
       "SDSS J091109.95+515823.6"
@@ -523,6 +664,10 @@
     ],
     "frb-20231110a-20240203c": [
       "FRB 20240203C"
+    ],
+    "fried-okra-gaia-dr4-1837130449376223232": [
+      "Gaia DR4 1837130449376223232",
+      "2MASS J20164988+2836295"
     ],
     "g-62-34-b": [
       "Gaia DR4 3715722687629983104"
@@ -616,6 +761,10 @@
     "gaia-dr4-100pc-dyson-audit-dippers": [
       "Gaia DR3 4936999799344230400"
     ],
+    "gaia-dr4-1106573382943852032": [
+      "Gaia DR4 1106573382943852032",
+      "WISEA J062718.11+693002.2"
+    ],
     "gaia-dr4-1164484419857659904-ultrametalrich-inner-bulge-halo-ejecta": [
       "Gaia DR4 1164484419857659904"
     ],
@@ -635,6 +784,10 @@
       "UCAC4 605-016155",
       "2MASS J04540353+3056298",
       "Gaia DR3 159946613624145408"
+    ],
+    "gaia-dr4-1819170609817506304": [
+      "Gaia DR4 1819170609817506304",
+      "WISEA J204020.71+234954.2"
     ],
     "gaia-dr4-1826385849976147840": [
       "Gaia DR4 1826385849976147840",
@@ -670,8 +823,16 @@
     "gaia-dr4-201704622143041152": [
       "Gaia DR4 201704622143041152"
     ],
+    "gaia-dr4-2024978231455049984": [
+      "Gaia DR4 2024978231455049984",
+      "WISEA J193816.87+263823.6"
+    ],
     "gaia-dr4-2025509879656895616": [
       "Gaia DR4 2025509879656895616"
+    ],
+    "gaia-dr4-2061184560884198784": [
+      "Gaia DR4 2061184560884198784",
+      "2MASS J20222015+3840077"
     ],
     "gaia-dr4-2080412755816404224-accelerating-white-dwarf": [
       "Gaia DR4 2080412755816404224",
@@ -711,6 +872,10 @@
     "gaia-dr4-3112602038233556736": [
       "Gaia DR4 3112602038233556736"
     ],
+    "gaia-dr4-312367065858785024": [
+      "Gaia DR4 312367065858785024",
+      "WISEA J004916.22+302301.9"
+    ],
     "gaia-dr4-3131768140812632192": [
       "Gaia DR4 3131768140812632192"
     ],
@@ -731,6 +896,10 @@
     "gaia-dr4-3529448096281322368": [
       "Gaia DR4 3529448096281322368"
     ],
+    "gaia-dr4-3604705445250272384": [
+      "Gaia DR4 3604705445250272384",
+      "WISEA J132949.60-155326.7"
+    ],
     "gaia-dr4-3686630125355192832-retrograde-supersolar-inner-galaxy-ejecta": [
       "Gaia DR4 3686630125355192832"
     ],
@@ -739,6 +908,10 @@
     ],
     "gaia-dr4-3788606324138190848-eclipse-period": [
       "Gaia DR4 3788606324138190848"
+    ],
+    "gaia-dr4-3798169910636154368": [
+      "Gaia DR4 3798169910636154368",
+      "WISEA J111947.19+004143.6"
     ],
     "gaia-dr4-3798169910636154368-host-weighs-0p62-not-0p86": [
       "Gaia DR4 3798169910636154368"
@@ -778,6 +951,9 @@
       "2MASS J00322380+6016533",
       "Gaia DR3 428578779134815744"
     ],
+    "gaia-dr4-4311179908525129088": [
+      "Gaia DR4 4311179908525129088"
+    ],
     "gaia-dr4-4404112795931977984": [
       "Gaia DR4 4404112795931977984"
     ],
@@ -787,11 +963,19 @@
     "gaia-dr4-4515421305838732032": [
       "Gaia DR4 4515421305838732032"
     ],
+    "gaia-dr4-4566717337182183936": [
+      "Gaia DR4 4566717337182183936",
+      "WISEA J171557.61+201626.7"
+    ],
     "gaia-dr4-45715567475322496": [
       "Gaia DR4 45715567475322496"
     ],
     "gaia-dr4-4798783250633738496": [
       "Gaia DR4 4798783250633738496"
+    ],
+    "gaia-dr4-4826162395835746176": [
+      "Gaia DR4 4826162395835746176",
+      "WISEA J051453.72-330428.5"
     ],
     "gaia-dr4-4858371279004216192": [
       "Gaia DR4 4858371279004216192"
@@ -812,9 +996,16 @@
     "gaia-dr4-5175101619318967424-fast-white-dwarf": [
       "Gaia DR4 5175101619318967424"
     ],
+    "gaia-dr4-5249484573076025472-mass-gap-dark-companion": [
+      "2MASS J09423687-6350491"
+    ],
     "gaia-dr4-5266565932888683904": [
       "Gaia DR4 5266565932888683904",
       "Gaia DR3 5266565932888683904"
+    ],
+    "gaia-dr4-53-ari-hd-61770-orion-runaway-pair": [
+      "Gaia DR4 3138559381760273152",
+      "WISEA J074109.86+053536.1"
     ],
     "gaia-dr4-5362426995896831104": [
       "Gaia DR4 5362426995896831104"
@@ -832,6 +1023,10 @@
     ],
     "gaia-dr4-5415437921806122880-repeat-fade": [
       "Gaia DR4 5415437921806122880"
+    ],
+    "gaia-dr4-548058859427458688": [
+      "Gaia DR4 548058859427458688",
+      "WISEA J030940.14+750251.4"
     ],
     "gaia-dr4-5589555964705650048-ellipsoidal-binary": [
       "Gaia DR4 5589555964705650048"
@@ -854,6 +1049,13 @@
     ],
     "gaia-dr4-5714152755501738368": [
       "Gaia DR4 5714152755501738368"
+    ],
+    "gaia-dr4-572320030170942848": [
+      "Gaia DR4 572320030170942848"
+    ],
+    "gaia-dr4-5750619883999186176": [
+      "Gaia DR4 5750619883999186176",
+      "WISEA J084756.36-085702.0"
     ],
     "gaia-dr4-5805568321200905728": [
       "Gaia DR4 5805568321200905728"
@@ -933,6 +1135,10 @@
       "TYC 2961-652-1",
       "2MASS J07244149+4040132",
       "UCAC4 654-047114"
+    ],
+    "gaia-dr4-9d-chemodynamical-cluster-traceback": [
+      "Gaia DR4 125384736914984704",
+      "WISEA J031306.15+330902.9"
     ],
     "gaia-dr4-accreted-halo-ctoi-census": [
       "Gaia DR4 1693818007850161024",
@@ -1031,6 +1237,10 @@
       "Gaia DR4 2151078741786155008",
       "HD 238894b"
     ],
+    "gaia-dr4-first-parallax-ultracool": [
+      "Gaia DR4 4018776469095056256",
+      "WISEA J113236.14+274528.1"
+    ],
     "gaia-dr4-five-ellipsoidal-dark-companions": [
       "Gaia DR4 911554242471893888"
     ],
@@ -1041,8 +1251,16 @@
     "gaia-dr4-five-vim-triple-candidates": [
       "Gaia DR4 1750899360165927040"
     ],
+    "gaia-dr4-galah-accreted-halo-substellar-benchmark": [
+      "Gaia DR4 3563562579132112000",
+      "WISEA J105548.02-151038.1"
+    ],
     "gaia-dr4-hd34239-b": [
       "Gaia DR4 3210313648024869376"
+    ],
+    "gaia-dr4-hot-jupiter-outer-giant-companions": [
+      "Gaia DR4 2997312063605005056",
+      "WISEA J060153.92-132740.9"
     ],
     "gaia-dr4-hot-star-rvs-bias-and-gc-giants": [
       "Gaia DR4 6017498500288050560",
@@ -1068,6 +1286,10 @@
     ],
     "gaia-dr4-j0839-4758-hypervelocity-star": [
       "Gaia DR4 5329230094152932864"
+    ],
+    "gaia-dr4-j2309-3405-quasar-pair": [
+      "Gaia DR4 6556117700166085120",
+      "WISEA J230936.69-340524.2"
     ],
     "gaia-dr4-known-planet-hosts-census": [
       "Gaia DR4 1053809778428567680"
@@ -1128,9 +1350,21 @@
     "gaia-dr4-polluted-white-dwarf-companion-limits": [
       "Gaia DR4 2552928187080872832"
     ],
+    "gaia-dr4-psr-j1957-2516-ellipsoidal": [
+      "Gaia DR4 1834595731470345472",
+      "WISEA J195734.44+251601.1"
+    ],
+    "gaia-dr4-r136-post-dr3-runaway-expansion": [
+      "Gaia DR4 4657685534828216192",
+      "30 Dor"
+    ],
     "gaia-dr4-rotating-wd-8065408": [
       "Gaia DR4 1407625194248065408",
       "GALEX J165601.7+464904"
+    ],
+    "gaia-dr4-rv-constrained-mass-function-audit-six-orbits": [
+      "Gaia DR4 582221750852254080",
+      "WISEA J084225.13+043439.1"
     ],
     "gaia-dr4-sb2-heartbeats": [
       "Gaia DR4 5619457527024075520"
@@ -1164,6 +1398,18 @@
     "gaia-dr4-three-eccentric-underluminous-binaries": [
       "Gaia DR4 973285704338999040",
       "TYC 2969-920-1"
+    ],
+    "gaia-dr4-three-non-vcc-ellipsoidal-compact-companions": [
+      "Gaia DR4 4302505002297183872",
+      "WISEA J193455.83+094957.3"
+    ],
+    "gaia-dr4-toi1130-d-and-hj-population-models": [
+      "Gaia DR4 6715688452614516736",
+      "WISEA J190530.23-412615.3"
+    ],
+    "gaia-dr4-toi1408-d-3d-orbit": [
+      "Gaia DR4 2275130045974715904",
+      "WISEA J205402.65+723450.2"
     ],
     "gaia-dr4-transits-weigh-psr-j2032-4127": [
       "[MT91] 213",
@@ -3093,22 +3339,28 @@
     "2mass-j10302767-3124042": "157.6154,-31.4012",
     "2mass-j10382469-3849009-quadruple": "159.6029,-38.8170",
     "2mass-j18563071-5821438": "284.1279,58.3622",
+    "2qz-j1302-0149": "195.7071,1.8217",
     "4u-1954-319-joint-gaia-orbit": "298.9264,32.0969",
     "a2024-33": "10.7931,41.2905",
     "allsky-3-erosita-dark-tdes-gaia-dr4": "242.5059,33.0224",
     "allwise-j020241-carbon-mira": "30.6729,-76.5909",
     "alpha-circini-dark-orbit-rv": "220.6247,-64.9762",
     "ap-col-gaia-dr4-jwst-1184": "91.2174,-34.5583",
+    "asas-j091029-4855-single-lined-dark-companion": "137.6193,-48.9236",
     "asassn-14dx-infrared-rise": "38.6159,-4.9087",
     "asassn-21js-blue-photometry": "176.7990,-62.1769",
     "at-2020bgf-2026-optical-brightening": "30.0069,-13.0765",
     "at-2022czy-radio-brightening": "185.5047,16.9956",
     "at-2022lri-radio-brightening": "35.0335,-22.7209",
     "at-2022vxg-difference-localization": "138.6532,-21.9645",
+    "at-2023cmt-radio-brightening": "245.1148,36.3612",
     "at-2023mhs-radio-brightening": "205.8152,19.2502",
     "at-2026anfj-rubin-nuclear-transient": "151.3812,1.3422",
+    "at2021abae": "166.3185,32.6233",
+    "at2021yky-delayed-ghz-radio-rebrightening": "16.9592,27.3148",
     "atlas-known-black-holes-neutron-stars-gaia-dr4": "266.4168,-29.0078",
     "atrous-hsc-ls-seven-lsb-udg-dwarfs": "223.8010,2.3762",
+    "bandit-gaia-dr4-1533758183184133120": "187.7684,39.5820",
     "bd-06-1124-eccentric-eclipsing-binary": "78.9563,-5.8742",
     "bd-11-557": "44.1955,-10.4902",
     "bd-12-3458-b": "173.7087,-13.2424",
@@ -3116,6 +3368,7 @@
     "bd-48-95-neutron-star-candidate": "5.5664,49.7769",
     "bd-61-1700": "266.5826,61.1850",
     "bd-plus20-1726": "107.7849,20.1545",
+    "bd17-3346-c-gaia-dr4-comoving-companion": "267.3162,17.6029",
     "bd67-967-b-period-test": "251.2060,66.7785",
     "binary-evolution-pulsators-gaia-dr4": "10.5062,54.2514",
     "boscon-wd01": "52.5681,-52.9808",
@@ -3123,6 +3376,7 @@
     "bovi-tic-69912980-vultur-check": "77.6647,29.7800",
     "bps-cs-22956-0094-clock": "334.2339,-64.5308",
     "bps-cs-22959-0126-and-ree-ap-r2-survey": "284.7056,-64.7620",
+    "carina-red-clump-background-group-candidate": "159.2900,-58.6800",
     "catwise-j014857-cold-dwarf-candidate": "27.2418,-50.8676",
     "catwise-ultracool-ml-candidates": "217.7608,74.4837",
     "cd-34-111": "5.6337,-33.6251",
@@ -3136,18 +3390,27 @@
     "compact-triples-gaia-dr4-eclipse-timing": "275.4096,42.1687",
     "corot-102631100-infrared-excess": "100.5456,-0.3878",
     "cosmos2025-665004": "150.1093,2.2279",
+    "crispy-chicken-gaia-dr4-1360196939846587136": "259.5724,42.8863",
+    "crispy-chicken-gaia-dr4-3966667043935767168": "170.4037,14.2419",
+    "cwise-five-t-dwarfs-spherex-methane": "140.8699,-19.9909",
     "cwise-j003313-453051": "8.3067,45.5142",
     "cwise-j021322-383204": "33.3456,38.5346",
     "cwise-j022920-321750": "37.3361,-32.2972",
+    "cwise-j023818-212008": "39.5754,-21.3357",
+    "cwise-j035618-225901": "59.0734,-22.9828",
     "cwise-j052859-425952": "82.2468,42.9979",
     "cwise-j060802-314819": "92.0094,-31.8056",
     "cwise-j061548-vanishing-midir-source": "93.9535,16.5870",
     "cwise-j202138-562826": "305.4086,-56.4739",
     "cwise-j225942-061001": "344.9259,-6.1670",
+    "cwise-lt-t-dwarf-candidates-spherex": "100.0431,-57.1302",
+    "decam-lsdr10-five-model-lv-resolved-dwarf-limits": "150.0000,5.3320",
     "desi-2305843022006328308": "180.1962,78.7947",
     "desi-dr1-five-misclassified-bal-quasars": "7.0343,6.7923",
     "desi-dr1-four-spectroscopic-strong-lenses": "219.3871,1.7796",
     "desi-dr1-j024855-changing-look-quasar": "42.2300,14.0176",
+    "desi-dr1-seven-lowz-little-red-dots": "180.6651,28.0685",
+    "desi-j1014-7123": "153.5196,71.3945",
     "desi-j1054-damped-lyman-alpha-quasar": "163.5213,0.8515",
     "desi-j132643-lowz-lrd-candidate": "201.6796,-4.4475",
     "desi-thirteen-strong-lens-candidates": "349.1546,6.7262",
@@ -3233,9 +3496,11 @@
     "euclid-dr1-j0501-5102-optical-ring": "75.3305,-51.0346",
     "euclid-dr1-j0618-4841-merging-quasar": "94.6985,-48.6931",
     "euclid-dr1-j1020-6928-radio-dual-qso": "155.1399,69.4747",
+    "euclid-dr1-j1142-7527-warped-disk": "175.5049,75.4607",
     "euclid-dr1-j1355-6908-achromatic-dual-qso": "208.8335,69.1471",
     "euclid-dr1-m81-three-resolved-dwarfs": "143.5277,69.3972",
     "euclid-dr1-mage-j1211-6939": "182.8095,69.6520",
+    "euclid-dr1-meerkat-fornax-41hi-clouds": "53.8442,-36.5792",
     "euclid-dr1-ngc7793-dw1": "357.8297,-32.5357",
     "euclid-dr1-qso-covar-crn-3-lensed-quasars": "172.8226,75.2103",
     "euclid-dr1-seven-extragalactic-tidal-features": "53.0127,-28.3586",
@@ -3248,14 +3513,17 @@
     "euclid-gaia-wide-white-dwarf-pairs": "66.1303,-54.9278",
     "euclid-nisp-two-mid-t-spectra": "18.2087,-53.0310",
     "euclid-nsc-cool-white-dwarf-candidate": "68.3857,-26.3619",
+    "euclid-q1-desi-j1758-edge-on-einstein-spiral": "269.5230,65.4398",
     "euclid-roman-edfn-white-dwarf-candidates": "268.8102,64.6783",
     "euclid-transient-pair": "19.2503,-52.8563",
     "fashi-wallaby-twelve-hi-dark-and-almost-dark": "251.9501,55.2265",
     "fashi-zoa-465-galaxies": "70.9064,43.9621",
+    "fashi-zoa-pps-5spirals": "68.8959,48.2190",
     "first-j0911-5158-vanished-dwarf-galaxy-radio": "137.7914,51.9733",
     "four-compact-triples-gaia-dr4-tess-timing": "304.3214,-35.4803",
     "frb-20200511c-20211128e": "20.1853,51.1487",
     "frb-20231110a-20240203c": "8.8976,15.8409",
+    "fried-okra-gaia-dr4-1837130449376223232": "304.2082,28.6080",
     "g-62-34-b": "200.3943,3.7651",
     "gaia-152503091702757632-rv-model": "65.8508,27.9441",
     "gaia-2018134493102158336-deep-recurrence": "292.2981,21.5336",
@@ -3282,6 +3550,7 @@
     "gaia-dr3-sb-tess-eleven-variables": "82.6729,-58.5402",
     "gaia-dr4-100pc-dyson-audit-dippers": "33.5989,-50.1938",
     "gaia-dr4-1105691059219319936-new-dipper-candidate-census": "100.4670,67.1477",
+    "gaia-dr4-1106573382943852032": "96.8255,69.5006",
     "gaia-dr4-1160-high-order-multiples-200pc": "339.6922,-20.6215",
     "gaia-dr4-1164484419857659904-ultrametalrich-inner-bulge-halo-ejecta": "232.4858,8.0683",
     "gaia-dr4-1334427239149680128": "257.5731,32.8514",
@@ -3290,6 +3559,7 @@
     "gaia-dr4-159946613624145408-probable-neutron-star-impostor": "73.5147,30.9416",
     "gaia-dr4-16762089125252736": "52.0901,12.3069",
     "gaia-dr4-1768914166695591296": "327.5570,14.1148",
+    "gaia-dr4-1819170609817506304": "310.0863,23.8317",
     "gaia-dr4-1826385849976147840": "299.1590,20.4547",
     "gaia-dr4-1842873159934811136": "313.1173,24.6318",
     "gaia-dr4-1856986495503036416": "306.6974,27.3707",
@@ -3298,6 +3568,7 @@
     "gaia-dr4-1979834822280900224": "328.2724,50.3739",
     "gaia-dr4-1990962124772487936": "346.8174,49.6226",
     "gaia-dr4-201704622143041152": "75.1830,41.5184",
+    "gaia-dr4-2024978231455049984": "294.5703,26.6399",
     "gaia-dr4-2025509879656895616": "291.3204,26.3318",
     "gaia-dr4-2080412755816404224-accelerating-white-dwarf": "295.6028,46.3368",
     "gaia-dr4-2081660216175705856": "304.7263,45.4126",
